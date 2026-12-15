@@ -1,0 +1,834 @@
+{
+  "durationMs": 600850,
+  "viewport": "400x560",
+  "dpr": 2,
+  "runsCompleted": 111,
+  "emptiesCount": 7,
+  "maxBodies": 387,
+  "maxTextureBytes": 14025600,
+  "consoleErrors": [],
+  "initial": {
+    "metrics": {
+      "fps": 0,
+      "frameTimeMs": 0,
+      "p50FrameMs": 0,
+      "p95FrameMs": 0,
+      "sampleCount": 0,
+      "longFrameCount": 0,
+      "activeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "textureBytes": 0
+    },
+    "phys": {
+      "awakeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 0,
+      "totalEstimatedBytes": 0
+    },
+    "mem": {
+      "usedJSHeapMB": 4.38,
+      "totalJSHeapMB": 6.13
+    }
+  },
+  "finalBeforeEmpty": {
+    "metrics": {
+      "fps": 59.9,
+      "frameTimeMs": 50.1,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "sampleCount": 1200,
+      "longFrameCount": 332,
+      "activeBodies": 0,
+      "sleepingBodies": 204,
+      "totalBodies": 204,
+      "visualFragments": 204,
+      "textureBytes": 7387200
+    },
+    "phys": {
+      "awakeBodies": 0,
+      "sleepingBodies": 204,
+      "totalBodies": 204,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 9,
+      "totalEstimatedBytes": 7387200
+    },
+    "mem": {
+      "usedJSHeapMB": 13.14,
+      "totalJSHeapMB": 49.64
+    }
+  },
+  "finalAfterEmpty": {
+    "metrics": {
+      "fps": 59.9,
+      "frameTimeMs": 50.1,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "sampleCount": 1200,
+      "longFrameCount": 332,
+      "activeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "textureBytes": 0
+    },
+    "phys": {
+      "awakeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 0,
+      "totalEstimatedBytes": 0
+    },
+    "mem": {
+      "usedJSHeapMB": 13.39,
+      "totalJSHeapMB": 49.64
+    }
+  },
+  "samples": [
+    {
+      "elapsedSec": 5,
+      "event": "minute_tick",
+      "runsCompleted": 1,
+      "emptiesCount": 0,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "sampleCount": 233,
+        "longFrameCount": 0,
+        "activeBodies": 0,
+        "sleepingBodies": 21,
+        "totalBodies": 21,
+        "visualFragments": 21,
+        "textureBytes": 907200
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 21,
+        "totalBodies": 21,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 1,
+        "totalEstimatedBytes": 907200
+      },
+      "mem": {
+        "usedJSHeapMB": 6.47,
+        "totalJSHeapMB": 10.65
+      }
+    },
+    {
+      "elapsedSec": 65,
+      "event": "minute_tick",
+      "runsCompleted": 12,
+      "emptiesCount": 0,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 66.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 35,
+        "activeBodies": 0,
+        "sleepingBodies": 272,
+        "totalBodies": 272,
+        "visualFragments": 272,
+        "textureBytes": 9849600
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 272,
+        "totalBodies": 272,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 12,
+        "totalEstimatedBytes": 9849600
+      },
+      "mem": {
+        "usedJSHeapMB": 10.35,
+        "totalJSHeapMB": 27.33
+      }
+    },
+    {
+      "elapsedSec": 93,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 66.64,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 50,
+          "activeBodies": 385,
+          "sleepingBodies": 0,
+          "totalBodies": 385,
+          "visualFragments": 385,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 385,
+          "sleepingBodies": 0,
+          "totalBodies": 385,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 14.67,
+          "totalJSHeapMB": 43.52
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 100,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 56,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "mem": {
+          "usedJSHeapMB": 23.2,
+          "totalJSHeapMB": 43.52
+        }
+      }
+    },
+    {
+      "elapsedSec": 124,
+      "event": "minute_tick",
+      "runsCompleted": 23,
+      "emptiesCount": 1,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 33.3,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 61,
+        "activeBodies": 0,
+        "sleepingBodies": 136,
+        "totalBodies": 136,
+        "visualFragments": 136,
+        "textureBytes": 4924800
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 136,
+        "totalBodies": 136,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 6,
+        "totalEstimatedBytes": 4924800
+      },
+      "mem": {
+        "usedJSHeapMB": 9.78,
+        "totalJSHeapMB": 34.64
+      }
+    },
+    {
+      "elapsedSec": 185,
+      "event": "minute_tick",
+      "runsCompleted": 34,
+      "emptiesCount": 1,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 100,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 100,
+        "activeBodies": 0,
+        "sleepingBodies": 384,
+        "totalBodies": 384,
+        "visualFragments": 384,
+        "textureBytes": 14025600
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 384,
+        "totalBodies": 384,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 17,
+        "totalEstimatedBytes": 14025600
+      },
+      "mem": {
+        "usedJSHeapMB": 40.04,
+        "totalJSHeapMB": 63.77
+      }
+    },
+    {
+      "elapsedSec": 186,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 100,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 100,
+          "activeBodies": 0,
+          "sleepingBodies": 384,
+          "totalBodies": 384,
+          "visualFragments": 384,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 384,
+          "totalBodies": 384,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 16.31,
+          "totalJSHeapMB": 63.77
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 166.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 103,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "mem": {
+          "usedJSHeapMB": 23.56,
+          "totalJSHeapMB": 63.77
+        }
+      }
+    },
+    {
+      "elapsedSec": 244,
+      "event": "minute_tick",
+      "runsCompleted": 45,
+      "emptiesCount": 2,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 83.3,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 132,
+        "activeBodies": 0,
+        "sleepingBodies": 251,
+        "totalBodies": 251,
+        "visualFragments": 251,
+        "textureBytes": 8942400
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 251,
+        "totalBodies": 251,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 11,
+        "totalEstimatedBytes": 8942400
+      },
+      "mem": {
+        "usedJSHeapMB": 15.11,
+        "totalJSHeapMB": 23.39
+      }
+    },
+    {
+      "elapsedSec": 278,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 83.3,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 151,
+          "activeBodies": 387,
+          "sleepingBodies": 0,
+          "totalBodies": 387,
+          "visualFragments": 387,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 387,
+          "sleepingBodies": 0,
+          "totalBodies": 387,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 22.44,
+          "totalJSHeapMB": 42.52
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 150,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 158,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 907200
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 907200
+        },
+        "mem": {
+          "usedJSHeapMB": 19.96,
+          "totalJSHeapMB": 45.52
+        }
+      }
+    },
+    {
+      "elapsedSec": 304,
+      "event": "minute_tick",
+      "runsCompleted": 56,
+      "emptiesCount": 3,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 33.3,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 164,
+        "activeBodies": 0,
+        "sleepingBodies": 113,
+        "totalBodies": 113,
+        "visualFragments": 113,
+        "textureBytes": 4118400
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 113,
+        "totalBodies": 113,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 5,
+        "totalEstimatedBytes": 4118400
+      },
+      "mem": {
+        "usedJSHeapMB": 18.23,
+        "totalJSHeapMB": 36.64
+      }
+    },
+    {
+      "elapsedSec": 362,
+      "event": "minute_tick",
+      "runsCompleted": 67,
+      "emptiesCount": 3,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 100.1,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 202,
+        "activeBodies": 0,
+        "sleepingBodies": 361,
+        "totalBodies": 361,
+        "visualFragments": 361,
+        "textureBytes": 13219200
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 361,
+        "totalBodies": 361,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 16,
+        "totalEstimatedBytes": 13219200
+      },
+      "mem": {
+        "usedJSHeapMB": 21.94,
+        "totalJSHeapMB": 55.96
+      }
+    },
+    {
+      "elapsedSec": 369,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 100,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 204,
+          "activeBodies": 0,
+          "sleepingBodies": 385,
+          "totalBodies": 385,
+          "visualFragments": 385,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 385,
+          "totalBodies": 385,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 24.46,
+          "totalJSHeapMB": 56.21
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 166.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 211,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "mem": {
+          "usedJSHeapMB": 21.48,
+          "totalJSHeapMB": 57.52
+        }
+      }
+    },
+    {
+      "elapsedSec": 421,
+      "event": "minute_tick",
+      "runsCompleted": 78,
+      "emptiesCount": 4,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 66.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 237,
+        "activeBodies": 0,
+        "sleepingBodies": 227,
+        "totalBodies": 227,
+        "visualFragments": 227,
+        "textureBytes": 8193600
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 227,
+        "totalBodies": 227,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 10,
+        "totalEstimatedBytes": 8193600
+      },
+      "mem": {
+        "usedJSHeapMB": 22.39,
+        "totalJSHeapMB": 55.39
+      }
+    },
+    {
+      "elapsedSec": 461,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 116.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 259,
+          "activeBodies": 0,
+          "sleepingBodies": 384,
+          "totalBodies": 384,
+          "visualFragments": 384,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 384,
+          "totalBodies": 384,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 16.83,
+          "totalJSHeapMB": 24.27
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 133.3,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 265,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "mem": {
+          "usedJSHeapMB": 15.29,
+          "totalJSHeapMB": 26.77
+        }
+      }
+    },
+    {
+      "elapsedSec": 482,
+      "event": "minute_tick",
+      "runsCompleted": 89,
+      "emptiesCount": 5,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 267,
+        "activeBodies": 0,
+        "sleepingBodies": 92,
+        "totalBodies": 92,
+        "visualFragments": 92,
+        "textureBytes": 3211200
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 92,
+        "totalBodies": 92,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 4,
+        "totalEstimatedBytes": 3211200
+      },
+      "mem": {
+        "usedJSHeapMB": 6.85,
+        "totalJSHeapMB": 22.15
+      }
+    },
+    {
+      "elapsedSec": 541,
+      "event": "minute_tick",
+      "runsCompleted": 100,
+      "emptiesCount": 5,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 83.3,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 301,
+        "activeBodies": 0,
+        "sleepingBodies": 340,
+        "totalBodies": 340,
+        "visualFragments": 340,
+        "textureBytes": 12312000
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 340,
+        "totalBodies": 340,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 15,
+        "totalEstimatedBytes": 12312000
+      },
+      "mem": {
+        "usedJSHeapMB": 24.76,
+        "totalJSHeapMB": 40.96
+      }
+    },
+    {
+      "elapsedSec": 553,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 116.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 306,
+          "activeBodies": 0,
+          "sleepingBodies": 387,
+          "totalBodies": 387,
+          "visualFragments": 387,
+          "textureBytes": 14774400
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 387,
+          "totalBodies": 387,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 14774400
+        },
+        "mem": {
+          "usedJSHeapMB": 16.08,
+          "totalJSHeapMB": 45.52
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 100,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "sampleCount": 1200,
+          "longFrameCount": 313,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 907200
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 907200
+        },
+        "mem": {
+          "usedJSHeapMB": 23.53,
+          "totalJSHeapMB": 45.77
+        }
+      }
+    },
+    {
+      "elapsedSec": 601,
+      "event": "minute_tick",
+      "runsCompleted": 111,
+      "emptiesCount": 6,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 50.1,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "sampleCount": 1200,
+        "longFrameCount": 332,
+        "activeBodies": 0,
+        "sleepingBodies": 204,
+        "totalBodies": 204,
+        "visualFragments": 204,
+        "textureBytes": 7387200
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 204,
+        "totalBodies": 204,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 9,
+        "totalEstimatedBytes": 7387200
+      },
+      "mem": {
+        "usedJSHeapMB": 13.02,
+        "totalJSHeapMB": 49.64
+      }
+    }
+  ]
+}

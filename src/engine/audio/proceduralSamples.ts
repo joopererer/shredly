@@ -23,7 +23,12 @@ export type SoundAssetId =
   | 'impact_03'
   | 'impact_04'
   | 'bin_empty'
-  | 'undo';
+  | 'undo'
+  | 'shake_01'
+  | 'shake_02'
+  | 'compact_motor'
+  | 'compact_press'
+  | 'compact_release';
 
 export interface SoundAssetDescriptor {
   id: SoundAssetId;
@@ -57,6 +62,11 @@ export const SOUND_ASSET_CATALOG: readonly SoundAssetDescriptor[] = [
   { id: 'impact_04', category: 'impact', durationSec: 0.12, seed: 7004 },
   { id: 'bin_empty', category: 'impact', durationSec: 0.68, seed: 8001 },
   { id: 'undo', category: 'ui', durationSec: 0.24, seed: 9001 },
+  { id: 'shake_01', category: 'paper', durationSec: 0.36, seed: 8101 },
+  { id: 'shake_02', category: 'paper', durationSec: 0.34, seed: 8102 },
+  { id: 'compact_motor', category: 'motor', durationSec: 0.56, seed: 8201 },
+  { id: 'compact_press', category: 'paper', durationSec: 0.42, seed: 8202 },
+  { id: 'compact_release', category: 'ui', durationSec: 0.22, seed: 8203 },
 ];
 
 export interface MinimalAudioBuffer {
@@ -114,6 +124,14 @@ export function synthesizeAssetSamples(
     fillBinEmpty(out, sampleRate, rng);
   } else if (assetId === 'undo') {
     fillUndoDetent(out, sampleRate, rng);
+  } else if (assetId.startsWith('shake_')) {
+    fillBinShake(out, sampleRate, rng, desc.seed);
+  } else if (assetId === 'compact_motor') {
+    fillCompactMotor(out, sampleRate, rng);
+  } else if (assetId === 'compact_press') {
+    fillCompactPress(out, sampleRate, rng);
+  } else if (assetId === 'compact_release') {
+    fillCompactRelease(out, sampleRate, rng);
   }
 
   normalizeWithHeadroom(out, 0.62);
@@ -412,5 +430,91 @@ function fillUndoDetent(
     const tone = Math.sin(2 * Math.PI * (260 - 90 * norm) * t) * 0.38;
     const click = band(rng() * 2 - 1, 700, 2100, sr) * (0.45 + detent2);
     out[i] = (tone + click) * env;
+  }
+}
+
+function fillBinShake(
+  out: Float32Array,
+  sr: number,
+  rng: () => number,
+  seed: number,
+): void {
+  const bandPaper = createBandNoiseState();
+  const bandBox = createBandNoiseState();
+  const pulseCount = seed % 2 === 0 ? 3 : 4;
+  for (let i = 0; i < out.length; i += 1) {
+    const t = i / sr;
+    const norm = i / out.length;
+    const env = Math.sin(Math.PI * Math.min(1, norm)) * Math.min(1, t / 0.012);
+    const pulse = 0.35 + 0.65 * Math.abs(Math.sin(Math.PI * pulseCount * norm));
+    const white = rng() * 2 - 1;
+    const rustle = bandPaper(white, 820, 3100, sr) * 0.95;
+    const boxThud =
+      Math.sin(2 * Math.PI * 138 * t) *
+        Math.max(0, Math.sin(Math.PI * pulseCount * norm)) *
+        0.24 +
+      bandBox(white, 210, 620, sr) * 0.36;
+    out[i] = softClip((rustle + boxThud) * pulse) * env * 0.78;
+  }
+}
+
+function fillCompactMotor(
+  out: Float32Array,
+  sr: number,
+  rng: () => number,
+): void {
+  const band = createBandNoiseState();
+  let phase = 0;
+  for (let i = 0; i < out.length; i += 1) {
+    const t = i / sr;
+    const norm = i / out.length;
+    const env = Math.min(1, t / 0.035) * Math.min(1, (1 - norm) / 0.08);
+    // Low-torque linear screw actuator (drops pitch gently as resistance increases)
+    const freq = 92 - 16 * norm;
+    phase += (2 * Math.PI * freq) / sr;
+    const gear =
+      Math.sin(phase) * 0.52 +
+      Math.sin(phase * 2) * 0.24 +
+      Math.sin(phase * 3) * 0.1;
+    const brush = band(rng() * 2 - 1, 140, 560, sr) * 0.28;
+    out[i] = softClip(gear + brush) * env * 0.62;
+  }
+}
+
+function fillCompactPress(
+  out: Float32Array,
+  sr: number,
+  rng: () => number,
+): void {
+  const bandFiber = createBandNoiseState();
+  const bandDeep = createBandNoiseState();
+  for (let i = 0; i < out.length; i += 1) {
+    const t = i / sr;
+    const norm = i / out.length;
+    const env = Math.sin(Math.PI * norm) * Math.min(1, t / 0.015);
+    // Dry compressed paper crunch micro-bursts
+    const crinkle =
+      0.42 +
+      0.58 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * 19 * t + Math.sin(t * 9) * 1.4)), 2);
+    const white = rng() * 2 - 1;
+    const fiber = bandFiber(white, 1050, 3600, sr) * 0.92;
+    const body = bandDeep(white, 240, 720, sr) * 0.42;
+    out[i] = softClip((fiber * crinkle + body) * env) * 0.78;
+  }
+}
+
+function fillCompactRelease(
+  out: Float32Array,
+  sr: number,
+  rng: () => number,
+): void {
+  const band = createBandNoiseState();
+  for (let i = 0; i < out.length; i += 1) {
+    const t = i / sr;
+    const norm = i / out.length;
+    const env = Math.min(1, t / 0.004) * Math.pow(1 - norm, 1.7);
+    const latch = Math.sin(2 * Math.PI * (310 + 110 * norm) * t) * Math.exp(-t * 28) * 0.42;
+    const spring = band(rng() * 2 - 1, 680, 2200, sr) * 0.64;
+    out[i] = softClip(latch + spring) * env * 0.72;
   }
 }

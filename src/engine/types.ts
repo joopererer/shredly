@@ -1,4 +1,4 @@
-import type { MaterialId } from '../domain/types';
+import type { CutMode, MaterialId } from '../domain/types';
 
 export type ShredEventType = 'detect' | 'grip' | 'cut' | 'release' | 'impact' | 'stop';
 
@@ -8,6 +8,8 @@ export interface ShredEvent {
   timeMs: number;
   strength?: number;
   fragmentId?: string;
+  cutMode?: CutMode;
+  materialId?: MaterialId;
 }
 
 /**
@@ -28,6 +30,17 @@ export interface PaperImpactEvent {
 
 export type ShredStage = 'idle' | 'detect' | 'grip' | 'feed' | 'release' | 'settle';
 
+export interface MicroChipOffset {
+  id: string;
+  uv: [number, number, number, number];
+  dx: number;
+  dy: number;
+  width: number;
+  height: number;
+  angleOffset: number;
+  seed: number;
+}
+
 export interface Fragment {
   id: string;
   textureId: string;
@@ -38,12 +51,23 @@ export interface Fragment {
   materialId: MaterialId;
   seed: number;
   bodyId?: number;
+  /** Row index [0..rows-1] from bottom (0) to top (rows-1) for progressive row release */
+  rowIndex?: number;
+  /** Normalized release progress threshold [0, 1] along feed/release */
+  releaseThreshold?: number;
+  /** Visual piece count represented by this rigid-body proxy (1 for strip/cross, 6-8 for micro clusters) */
+  visualCount?: number;
+  /** Grouped micro-chips rendered in cluster local space (micro mode only) */
+  microChips?: readonly MicroChipOffset[];
 }
 
 export interface ShredPlan {
   jobId: string;
+  cutMode?: CutMode;
   seed: number;
   stripCount: number;
+  rigidBodyCount?: number;
+  visualFragmentCount?: number;
   fragments: readonly Fragment[];
 }
 
@@ -72,13 +96,45 @@ export interface FrameMetrics {
   frameTimeMs: number;
   p50FrameMs: number;
   p95FrameMs: number;
+  p99FrameMs?: number;
+  maxFrameMs?: number;
   sampleCount: number;
   longFrameCount: number;
+  lifetimeTotalFrames?: number;
+  lifetimeLongFrames?: number;
+  longFrameThresholdMs?: number;
+  activeFrameCount?: number;
+  activeP95FrameMs?: number;
+  activeP99FrameMs?: number;
+  activeLongFrames?: number;
+  idleLongFrames?: number;
   activeBodies: number;
   sleepingBodies: number;
   totalBodies: number;
   visualFragments: number;
+  archivedBodies?: number;
+  archivedVisualFragments?: number;
   textureBytes: number;
+  pileAtlasBytes?: number;
+  offscreenCacheBytes?: number;
+  archiveMetaBytes?: number;
+  totalRendererMemoryBytes?: number;
+  binCapacityPercent?: number;
+  binNearFull?: boolean;
+  binPhysicallyFull?: boolean;
+  throatBlocked?: boolean;
+  conservedPaperUnits?: number;
+  compactionGainPercent?: number;
+  lastAdmissionReason?: string;
+  pendingQueueCount?: number;
+  queuePreviewBytes?: number;
+  perfBreakdown?: {
+    sleepingCacheFullRebuilds: number;
+    sleepingCacheIncrementalPaints: number;
+    lastSleepingCachePaintMs: number;
+    lastEmptyBinMs: number;
+    lastResizeMs: number;
+  };
 }
 
 /**

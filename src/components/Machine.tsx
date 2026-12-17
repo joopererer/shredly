@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
 import { getCopy } from '../domain/i18n';
 import type { Language } from '../domain/types';
 import type { ShredderCanvasRenderer } from '../engine/rendering/shredderRenderer';
@@ -15,6 +15,7 @@ interface MachineProps {
   reducedMotion: boolean;
   volume: number;
   muted: boolean;
+  settingsBtnRef?: RefObject<HTMLButtonElement | null>;
   onVolumeChange: (volume: number) => void;
   onToggleMute: () => void;
   onOpenSettings: () => void;
@@ -29,6 +30,7 @@ export function Machine({
   reducedMotion,
   volume,
   muted,
+  settingsBtnRef,
   onVolumeChange,
   onToggleMute,
   onOpenSettings,
@@ -104,6 +106,7 @@ export function Machine({
           language={language}
           volume={volume}
           muted={muted}
+          {...(settingsBtnRef ? { settingsBtnRef } : {})}
           onVolumeChange={onVolumeChange}
           onToggleMute={onToggleMute}
           onOpenSettings={onOpenSettings}

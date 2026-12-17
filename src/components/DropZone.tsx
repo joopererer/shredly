@@ -1,12 +1,34 @@
-import { type ChangeEvent, type DragEvent, type RefObject, useEffect, useRef } from 'react';
+import {
+  type ChangeEvent,
+  type DragEvent,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { getCopy } from '../domain/i18n';
-import type { JobView, Language } from '../domain/types';
+import type {
+  BatchProgress,
+  BatchStatus,
+  JobMode,
+  JobView,
+  Language,
+  VisualPhase,
+} from '../domain/types';
 import type { ShredderCanvasRenderer } from '../engine/rendering/shredderRenderer';
+import { CardPile } from './CardPile';
 
 interface DropZoneProps {
   language: Language;
+  mode: JobMode;
+  adapterKind?: 'simulation' | 'disabled' | 'mock' | 'native';
   renderer: ShredderCanvasRenderer;
   currentJob: JobView | null;
+  pendingQueue?: readonly JobView[];
+  batchStatus?: BatchStatus;
+  visualPhase?: VisualPhase;
+  batchProgress?: BatchProgress;
+  reducedMotion?: boolean;
   isDragOver: boolean;
   isLoading: boolean;
   isPaused: boolean;
@@ -19,8 +41,14 @@ interface DropZoneProps {
   onLoadSample: () => void;
   onClearPreview: () => void;
   onStartShred: () => void;
+  onStartBatch?: () => void;
+  onRemovePendingCard?: (jobId: string) => void;
+  onOpenQueueDetails?: () => void;
+  onTogglePauseQueue?: () => void;
+  onStopBatch?: () => void;
   onCancelShred: () => void;
   onTogglePause: () => void;
+  onStageResize?: (width: number, height: number) => void;
 }
 
 function formatBytes(bytes: number): string {
@@ -31,8 +59,15 @@ function formatBytes(bytes: number): string {
 
 export function DropZone({
   language,
+  mode,
+  adapterKind = 'simulation',
   renderer,
   currentJob,
+  pendingQueue = [],
+  batchStatus = 'idle',
+  visualPhase = 'idle',
+  batchProgress = { total: 0, completed: 0, failed: 0 },
+  reducedMotion = false,
   isDragOver,
   isLoading,
   isPaused,
@@ -45,12 +80,22 @@ export function DropZone({
   onLoadSample,
   onClearPreview,
   onStartShred,
+  onStartBatch,
+  onRemovePendingCard,
+  onOpenQueueDetails,
+  onTogglePauseQueue,
+  onStopBatch,
   onCancelShred,
   onTogglePause,
+  onStageResize,
 }: DropZoneProps) {
   const copy = getCopy(language);
   const stageRef = useRef<HTMLElement | null>(null);
   const feedCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [stageSize, setStageSize] = useState<{ width: number; height: number }>({
+    width: 372,
+    height: 220,
+  });
 
   useEffect(() => {
     const canvas = feedCanvasRef.current;
@@ -62,6 +107,14 @@ export function DropZone({
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
       renderer.resizeFeed?.(rect.width, rect.height, window.devicePixelRatio || 1);
+      if (rect.width > 0 && rect.height > 0) {
+        onStageResize?.(rect.width, rect.height);
+        setStageSize((prev) =>
+          Math.abs(prev.width - rect.width) > 2 || Math.abs(prev.height - rect.height) > 2
+            ? { width: rect.width, height: rect.height }
+            : prev,
+        );
+      }
     };
 
     updateSize();
@@ -77,17 +130,44 @@ export function DropZone({
     }
 
     return undefined;
-  }, [renderer]);
+  }, [renderer, onStageResize]);
 
+  const isExtracting = visualPhase === 'extracting' || visualPhase === 'aligned';
   const isActiveShred =
-    currentJob?.state === 'feeding' || currentJob?.state === 'shredding';
+    isExtracting ||
+    currentJob?.state === 'feeding' ||
+    currentJob?.state === 'shredding';
   const isQueued = currentJob?.state === 'queued';
-  const isCompleted = currentJob?.state === 'completed';
+  const hasCardPile = pendingQueue.length > 0;
+  const isCompleted = !hasCardPile && currentJob?.state === 'completed';
+  const isUnknown = !hasCardPile && currentJob?.state === 'unknown';
+  const isPendingOrCommitting =
+    currentJob?.state === 'pending_undo' || currentJob?.state === 'committing';
+
+  const completedTitle =
+    currentJob?.mode === 'trash'
+      ? currentJob.isMockTrash
+        ? copy.mockTrashCompletedTitle
+        : copy.trashCompletedTitle
+      : copy.shredCompletedTitle;
+  const completedSub =
+    currentJob?.mode === 'trash'
+      ? currentJob.isMockTrash
+        ? copy.mockTrashCompletedSub
+        : copy.trashCompletedSub
+      : copy.shredCompletedSub;
+
+  const idleHintSub =
+    mode === 'trash'
+      ? adapterKind === 'mock'
+        ? copy.modeTrashMockDesc
+        : copy.modeTrashDesc
+      : copy.dropHintSub;
 
   return (
     <section
       ref={stageRef}
-      className={`dropzone-stage${isDragOver ? ' is-drag-over' : ''}${isQueued || isActiveShred ? ' has-preview' : ''}`}
+      className={`dropzone-stage${isDragOver ? ' is-drag-over' : ''}${isQueued || isActiveShred || hasCardPile ? ' has-preview' : ''}${isActiveShred ? ' is-foreground-shred' : ''}`}
       aria-label={copy.dropHintTitle}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -99,16 +179,53 @@ export function DropZone({
         ref={fileInputRef}
         className="sr-only"
         type="file"
+        multiple
         tabIndex={-1}
         aria-hidden="true"
         accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
         onChange={onFileInputChange}
       />
 
-      {currentJob?.state === 'queued' ? (
+      {hasCardPile ? (
+        <CardPile
+          language={language}
+          pendingQueue={pendingQueue}
+          activeJob={currentJob}
+          batchStatus={batchStatus}
+          visualPhase={visualPhase}
+          batchProgress={batchProgress}
+          reducedMotion={reducedMotion}
+          isLoading={isLoading}
+          isPaused={isPaused}
+          stageWidth={stageSize.width}
+          stageHeight={stageSize.height}
+          onStartBatch={() => {
+            onStartBatch?.();
+          }}
+          onAddMore={onSelectFileClick}
+          onRemoveCard={(id) => {
+            onRemovePendingCard?.(id);
+          }}
+          onOpenQueueDetails={() => {
+            onOpenQueueDetails?.();
+          }}
+          onTogglePauseAnimation={onTogglePause}
+          onTogglePauseQueue={() => {
+            onTogglePauseQueue?.();
+          }}
+          onCancelCurrent={onCancelShred}
+          onStopBatch={() => {
+            onStopBatch?.();
+          }}
+        />
+      ) : currentJob?.state === 'queued' ? (
         <div className="preview-sheet-wrap">
           <div className="preview-meta-bar">
-            <span className="preview-filename" title={currentJob.name}>
+            <span
+              className="preview-filename"
+              title={currentJob.name}
+              aria-label={currentJob.name}
+            >
               {currentJob.name}
             </span>
             <span className="preview-dims">
@@ -145,14 +262,26 @@ export function DropZone({
           </div>
         </div>
       ) : currentJob &&
-        (currentJob.state === 'feeding' || currentJob.state === 'shredding') ? (
+        (isExtracting ||
+          currentJob.state === 'feeding' ||
+          currentJob.state === 'shredding') ? (
         <div className="preview-sheet-wrap is-active-shred">
           <div className="preview-meta-bar">
-            <span className="preview-filename" title={currentJob.name}>
+            <span
+              className="preview-filename"
+              title={currentJob.name}
+              aria-label={currentJob.name}
+            >
               {currentJob.name}
             </span>
             <span className="shredding-pill">
-              {isPaused ? copy.pausedLabel : copy.shreddingLabel}
+              {isPaused
+                ? copy.pausedLabel
+                : visualPhase === 'aligned'
+                  ? copy.queueAlignedLabel
+                  : visualPhase === 'extracting'
+                    ? copy.queueExtractingLabel
+                    : copy.shreddingLabel}
             </span>
           </div>
 
@@ -175,6 +304,32 @@ export function DropZone({
 
           <div className="preview-canvas-spacer" aria-hidden="true" />
         </div>
+      ) : isUnknown ? (
+        <div className="dropzone-empty">
+          <div className="dropzone-icon-tray" aria-hidden="true">
+            !
+          </div>
+          <p className="dropzone-title">{copy.trashUnknownTitle}</p>
+          <p className="dropzone-sub">{copy.trashUnknownSub}</p>
+          <div className="dropzone-actions">
+            <button
+              type="button"
+              className="tactile-btn primary"
+              onClick={onSelectFileClick}
+              disabled={isLoading}
+            >
+              {copy.selectFileBtn}
+            </button>
+            <button
+              type="button"
+              className="tactile-btn"
+              onClick={onLoadSample}
+              disabled={isLoading}
+            >
+              {copy.sampleBtn}
+            </button>
+          </div>
+        </div>
       ) : isCompleted ? (
         <div className="dropzone-empty">
           <div className="dropzone-icon-tray is-done" aria-hidden="true">
@@ -182,8 +337,8 @@ export function DropZone({
               <path d="m5 12 5 5L20 7" />
             </svg>
           </div>
-          <p className="dropzone-title">{copy.shredCompletedTitle}</p>
-          <p className="dropzone-sub">{copy.shredCompletedSub}</p>
+          <p className="dropzone-title">{completedTitle}</p>
+          <p className="dropzone-sub">{completedSub}</p>
           <div className="dropzone-actions">
             <button
               type="button"
@@ -215,13 +370,13 @@ export function DropZone({
           <p className="dropzone-title">
             {isDragOver ? copy.dropActiveTitle : copy.dropHintTitle}
           </p>
-          <p className="dropzone-sub">{copy.dropHintSub}</p>
+          <p className="dropzone-sub">{idleHintSub}</p>
           <div className="dropzone-actions">
             <button
               type="button"
               className="tactile-btn primary"
               onClick={onSelectFileClick}
-              disabled={isLoading}
+              disabled={isLoading || isPendingOrCommitting}
             >
               {copy.selectFileBtn}
             </button>
@@ -229,7 +384,7 @@ export function DropZone({
               type="button"
               className="tactile-btn"
               onClick={onLoadSample}
-              disabled={isLoading}
+              disabled={isLoading || isPendingOrCommitting}
             >
               {copy.sampleBtn}
             </button>

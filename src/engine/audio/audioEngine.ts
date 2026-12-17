@@ -1,4 +1,4 @@
-import type { MaterialId } from '../../domain/types';
+import type { CutMode, MaterialId } from '../../domain/types';
 import type {
   AudioTelemetry,
   EngineDisposable,
@@ -33,6 +33,7 @@ export interface AudioEngine extends EngineDisposable {
     jobId: string;
     speed: number;
     materialId: MaterialId;
+    cutMode?: CutMode;
   }): void;
   handleEvent(event: ShredEvent): void;
   handlePaperImpact?(event: PaperImpactEvent): void;
@@ -41,6 +42,10 @@ export interface AudioEngine extends EngineDisposable {
   onResume?(reason?: PauseReason): void;
   onCancelJob?(jobId: string): void;
   onBinEmpty?(hadFragments?: boolean): void;
+  onBinShake?(intensityNorm?: number): void;
+  onBinCompactStart?(): void;
+  onBinCompactPress?(): void;
+  onBinCompactEnd?(): void;
   playTestSample?(): Promise<void>;
   getCaptureMediaStream?(): MediaStream | null;
   getTelemetry?(): AudioTelemetry;
@@ -86,6 +91,14 @@ export class M0AudioEngineStub implements AudioEngine {
   onCancelJob(): void {}
 
   onBinEmpty(): void {}
+
+  onBinShake(): void {}
+
+  onBinCompactStart(): void {}
+
+  onBinCompactPress(): void {}
+
+  onBinCompactEnd(): void {}
 
   async playTestSample(): Promise<void> {
     await Promise.resolve();

@@ -1,7 +1,9 @@
-import type { MaterialId } from '../../domain/types';
-import type { Fragment, ShredPlan } from '../types';
+import type { CutMode, MaterialId } from '../../domain/types';
+import type { Fragment, MicroChipOffset, ShredPlan } from '../types';
 
 export const DEFAULT_STRIP_RANGE: readonly [number, number] = [18, 30];
+export const CROSS_PIECE_RANGE: readonly [number, number] = [60, 96];
+export const MICRO_PIECE_RANGE: readonly [number, number] = [160, 240];
 export const STRIP_WIDTH_JITTER = 0.08;
 
 /**
@@ -66,6 +68,7 @@ export interface SliceRequest {
   imageWidth: number;
   imageHeight: number;
   materialId: MaterialId;
+  cutMode?: CutMode;
   stripCount?: number;
   seed?: number;
 }
@@ -74,17 +77,54 @@ export interface GeometrySlicer {
   createPlan(request: SliceRequest): ShredPlan;
 }
 
+function buildJitteredPartitions(
+  count: number,
+  jitterAmount: number,
+  rng: () => number,
+): number[] {
+  const weights: number[] = [];
+  let sum = 0;
+  for (let i = 0; i < count; i += 1) {
+    const w = 1 + (rng() * 2 - 1) * jitterAmount;
+    weights.push(w);
+    sum += w;
+  }
+  const edges: number[] = [0];
+  let cursor = 0;
+  for (let i = 0; i < count; i += 1) {
+    cursor = i === count - 1 ? 1 : cursor + (weights[i] ?? 1) / sum;
+    edges.push(cursor);
+  }
+  return edges;
+}
+
 /**
- * Deterministic UV strip planner.
- * Partitions horizontal UV [0, 1] across 18–30 strips with ±8% controllable
- * width variation, zero gaps, and zero overlap.
+ * Deterministic multi-mode UV slicer supporting:
+ * - `strip`: 18–30 full-height strips (classic baseline)
+ * - `cross`: 60–96 grid segments released progressively row-by-row
+ * - `micro`: 160–240 micro chips bundled into 28–32 rigid-body cluster proxies
  */
 export class DeterministicStripSlicer implements GeometrySlicer {
   createPlan(request: SliceRequest): ShredPlan {
     const seed = request.seed ?? hashStringToSeed(request.jobId);
     const rng = createSeededRng(seed);
-    const [minStrips, maxStrips] = DEFAULT_STRIP_RANGE;
+    const cutMode: CutMode = request.cutMode ?? 'strip';
 
+    if (cutMode === 'cross') {
+      return this.createCrossPlan(request, seed, rng);
+    }
+    if (cutMode === 'micro') {
+      return this.createMicroPlan(request, seed, rng);
+    }
+    return this.createStripPlan(request, seed, rng);
+  }
+
+  private createStripPlan(
+    request: SliceRequest,
+    seed: number,
+    rng: () => number,
+  ): ShredPlan {
+    const [minStrips, maxStrips] = DEFAULT_STRIP_RANGE;
     const aspect =
       request.imageHeight > 0 ? request.imageWidth / request.imageHeight : 1;
     const autoCount = Math.round(22 + Math.min(6, Math.max(-4, (aspect - 1) * 4)));
@@ -93,37 +133,179 @@ export class DeterministicStripSlicer implements GeometrySlicer {
       Math.min(maxStrips, request.stripCount ?? autoCount),
     );
 
-    const rawWeights: number[] = [];
-    let weightSum = 0;
-    for (let i = 0; i < count; i += 1) {
-      const jitter = (rng() * 2 - 1) * STRIP_WIDTH_JITTER;
-      const weight = 1 + jitter;
-      rawWeights.push(weight);
-      weightSum += weight;
-    }
-
+    const uEdges = buildJitteredPartitions(count, STRIP_WIDTH_JITTER, rng);
     const fragments: Fragment[] = [];
-    let uCursor = 0;
+
     for (let i = 0; i < count; i += 1) {
-      const weight = rawWeights[i] ?? 1;
-      const uNext = i === count - 1 ? 1 : uCursor + weight / weightSum;
-      const widthRatio = uNext - uCursor;
+      const u0 = uEdges[i] ?? 0;
+      const u1 = uEdges[i + 1] ?? 1;
       fragments.push({
         id: `${request.jobId}:strip:${String(i)}`,
         textureId: request.textureId,
-        uv: [uCursor, 0, uNext, 1],
-        width: request.imageWidth * widthRatio,
+        uv: [u0, 0, u1, 1],
+        width: request.imageWidth * (u1 - u0),
         height: request.imageHeight,
         materialId: request.materialId,
         seed: Math.floor(rng() * 0xffffffff),
+        visualCount: 1,
       });
-      uCursor = uNext;
     }
 
     return {
       jobId: request.jobId,
+      cutMode: 'strip',
       seed,
       stripCount: count,
+      rigidBodyCount: count,
+      visualFragmentCount: count,
+      fragments,
+    };
+  }
+
+  private createCrossPlan(
+    request: SliceRequest,
+    seed: number,
+    rng: () => number,
+  ): ShredPlan {
+    const aspect =
+      request.imageHeight > 0 ? request.imageWidth / request.imageHeight : 1;
+    const cols = Math.max(9, Math.min(12, Math.round(10 + (aspect - 1) * 1.5)));
+    const rows = Math.max(6, Math.min(8, Math.round(78 / cols)));
+    const total = cols * rows;
+
+    const uEdges = buildJitteredPartitions(cols, 0.08, rng);
+    const vEdges = buildJitteredPartitions(rows, 0.06, rng);
+    const fragments: Fragment[] = [];
+
+    // Order bottom row (v -> 1) first so rows release sequentially as sheet enters throat
+    for (let rFromBottom = 0; rFromBottom < rows; rFromBottom += 1) {
+      const rowTopIdx = rows - 1 - rFromBottom;
+      const v0 = vEdges[rowTopIdx] ?? 0;
+      const v1 = vEdges[rowTopIdx + 1] ?? 1;
+      for (let c = 0; c < cols; c += 1) {
+        const u0 = uEdges[c] ?? 0;
+        const u1 = uEdges[c + 1] ?? 1;
+        const jitter = (rng() - 0.5) * 0.05;
+        const threshold = Math.min(
+          0.98,
+          Math.max(0.05, (rFromBottom + 0.85) / rows + jitter),
+        );
+        fragments.push({
+          id: `${request.jobId}:cross:${String(rFromBottom)}:${String(c)}`,
+          textureId: request.textureId,
+          uv: [u0, v0, u1, v1],
+          width: request.imageWidth * (u1 - u0),
+          height: request.imageHeight * (v1 - v0),
+          materialId: request.materialId,
+          seed: Math.floor(rng() * 0xffffffff),
+          rowIndex: rFromBottom,
+          releaseThreshold: threshold,
+          visualCount: 1,
+        });
+      }
+    }
+
+    return {
+      jobId: request.jobId,
+      cutMode: 'cross',
+      seed,
+      stripCount: total,
+      rigidBodyCount: total,
+      visualFragmentCount: total,
+      fragments,
+    };
+  }
+
+  private createMicroPlan(
+    request: SliceRequest,
+    seed: number,
+    rng: () => number,
+  ): ShredPlan {
+    // 14-16 cols x 12-14 rows => 168-224 visual chips grouped into 28-32 rigid clusters
+    const aspect =
+      request.imageHeight > 0 ? request.imageWidth / request.imageHeight : 1;
+    const cols = aspect >= 1.15 ? 16 : 14;
+    const rows = 12;
+    const totalChips = cols * rows;
+
+    const clusterCols = cols / 2; // 7 or 8
+    const clusterRows = 4; // 3 chip rows per cluster row
+
+    const uEdges = buildJitteredPartitions(cols, 0.06, rng);
+    const vEdges = buildJitteredPartitions(rows, 0.05, rng);
+
+    const fragments: Fragment[] = [];
+    for (let brBottom = 0; brBottom < clusterRows; brBottom += 1) {
+      const topBlockRow = clusterRows - 1 - brBottom;
+      const rStart = topBlockRow * 3;
+      const rEnd = rStart + 3;
+      const cv0 = vEdges[rStart] ?? 0;
+      const cv1 = vEdges[rEnd] ?? 1;
+
+      for (let bc = 0; bc < clusterCols; bc += 1) {
+        const cStart = bc * 2;
+        const cEnd = cStart + 2;
+        const cu0 = uEdges[cStart] ?? 0;
+        const cu1 = uEdges[cEnd] ?? 1;
+        const cUspan = Math.max(0.0001, cu1 - cu0);
+        const cVspan = Math.max(0.0001, cv1 - cv0);
+
+        const chips: MicroChipOffset[] = [];
+        for (let r = rStart; r < rEnd; r += 1) {
+          const y0 = vEdges[r] ?? cv0;
+          const y1 = vEdges[r + 1] ?? cv1;
+          for (let c = cStart; c < cEnd; c += 1) {
+            const x0 = uEdges[c] ?? cu0;
+            const x1 = uEdges[c + 1] ?? cu1;
+            const chipCenterU = (x0 + x1) * 0.5;
+            const chipCenterV = (y0 + y1) * 0.5;
+            const clusterCenterU = (cu0 + cu1) * 0.5;
+            const clusterCenterV = (cv0 + cv1) * 0.5;
+
+            const dxScatter = (rng() - 0.5) * 0.14;
+            const dyScatter = (rng() - 0.5) * 0.14;
+            chips.push({
+              id: `${request.jobId}:chip:${String(r)}:${String(c)}`,
+              uv: [x0, y0, x1, y1],
+              dx: Math.max(-0.42, Math.min(0.42, (chipCenterU - clusterCenterU) / cUspan + dxScatter)),
+              dy: Math.max(-0.42, Math.min(0.42, (chipCenterV - clusterCenterV) / cVspan + dyScatter)),
+              width: (x1 - x0) / cUspan,
+              height: (y1 - y0) / cVspan,
+              angleOffset: (rng() - 0.5) * 0.68,
+              seed: Math.floor(rng() * 0xffffffff),
+            });
+          }
+        }
+
+        const jitter = (rng() - 0.5) * 0.06;
+        const threshold = Math.min(
+          0.98,
+          Math.max(0.08, (brBottom + 0.85) / clusterRows + jitter),
+        );
+
+        fragments.push({
+          id: `${request.jobId}:micro:${String(brBottom)}:${String(bc)}`,
+          textureId: request.textureId,
+          uv: [cu0, cv0, cu1, cv1],
+          width: request.imageWidth * cUspan,
+          height: request.imageHeight * cVspan,
+          materialId: request.materialId,
+          seed: Math.floor(rng() * 0xffffffff),
+          rowIndex: brBottom,
+          releaseThreshold: threshold,
+          visualCount: chips.length,
+          microChips: chips,
+        });
+      }
+    }
+
+    return {
+      jobId: request.jobId,
+      cutMode: 'micro',
+      seed,
+      stripCount: fragments.length,
+      rigidBodyCount: fragments.length,
+      visualFragmentCount: totalChips,
       fragments,
     };
   }

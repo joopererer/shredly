@@ -1,4 +1,4 @@
-import type { MaterialId } from '../../domain/types';
+import type { CutMode, MaterialId } from '../../domain/types';
 import manifestJson from '../../assets/sounds/manifest.json';
 import { createSeededRng } from '../geometry/slicer';
 import { MATERIAL_PROFILES } from '../materials/materials';
@@ -87,6 +87,7 @@ export class WebAudioEngine implements AudioEngine {
   private activeJobId: string | null = null;
   private activeJobSpeed = 1;
   private activeMaterial: MaterialId = 'plain_paper';
+  private activeCutMode: CutMode = 'strip';
   private activeStage: ShredStage = 'idle';
   private motorLoadSmoothed = 0;
 
@@ -215,10 +216,12 @@ export class WebAudioEngine implements AudioEngine {
     jobId: string;
     speed: number;
     materialId: MaterialId;
+    cutMode?: CutMode;
   }): void {
     this.activeJobId = params.jobId;
     this.activeJobSpeed = clamp(params.speed, 0.75, 1.5);
     this.activeMaterial = params.materialId;
+    this.activeCutMode = params.cutMode ?? 'strip';
     this.activeStage = 'detect';
     this.motorLoadSmoothed = 0.2;
     this.cutIndex = 0;
@@ -304,11 +307,20 @@ export class WebAudioEngine implements AudioEngine {
       const assetId = cutVariants[this.cutIndex % cutVariants.length] ?? 'cut_01';
       this.cutIndex += 1;
 
-      const matDensityFactor =
-        MATERIAL_PROFILES[this.activeMaterial].density / 0.001;
+      const matProfile = MATERIAL_PROFILES[this.activeMaterial];
+      const matAudio = matProfile.audio;
+      const modePitchBoost =
+        this.activeCutMode === 'micro'
+          ? 1.12
+          : this.activeCutMode === 'cross'
+            ? 1.05
+            : 1.0;
+      const modeGainBoost =
+        this.activeCutMode === 'cross' && this.cutIndex % 3 === 0 ? 1.12 : 1.0;
+
       const gain = clamp(
-        (0.54 + 0.14 * Math.min(1.5, matDensityFactor)) * this.randomDbFactor(),
-        0.2,
+        0.58 * matAudio.cutGainScale * modeGainBoost * this.randomDbFactor(),
+        0.18,
         0.95,
       );
 
@@ -320,14 +332,18 @@ export class WebAudioEngine implements AudioEngine {
         whenSec: playAt,
         gain,
         playbackRate: clamp(
-          this.randomRate() * (0.94 + (this.activeJobSpeed - 1) * 0.2),
-          0.84,
-          1.18,
+          this.randomRate() *
+            matAudio.pitchBias *
+            modePitchBoost *
+            (0.94 + (this.activeJobSpeed - 1) * 0.2),
+          0.72,
+          1.45,
         ),
       });
 
-      // Layer soft continuous paper rustle every ~4th cut
-      if (this.cutIndex % 4 === 1) {
+      // Layer material-shaped continuous paper rustle
+      const rustleEvery = this.activeCutMode === 'micro' ? 2 : 4;
+      if (this.cutIndex % rustleEvery === 1) {
         const rustleVariants = [
           'rustle_01',
           'rustle_02',
@@ -335,7 +351,7 @@ export class WebAudioEngine implements AudioEngine {
           'rustle_04',
         ] as const;
         const rustleId =
-          rustleVariants[Math.floor(this.cutIndex / 4) % rustleVariants.length] ??
+          rustleVariants[Math.floor(this.cutIndex / rustleEvery) % rustleVariants.length] ??
           'rustle_01';
         this.playOneShot({
           assetId: rustleId,
@@ -343,11 +359,12 @@ export class WebAudioEngine implements AudioEngine {
           bus: 'paper',
           priority: 2,
           whenSec: playAt,
-          gain: 0.44 * this.randomDbFactor(),
-          playbackRate: this.randomRate(),
+          gain: clamp(0.42 * matAudio.rustleGainScale * this.randomDbFactor(), 0.14, 0.8),
+          playbackRate: clamp(this.randomRate() * matAudio.pitchBias, 0.75, 1.4),
         });
       }
     } else if (event.type === 'release') {
+      const matAudio = MATERIAL_PROFILES[this.activeMaterial].audio;
       this.stopMotorLoopAt(playAt + 0.08, 0.09);
       this.playMotorStopOnce(event.jobId, playAt + 0.05);
       this.playOneShot({
@@ -356,8 +373,8 @@ export class WebAudioEngine implements AudioEngine {
         bus: 'paper',
         priority: 3,
         whenSec: playAt,
-        gain: 0.8,
-        playbackRate: this.randomRate(),
+        gain: clamp(0.78 * matAudio.cutGainScale, 0.2, 0.95),
+        playbackRate: clamp(this.randomRate() * matAudio.pitchBias, 0.78, 1.32),
       });
     } else if (event.type === 'stop') {
       this.stopMotorLoopAt(playAt, 0.04);
@@ -407,7 +424,10 @@ export class WebAudioEngine implements AudioEngine {
         now,
         0.05,
       );
-      const cutoff = 520 + this.motorLoadSmoothed * 560;
+      const cutoff =
+        460 +
+        this.motorLoadSmoothed *
+          clamp((MATERIAL_PROFILES[this.activeMaterial].audio.filterCutoffHz - 1200) * 0.28, 360, 950);
       this.motorFilterNode.frequency.setTargetAtTime(cutoff, now, 0.05);
     }
 
@@ -434,11 +454,14 @@ export class WebAudioEngine implements AudioEngine {
 
     const variants = ['impact_01', 'impact_02', 'impact_03', 'impact_04'] as const;
     const assetId = variants[Math.floor(this.rng() * variants.length)] ?? 'impact_01';
+    const matAudio = MATERIAL_PROFILES[event.materialId].audio;
     const pan = clamp((event.panX * 2 - 1) * 0.35, -0.35, 0.35);
     const gain = clamp(
-      (0.16 + event.intensityProxy * 0.56) * this.randomDbFactor(),
+      (0.16 + event.intensityProxy * 0.56) *
+        matAudio.impactGainScale *
+        this.randomDbFactor(),
       0.08,
-      0.78,
+      0.82,
     );
 
     const handle = this.playOneShot({
@@ -448,7 +471,7 @@ export class WebAudioEngine implements AudioEngine {
       priority: 1,
       whenSec: now + 0.004,
       gain,
-      playbackRate: this.randomRate(),
+      playbackRate: clamp(this.randomRate() * matAudio.pitchBias, 0.76, 1.38),
       pan,
     });
     if (handle) {
@@ -462,6 +485,8 @@ export class WebAudioEngine implements AudioEngine {
     else this.visibilityPaused = true;
 
     this.stopMotorLoop(0.025);
+    this.voicePool.stopJobVoices('ui-shake-bin', 0.02);
+    this.voicePool.stopJobVoices('ui-compact-bin', 0.02);
     if (this.activeJobId) {
       this.voicePool.stopJobVoices(this.activeJobId, 0.025);
     }
@@ -509,6 +534,8 @@ export class WebAudioEngine implements AudioEngine {
   }
 
   onBinEmpty(hadFragments = true): void {
+    this.voicePool.stopJobVoices('ui-shake-bin', 0.02);
+    this.voicePool.stopJobVoices('ui-compact-bin', 0.02);
     this.voicePool.stopBusVoices('impact', 0.025);
     if (
       hadFragments &&
@@ -527,6 +554,89 @@ export class WebAudioEngine implements AudioEngine {
         playbackRate: 1,
       });
     }
+  }
+
+  onBinShake(intensityNorm = 1): void {
+    if (this.disposed || this.muted || this.isPaused) return;
+    if (!this.ctx || !this.graph || !this.isContextRunning) return;
+    this.voicePool.stopJobVoices('ui-shake-bin', 0.02);
+    const now = this.getSafeNow() + 0.005;
+    const gain = clamp(0.62 * intensityNorm, 0.25, 0.85);
+    this.playOneShot({
+      assetId: 'shake_01',
+      jobId: 'ui-shake-bin',
+      bus: 'paper',
+      priority: 3,
+      whenSec: now,
+      gain,
+      playbackRate: this.randomRate(),
+      pan: -0.18,
+    });
+    this.playOneShot({
+      assetId: 'shake_02',
+      jobId: 'ui-shake-bin',
+      bus: 'paper',
+      priority: 3,
+      whenSec: now + 0.28,
+      gain: gain * 0.9,
+      playbackRate: this.randomRate(),
+      pan: 0.18,
+    });
+  }
+
+  onBinCompactStart(): void {
+    if (this.disposed || this.muted || this.isPaused) return;
+    if (!this.ctx || !this.graph || !this.isContextRunning) return;
+    this.voicePool.stopJobVoices('ui-compact-bin', 0.02);
+    const now = this.getSafeNow() + 0.005;
+    this.playOneShot({
+      assetId: 'sensor_click',
+      jobId: 'ui-compact-bin',
+      bus: 'ui',
+      priority: 3,
+      whenSec: now,
+      gain: 0.4,
+      playbackRate: 0.92,
+    });
+    this.playOneShot({
+      assetId: 'compact_motor',
+      jobId: 'ui-compact-bin',
+      bus: 'motor',
+      priority: 4,
+      whenSec: now + 0.03,
+      gain: 0.68,
+      playbackRate: 1,
+    });
+  }
+
+  onBinCompactPress(): void {
+    if (this.disposed || this.muted || this.isPaused) return;
+    if (!this.ctx || !this.graph || !this.isContextRunning) return;
+    const now = this.getSafeNow() + 0.005;
+    this.playOneShot({
+      assetId: 'compact_press',
+      jobId: 'ui-compact-bin',
+      bus: 'paper',
+      priority: 3,
+      whenSec: now,
+      gain: 0.72,
+      playbackRate: this.randomRate(),
+    });
+  }
+
+  onBinCompactEnd(): void {
+    if (this.disposed || this.muted || this.isPaused) return;
+    if (!this.ctx || !this.graph || !this.isContextRunning) return;
+    const now = this.getSafeNow() + 0.005;
+    this.playOneShot({
+      assetId: 'compact_release',
+      jobId: 'ui-compact-bin',
+      bus: 'ui',
+      priority: 3,
+      whenSec: now,
+      gain: 0.52,
+      playbackRate: 1,
+    });
   }
 
   async playTestSample(): Promise<void> {

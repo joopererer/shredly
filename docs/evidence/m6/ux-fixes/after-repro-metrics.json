@@ -1,0 +1,140 @@
+{
+  "layoutMetrics": [
+    {
+      "viewport": "340x460",
+      "appliance": {
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 460
+      },
+      "canvasBacking": {
+        "feed": "316x176",
+        "bin": "316x148"
+      }
+    },
+    {
+      "viewport": "560x780",
+      "appliance": {
+        "x": 12,
+        "y": 12,
+        "width": 536,
+        "height": 756
+      },
+      "canvasBacking": {
+        "feed": "501x312",
+        "bin": "501x267"
+      }
+    },
+    {
+      "viewport": "800x900",
+      "appliance": {
+        "x": 80.5,
+        "y": 18,
+        "width": 639,
+        "height": 864
+      },
+      "canvasBacking": {
+        "feed": "599x357",
+        "bin": "599x305"
+      }
+    },
+    {
+      "viewport": "1033x979",
+      "appliance": {
+        "x": 170.5,
+        "y": 22,
+        "width": 692,
+        "height": 935
+      },
+      "canvasBacking": {
+        "feed": "651x392",
+        "bin": "651x337"
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "appliance": {
+        "x": 576.5,
+        "y": 22,
+        "width": 767,
+        "height": 1036
+      },
+      "canvasBacking": {
+        "feed": "726x444",
+        "bin": "726x386"
+      }
+    }
+  ],
+  "solidStats": {
+    "canvasPx": "563x342",
+    "sampleRows": 234,
+    "anomalySeams": 0,
+    "sampleSeams": []
+  },
+  "gradStats": {
+    "canvasPx": "563x342",
+    "sampleRows": 234,
+    "anomalySeams": 6,
+    "sampleSeams": [
+      {
+        "y": 128,
+        "lap": 0.5
+      },
+      {
+        "y": 129,
+        "lap": 0.5
+      },
+      {
+        "y": 152,
+        "lap": 0.5
+      },
+      {
+        "y": 153,
+        "lap": 0.5
+      },
+      {
+        "y": 176,
+        "lap": 0.5
+      },
+      {
+        "y": 177,
+        "lap": 0.5
+      }
+    ]
+  },
+  "transStats": {
+    "canvasPx": "563x342",
+    "sampleRows": 234,
+    "anomalySeams": 5,
+    "sampleSeams": [
+      {
+        "y": 12,
+        "lap": 3.833
+      },
+      {
+        "y": 13,
+        "lap": 23
+      },
+      {
+        "y": 14,
+        "lap": 26.833
+      },
+      {
+        "y": 226,
+        "lap": 30.667
+      },
+      {
+        "y": 227,
+        "lap": 30.667
+      }
+    ]
+  },
+  "activeAfterResize": "shredding",
+  "binStatsAfterResize": {
+    "awakeBodies": 20,
+    "sleepingBodies": 0,
+    "totalBodies": 20,
+    "escapedRecoveryCount": 0
+  }
+}

@@ -1,8 +1,10 @@
 import { getCopy } from '../domain/i18n';
-import type { AppStats, JobView, Language } from '../domain/types';
+import type { AppStats, JobMode, JobView, Language } from '../domain/types';
 
 interface StatusBarProps {
   language: Language;
+  mode: JobMode;
+  adapterKind?: 'simulation' | 'disabled' | 'mock' | 'native';
   currentJob: JobView | null;
   hasError: boolean;
   isPaused: boolean;
@@ -11,6 +13,8 @@ interface StatusBarProps {
 
 export function StatusBar({
   language,
+  mode,
+  adapterKind = 'simulation',
   currentJob,
   hasError,
   isPaused,
@@ -24,20 +28,49 @@ export function StatusBar({
   } else if (currentJob) {
     if (isPaused) {
       taskSummary = `${copy.statusPaused}: ${currentJob.name}`;
-    } else if (currentJob.state === 'feeding' || currentJob.state === 'shredding') {
+    } else if (
+      currentJob.state === 'feeding' ||
+      currentJob.state === 'shredding' ||
+      currentJob.state === 'pending_undo' ||
+      currentJob.state === 'committing' ||
+      currentJob.state === 'unknown'
+    ) {
       taskSummary = `${copy.jobStates[currentJob.state]}: ${currentJob.name}`;
     } else if (currentJob.state === 'completed') {
-      taskSummary = `${copy.statusCompleted}: ${currentJob.name}`;
+      const doneLabel =
+        currentJob.mode === 'trash'
+          ? currentJob.isMockTrash
+            ? copy.mockTrashCompletedTitle
+            : copy.trashCompletedTitle
+          : copy.statusCompleted;
+      taskSummary = `${doneLabel}: ${currentJob.name}`;
     } else {
       taskSummary = `${copy.statusPreviewLoaded}: ${currentJob.name}`;
     }
   }
 
+  const isMockTrashMode = mode === 'trash' && adapterKind === 'mock';
+  const modeLabel =
+    mode === 'trash'
+      ? isMockTrashMode
+        ? copy.modeTrashMock
+        : copy.modeTrashActive
+      : copy.modeSimulation;
+  const modeDesc =
+    mode === 'trash'
+      ? isMockTrashMode
+        ? copy.modeTrashMockDesc
+        : copy.modeTrashDesc
+      : copy.modeSimulationDesc;
+
   return (
     <footer className="status-bar" aria-label="Status bar">
       <div className="status-left">
-        <span className="mode-badge" title={copy.modeSimulationDesc}>
-          {copy.modeSimulation}
+        <span
+          className={`mode-badge${mode === 'trash' ? ' is-trash' : ''}${isMockTrashMode ? ' is-mock' : ''}`}
+          title={modeDesc}
+        >
+          {modeLabel}
         </span>
         <span className="status-task-text" title={taskSummary}>
           {taskSummary}

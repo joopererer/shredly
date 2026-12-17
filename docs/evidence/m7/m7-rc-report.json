@@ -1,0 +1,73 @@
+{
+  "version": "0.1.0-rc.3",
+  "milestone": "M7",
+  "generatedAt": "2026-12-15T19:43:30+01:00",
+  "tracks": {
+    "trackA_simulationOnlyRC": "GO",
+    "trackB_realTrashMode": "NO-GO"
+  },
+  "checks": {
+    "typecheck": "pass (exit 0)",
+    "lint": "pass (exit 0, 0 errors/warnings)",
+    "vitest": "pass (10 files, 40 tests)",
+    "viteBuild": "pass (59 modules, 486.59 kB; MockTrashHarnessBridge hits = 0)",
+    "cargoFmt": "pass (exit 0)",
+    "cargoClippy": "pass (0 warnings)",
+    "cargoCheck": "pass (all targets)",
+    "cargoTest": "pass (2 unit + 11 security_s01_s06 integration tests)",
+    "playwrightE2E": "pass (11 specs, 4.6m; non-overlapping card-pile alert audit passed; strip/cross/micro empty-bin same-source showcase captured; 3-card batch A/V muxVerified=true)",
+    "stress10m": {
+      "durationMs": 603775,
+      "runsCompleted": 108,
+      "emptiesCount": 28,
+      "finalFps": 59.9,
+      "finalP50FrameMs": 16.7,
+      "finalP95FrameMs": 16.8,
+      "finalP99FrameMs": 33.4,
+      "maxSampleP95FrameMs": 66.6,
+      "maxActiveP95FrameMs": 66.6,
+      "maxP99FrameMs": 166.7,
+      "maxFrameMsObserved": 416.6,
+      "longFrameThresholdMs": 25,
+      "lifetimeTotalFrames": 29488,
+      "lifetimeLongFrames": 2020,
+      "activeLongFrames": 2020,
+      "idleLongFrames": 0,
+      "sleepingCacheFullRebuilds": 134,
+      "sleepingCacheIncrementalPaints": 4633,
+      "lastSleepingCachePaintMs": 0.1,
+      "maxActiveBodies": 18,
+      "maxTotalBodies": 382,
+      "maxVisualFragments": 382,
+      "maxTextureBytes": 6580800,
+      "peakVoicesObserved": 16,
+      "cachedPcmBytes": 1188480,
+      "p95SyncErrorMs": 34.67,
+      "maxSyncErrorMs": 48,
+      "heapStartMB": 10.15,
+      "heapEndMB": 9.39,
+      "consoleErrors": 0
+    }
+  },
+  "windowsNativeSmoke": {
+    "freshDefaultClient": "560x780",
+    "resize1033Client": "1033x979",
+    "resize340Client": "340x460",
+    "minimizeRestore": "OK",
+    "cleanClose": true,
+    "settingsV1PersistedInLocalAppData": true
+  },
+  "installer": {
+    "path": "src-tauri/target/release/bundle/nsis/Shredly_0.1.0-rc.3_x64-setup.exe",
+    "sizeBytes": 2500267,
+    "sha256": "F89A3874EEE3412BA29C7C047C3ED32FDD98907BE4313BE332EB50C6C4347024",
+    "unsigned": true,
+    "silentInstallLaunchUninstallVerified": true
+  },
+  "pendingHumanVerification": [
+    "Physical speaker/headphone subjective ASMR audition across strip/cross/micro and 5 materials at 0.75x/1.0x/1.5x",
+    "Physical mouse multi-file Explorer drag-and-drop, OS picker multi-select, Always on Top toggle, and resize drag inside native Windows app",
+    "Isolated Real Trash verification on a future security-signed build strictly following docs/security/M7-MANUAL-CHECKLIST.md (Track B remains NO-GO in RC3)",
+    "macOS & Linux native builds and hardware validation"
+  ]
+}

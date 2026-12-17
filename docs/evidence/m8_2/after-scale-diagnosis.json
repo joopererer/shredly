@@ -1,0 +1,160 @@
+{
+  "version": "0.1.0-rc.6-dev",
+  "viewport": "560x780",
+  "dpr": 2,
+  "results560": [
+    {
+      "case": "landscape",
+      "imageSize": "320x240",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 100.6,
+        "rightCss": 398.8,
+        "spanCss": 298.2
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 100.2,
+        "rightCss": 397.2,
+        "spanCss": 297.1
+      },
+      "exitToFeedWidthPercent": 99.6,
+      "feedDistance": 0.7914367816091964
+    },
+    {
+      "case": "portrait",
+      "imageSize": "300x450",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 175.3,
+        "rightCss": 324.6,
+        "spanCss": 149.4
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 174.6,
+        "rightCss": 322.8,
+        "spanCss": 148.3
+      },
+      "exitToFeedWidthPercent": 99.3,
+      "feedDistance": 0.7694827586206906
+    },
+    {
+      "case": "square",
+      "imageSize": "320x320",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 137.9,
+        "rightCss": 361.5,
+        "spanCss": 223.6
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 137.4,
+        "rightCss": 360.5,
+        "spanCss": 223.2
+      },
+      "exitToFeedWidthPercent": 99.8,
+      "feedDistance": 0.7804597701149435
+    },
+    {
+      "case": "ultrawide",
+      "imageSize": "640x160",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 23.9,
+        "rightCss": 475.5,
+        "spanCss": 451.6
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 23.8,
+        "rightCss": 473.6,
+        "spanCss": 449.8
+      },
+      "exitToFeedWidthPercent": 99.6,
+      "feedDistance": 0.7694827586206906
+    },
+    {
+      "case": "long",
+      "imageSize": "240x720",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 212.1,
+        "rightCss": 286.8,
+        "spanCss": 74.7
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 212.3,
+        "rightCss": 285.6,
+        "spanCss": 73.4
+      },
+      "exitToFeedWidthPercent": 98.3,
+      "feedDistance": 0.8024137931034494
+    }
+  ],
+  "modeResults": {
+    "cross": {
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 100.6,
+        "rightCss": 398.8,
+        "spanCss": 298.2
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 47.6,
+        "rightCss": 424,
+        "spanCss": 376.4
+      },
+      "exitToFeedWidthPercent": 126.2
+    },
+    "micro": {
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 100.6,
+        "rightCss": 398.8,
+        "spanCss": 298.2
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 63,
+        "rightCss": 450.8,
+        "spanCss": 387.8
+      },
+      "exitToFeedWidthPercent": 130
+    }
+  },
+  "midAnimationResize": {
+    "dpr": 1.5,
+    "binSpanAt1033x979": {
+      "rectW": 647.4,
+      "rectH": 333.2,
+      "leftCss": 131.2,
+      "rightCss": 516.2,
+      "spanCss": 385
+    },
+    "binSpanAt340x460": {
+      "rectW": 311.9,
+      "rectH": 143.6,
+      "leftCss": 84.9,
+      "rightCss": 227.7,
+      "spanCss": 142.8
+    }
+  }
+}

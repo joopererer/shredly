@@ -2,8 +2,8 @@ import type { ActiveTextureSource } from '../engine/rendering/shredderRenderer';
 
 /**
  * Loads a shared CanvasImageSource from an already-validated preview Blob URL.
- * Uses Image + createImageBitmap(img) so EXIF orientation is applied once by
- * the browser image decoder and never double-rotated.
+ * Uses `img.decode()` (off-main-thread decode in Chromium/WebView2 without extra
+ * CSP `connect-src blob:` fetch requests) + `createImageBitmap(img)` with EXIF preserved.
  */
 export async function loadTextureSourceFromUrl(
   previewUrl: string,
@@ -20,6 +20,10 @@ export async function loadTextureSourceFromUrl(
     };
     el.src = previewUrl;
   });
+
+  if (typeof img.decode === 'function') {
+    await img.decode().catch(() => undefined);
+  }
 
   const width = img.naturalWidth > 0 ? img.naturalWidth : fallbackWidth;
   const height = img.naturalHeight > 0 ? img.naturalHeight : fallbackHeight;

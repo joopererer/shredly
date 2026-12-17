@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-17T09:15:13.671Z",
+  "layoutReport": [
+    {
+      "viewport": "340x460",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 460
+      },
+      "canvases": {
+        "feed": "632x353",
+        "bin": "632x295"
+      }
+    },
+    {
+      "viewport": "400x560",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 560
+      },
+      "canvases": {
+        "feed": "751x456",
+        "bin": "751x389"
+      }
+    },
+    {
+      "viewport": "560x780",
+      "box": {
+        "x": 12,
+        "y": 12,
+        "width": 536,
+        "height": 756
+      },
+      "canvases": {
+        "feed": "1003x624",
+        "bin": "1003x534"
+      }
+    },
+    {
+      "viewport": "800x900",
+      "box": {
+        "x": 80.5,
+        "y": 18,
+        "width": 639,
+        "height": 864
+      },
+      "canvases": {
+        "feed": "1198x714",
+        "bin": "1198x611"
+      }
+    },
+    {
+      "viewport": "1033x979",
+      "box": {
+        "x": 170.5,
+        "y": 22,
+        "width": 692,
+        "height": 935
+      },
+      "canvases": {
+        "feed": "1303x784",
+        "bin": "1303x674"
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "box": {
+        "x": 576.5,
+        "y": 22,
+        "width": 767,
+        "height": 1036
+      },
+      "canvases": {
+        "feed": "1453x889",
+        "bin": "1453x772"
+      }
+    }
+  ],
+  "binAfterResize": {
+    "awakeBodies": 21,
+    "sleepingBodies": 0,
+    "totalBodies": 21,
+    "visualFragments": 21,
+    "escapedRecoveryCount": 0
+  }
+}

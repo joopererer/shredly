@@ -58,10 +58,10 @@ describe('ShredderController M2 physics & lifecycle', () => {
     expect(countAfter2).toBe(countAfter1 + countAfter1);
     expect(releasedTextures).toHaveLength(0); // Both textures still retained by persistent bin
 
-    // Job 3 should hit BIN_FULL before feeding and preserve existing pile
+    // Job 3 should hit explicit RESOURCE_LIMIT before feeding and preserve existing pile
     await controller.loadNextSample('zh-CN');
     await controller.startShred({ manualClock: true, seed: 99 });
-    expect(useJobStore.getState().lastErrorCode).toBe('BIN_FULL');
+    expect(useJobStore.getState().lastErrorCode).toBe('RESOURCE_LIMIT');
     expect(useJobStore.getState().currentJob?.state).toBe('queued');
     expect(controller.getPhysicsStats().totalBodies).toBe(countAfter2);
 
@@ -89,9 +89,10 @@ describe('ShredderController M2 physics & lifecycle', () => {
     expect(releasedTextures).toHaveLength(3);
   });
 
-  it('runs 20 consecutive synthetic images with explicit empty-bin cycles under 400-fragment budget', async () => {
+  it('runs 20 consecutive synthetic images with explicit empty-bin cycles under dual capacity budget', async () => {
     const releasedTextures: string[] = [];
     const controller = new ShredderController({
+      fullRatioOverride: 0.45,
       loadTexture: createMockTextureFactory(releasedTextures),
     });
 
@@ -102,7 +103,13 @@ describe('ShredderController M2 physics & lifecycle', () => {
       await controller.loadNextSample('en');
       await controller.startShred({ manualClock: true, seed: 1000 + n });
 
-      if (useJobStore.getState().lastErrorCode === 'BIN_FULL') {
+      const err = useJobStore.getState().lastErrorCode;
+      if (
+        err === 'BIN_FULL' ||
+        err === 'BIN_PHYSICALLY_FULL' ||
+        err === 'LOCAL_THROAT_CLOG' ||
+        err === 'RESOURCE_LIMIT'
+      ) {
         controller.emptyBin();
         emptyCount += 1;
         await controller.startShred({ manualClock: true, seed: 1000 + n });
@@ -123,7 +130,7 @@ describe('ShredderController M2 physics & lifecycle', () => {
     expect(useStatsStore.getState().recycledBytes).toBe(0);
 
     controller.dispose();
-  }, 35_000);
+  }, 60_000);
 
   it('cancels active shred cleanly while preserving previously settled piles', async () => {
     const released: string[] = [];

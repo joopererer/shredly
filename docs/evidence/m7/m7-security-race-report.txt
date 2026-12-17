@@ -1,0 +1,16 @@
+
+running 11 tests
+test s01_simulation_never_invokes_trash_adapter_and_disabled_rejects_trash ... ok
+test s06_m5_marker_failure_aborts_before_trash_and_multi_markers_never_clobber ... ok
+test s06_shutdown_cancels_uncommitted_and_restart_never_auto_commits ... ok
+test s04_identity_or_content_change_before_commit_fails_closed ... ok
+test s03_rejects_unauthorized_ids_path_injection_fake_mime_hardlinks_and_duplicates ... ok
+test s03_m5_closures_oversized_device_names_attributes_and_reparse ... ok
+test s03_m6_batch_import_enforces_pending_cap_10_and_dedup ... ok
+test s05_m7_concurrent_jobs_unknown_abort_and_delayed_shutdown ... ok
+test s04_m7_parent_directory_swap_junction_and_handle_share_semantics ... ok
+test s05_failure_and_unknown_never_retry_and_committing_blocks_cancel ... ok
+test s02_undo_window_boundary_cancellation_and_race_at_most_once ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+

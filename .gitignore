@@ -26,6 +26,7 @@ dist-ssr
 # Rust / Tauri build artifacts
 src-tauri/target
 src-tauri/gen/schemas
+dist-portable
 
 # Test artifacts
 coverage
@@ -33,6 +34,8 @@ test-results
 playwright-report
 blob-report
 playwright/.cache
+docs/evidence/**/video-tmp
+docs/evidence/**/_video_tmp
 docs/evidence/m1/video-tmp
 docs/evidence/m2/video-tmp
 docs/evidence/m3/video-tmp

@@ -1,0 +1,5266 @@
+{
+  "durationMs": 603775,
+  "viewport": "560x780",
+  "dpr": 2,
+  "runsCompleted": 108,
+  "emptiesCount": 28,
+  "maxActiveBodies": 18,
+  "maxBodies": 382,
+  "maxVisualFragments": 382,
+  "maxTextureBytes": 6580800,
+  "peakVoicesObserved": 16,
+  "maxSampleP95FrameMs": 66.6,
+  "maxActiveP95FrameMs": 66.6,
+  "maxP99FrameMs": 166.7,
+  "maxFrameMsObserved": 416.6,
+  "consoleErrors": [],
+  "initial": {
+    "metrics": {
+      "fps": 0,
+      "frameTimeMs": 0,
+      "p50FrameMs": 0,
+      "p95FrameMs": 0,
+      "p99FrameMs": 0,
+      "maxFrameMs": 0,
+      "sampleCount": 0,
+      "longFrameCount": 0,
+      "lifetimeTotalFrames": 0,
+      "lifetimeLongFrames": 0,
+      "longFrameThresholdMs": 25,
+      "activeFrameCount": 0,
+      "activeP95FrameMs": 0,
+      "activeP99FrameMs": 0,
+      "activeLongFrames": 0,
+      "idleLongFrames": 0,
+      "activeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "textureBytes": 0,
+      "pendingQueueCount": 0,
+      "queuePreviewBytes": 0,
+      "perfBreakdown": {
+        "sleepingCacheFullRebuilds": 0,
+        "sleepingCacheIncrementalPaints": 0,
+        "lastSleepingCachePaintMs": 0,
+        "lastEmptyBinMs": 0,
+        "lastResizeMs": 1.5
+      }
+    },
+    "phys": {
+      "awakeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 0,
+      "totalEstimatedBytes": 0
+    },
+    "audio": {
+      "supported": true,
+      "contextState": "uninitialized",
+      "contextCount": 0,
+      "sampleRate": 0,
+      "baseLatencySec": null,
+      "outputLatencySec": null,
+      "activeVoices": 0,
+      "peakVoices": 0,
+      "droppedVoices": 0,
+      "dropReasons": {},
+      "cachedAssets": 0,
+      "cachedPcmBytes": 0,
+      "cacheBudgetBytes": 16777216,
+      "syncSampleCount": 0,
+      "p50SyncErrorMs": 0,
+      "p95SyncErrorMs": 0,
+      "maxSyncErrorMs": 0,
+      "impactScheduledCount": 0,
+      "impactDroppedRateLimit": 0,
+      "blockedReason": null
+    },
+    "mem": {
+      "usedJSHeapMB": 4.83,
+      "totalJSHeapMB": 6.82
+    }
+  },
+  "finalBeforeEmpty": {
+    "metrics": {
+      "fps": 59.9,
+      "frameTimeMs": 16.7,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "p99FrameMs": 33.4,
+      "maxFrameMs": 416.6,
+      "sampleCount": 1200,
+      "longFrameCount": 2019,
+      "lifetimeTotalFrames": 29463,
+      "lifetimeLongFrames": 2019,
+      "longFrameThresholdMs": 25,
+      "activeFrameCount": 29463,
+      "activeP95FrameMs": 16.8,
+      "activeP99FrameMs": 33.4,
+      "activeLongFrames": 2019,
+      "idleLongFrames": 0,
+      "activeBodies": 2,
+      "sleepingBodies": 58,
+      "totalBodies": 60,
+      "visualFragments": 360,
+      "textureBytes": 1555200,
+      "pendingQueueCount": 0,
+      "queuePreviewBytes": 0,
+      "perfBreakdown": {
+        "sleepingCacheFullRebuilds": 134,
+        "sleepingCacheIncrementalPaints": 4633,
+        "lastSleepingCachePaintMs": 0.1,
+        "lastEmptyBinMs": 0,
+        "lastResizeMs": 1.5
+      }
+    },
+    "phys": {
+      "awakeBodies": 2,
+      "sleepingBodies": 58,
+      "totalBodies": 60,
+      "visualFragments": 360,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 2,
+      "totalEstimatedBytes": 1555200
+    },
+    "audio": {
+      "supported": true,
+      "contextState": "running",
+      "contextCount": 1,
+      "sampleRate": 48000,
+      "baseLatencySec": 0.01,
+      "outputLatencySec": 0.04,
+      "activeVoices": 0,
+      "peakVoices": 16,
+      "droppedVoices": 536,
+      "dropReasons": {
+        "pool_full_precheck": 324,
+        "audio_impact_rate_limit": 48,
+        "evicted_for_higher_priority": 164
+      },
+      "cachedAssets": 23,
+      "cachedPcmBytes": 1188480,
+      "cacheBudgetBytes": 16777216,
+      "syncSampleCount": 400,
+      "p50SyncErrorMs": 8,
+      "p95SyncErrorMs": 34.67,
+      "maxSyncErrorMs": 48,
+      "impactScheduledCount": 1861,
+      "impactDroppedRateLimit": 48,
+      "blockedReason": null
+    },
+    "mem": {
+      "usedJSHeapMB": 8.9,
+      "totalJSHeapMB": 63.21
+    }
+  },
+  "finalAfterEmpty": {
+    "metrics": {
+      "fps": 59.9,
+      "frameTimeMs": 16.7,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "p99FrameMs": 33.4,
+      "maxFrameMs": 416.6,
+      "sampleCount": 1200,
+      "longFrameCount": 2020,
+      "lifetimeTotalFrames": 29488,
+      "lifetimeLongFrames": 2020,
+      "longFrameThresholdMs": 25,
+      "activeFrameCount": 29488,
+      "activeP95FrameMs": 16.8,
+      "activeP99FrameMs": 33.4,
+      "activeLongFrames": 2020,
+      "idleLongFrames": 0,
+      "activeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "textureBytes": 0,
+      "pendingQueueCount": 0,
+      "queuePreviewBytes": 0,
+      "perfBreakdown": {
+        "sleepingCacheFullRebuilds": 134,
+        "sleepingCacheIncrementalPaints": 4633,
+        "lastSleepingCachePaintMs": 0.1,
+        "lastEmptyBinMs": 0,
+        "lastResizeMs": 1.5
+      }
+    },
+    "phys": {
+      "awakeBodies": 0,
+      "sleepingBodies": 0,
+      "totalBodies": 0,
+      "visualFragments": 0,
+      "escapedRecoveryCount": 0
+    },
+    "tex": {
+      "entryCount": 0,
+      "totalEstimatedBytes": 0
+    },
+    "audio": {
+      "supported": true,
+      "contextState": "running",
+      "contextCount": 1,
+      "sampleRate": 48000,
+      "baseLatencySec": 0.01,
+      "outputLatencySec": 0.04,
+      "activeVoices": 0,
+      "peakVoices": 16,
+      "droppedVoices": 536,
+      "dropReasons": {
+        "pool_full_precheck": 324,
+        "audio_impact_rate_limit": 48,
+        "evicted_for_higher_priority": 164
+      },
+      "cachedAssets": 23,
+      "cachedPcmBytes": 1188480,
+      "cacheBudgetBytes": 16777216,
+      "syncSampleCount": 400,
+      "p50SyncErrorMs": 8,
+      "p95SyncErrorMs": 34.67,
+      "maxSyncErrorMs": 48,
+      "impactScheduledCount": 1861,
+      "impactDroppedRateLimit": 48,
+      "blockedReason": null
+    },
+    "mem": {
+      "usedJSHeapMB": 9.39,
+      "totalJSHeapMB": 63.21
+    }
+  },
+  "samples": [
+    {
+      "elapsedSec": 6,
+      "event": "minute_tick",
+      "runsCompleted": 1,
+      "emptiesCount": 0,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "p99FrameMs": 16.8,
+        "maxFrameMs": 16.8,
+        "sampleCount": 306,
+        "longFrameCount": 0,
+        "lifetimeTotalFrames": 306,
+        "lifetimeLongFrames": 0,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 306,
+        "activeP95FrameMs": 16.7,
+        "activeP99FrameMs": 16.8,
+        "activeLongFrames": 0,
+        "idleLongFrames": 0,
+        "activeBodies": 5,
+        "sleepingBodies": 16,
+        "totalBodies": 21,
+        "visualFragments": 21,
+        "textureBytes": 907200,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 4,
+          "sleepingCacheIncrementalPaints": 18,
+          "lastSleepingCachePaintMs": 0.2,
+          "lastEmptyBinMs": 0,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 5,
+        "sleepingBodies": 16,
+        "totalBodies": 21,
+        "visualFragments": 21,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 1,
+        "totalEstimatedBytes": 907200
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 3,
+        "dropReasons": {
+          "pool_full_precheck": 2,
+          "audio_impact_rate_limit": 1
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 25,
+        "p50SyncErrorMs": 0,
+        "p95SyncErrorMs": 0,
+        "maxSyncErrorMs": 0,
+        "impactScheduledCount": 18,
+        "impactDroppedRateLimit": 1,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 10.15,
+        "totalJSHeapMB": 14.4
+      }
+    },
+    {
+      "elapsedSec": 38,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 33.5,
+          "sampleCount": 1200,
+          "longFrameCount": 19,
+          "lifetimeTotalFrames": 1835,
+          "lifetimeLongFrames": 19,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 1835,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 19,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 326,
+          "totalBodies": 326,
+          "visualFragments": 326,
+          "textureBytes": 6580800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 4,
+            "sleepingCacheIncrementalPaints": 328,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 326,
+          "totalBodies": 326,
+          "visualFragments": 326,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6580800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 58,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 2,
+            "evicted_for_higher_priority": 14
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 354,
+          "p50SyncErrorMs": 5.33,
+          "p95SyncErrorMs": 28.67,
+          "maxSyncErrorMs": 40,
+          "impactScheduledCount": 95,
+          "impactDroppedRateLimit": 2,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.55,
+          "totalJSHeapMB": 27.7
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 33.5,
+          "sampleCount": 1200,
+          "longFrameCount": 19,
+          "lifetimeTotalFrames": 1858,
+          "lifetimeLongFrames": 19,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 1858,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 19,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 4,
+            "sleepingCacheIncrementalPaints": 328,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.8,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 58,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 2,
+            "evicted_for_higher_priority": 14
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 354,
+          "p50SyncErrorMs": 5.33,
+          "p95SyncErrorMs": 28.67,
+          "maxSyncErrorMs": 40,
+          "impactScheduledCount": 95,
+          "impactDroppedRateLimit": 2,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 13.33,
+          "totalJSHeapMB": 28.45
+        }
+      }
+    },
+    {
+      "elapsedSec": 50,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 27,
+          "lifetimeTotalFrames": 2504,
+          "lifetimeLongFrames": 27,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 2504,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 27,
+          "idleLongFrames": 0,
+          "activeBodies": 1,
+          "sleepingBodies": 104,
+          "totalBodies": 105,
+          "visualFragments": 245,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 6,
+            "sleepingCacheIncrementalPaints": 432,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.8,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 1,
+          "sleepingBodies": 104,
+          "totalBodies": 105,
+          "visualFragments": 245,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 62,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 16
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 40,
+          "impactScheduledCount": 141,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.06,
+          "totalJSHeapMB": 24.95
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 28,
+          "lifetimeTotalFrames": 2528,
+          "lifetimeLongFrames": 28,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 2528,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 28,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 907200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 6,
+            "sleepingCacheIncrementalPaints": 432,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 907200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 62,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 16
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 40,
+          "impactScheduledCount": 141,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.69,
+          "totalJSHeapMB": 24.95
+        }
+      }
+    },
+    {
+      "elapsedSec": 60,
+      "event": "minute_tick",
+      "runsCompleted": 11,
+      "emptiesCount": 2,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.7,
+        "p99FrameMs": 16.8,
+        "maxFrameMs": 50,
+        "sampleCount": 1200,
+        "longFrameCount": 31,
+        "lifetimeTotalFrames": 3149,
+        "lifetimeLongFrames": 31,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 3149,
+        "activeP95FrameMs": 16.7,
+        "activeP99FrameMs": 16.8,
+        "activeLongFrames": 31,
+        "idleLongFrames": 0,
+        "activeBodies": 4,
+        "sleepingBodies": 56,
+        "totalBodies": 60,
+        "visualFragments": 360,
+        "textureBytes": 1656000,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 11,
+          "sleepingCacheIncrementalPaints": 491,
+          "lastSleepingCachePaintMs": 0,
+          "lastEmptyBinMs": 0,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 4,
+        "sleepingBodies": 56,
+        "totalBodies": 60,
+        "visualFragments": 360,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 2,
+        "totalEstimatedBytes": 1656000
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 62,
+        "dropReasons": {
+          "pool_full_precheck": 42,
+          "audio_impact_rate_limit": 4,
+          "evicted_for_higher_priority": 16
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 8,
+        "p95SyncErrorMs": 28.67,
+        "maxSyncErrorMs": 45.33,
+        "impactScheduledCount": 185,
+        "impactDroppedRateLimit": 4,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 14.63,
+        "totalJSHeapMB": 24.95
+      }
+    },
+    {
+      "elapsedSec": 61,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 31,
+          "lifetimeTotalFrames": 3157,
+          "lifetimeLongFrames": 31,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 3157,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 31,
+          "idleLongFrames": 0,
+          "activeBodies": 4,
+          "sleepingBodies": 56,
+          "totalBodies": 60,
+          "visualFragments": 360,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 11,
+            "sleepingCacheIncrementalPaints": 491,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 4,
+          "sleepingBodies": 56,
+          "totalBodies": 60,
+          "visualFragments": 360,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 62,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 16
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8,
+          "p95SyncErrorMs": 28.67,
+          "maxSyncErrorMs": 45.33,
+          "impactScheduledCount": 185,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 15.82,
+          "totalJSHeapMB": 25.7
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 31,
+          "lifetimeTotalFrames": 3182,
+          "lifetimeLongFrames": 31,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 3182,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 31,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 11,
+            "sleepingCacheIncrementalPaints": 491,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 62,
+          "dropReasons": {
+            "pool_full_precheck": 42,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 16
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8,
+          "p95SyncErrorMs": 28.67,
+          "maxSyncErrorMs": 45.33,
+          "impactScheduledCount": 185,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.42,
+          "totalJSHeapMB": 26.45
+        }
+      }
+    },
+    {
+      "elapsedSec": 93,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 43,
+          "lifetimeTotalFrames": 5020,
+          "lifetimeLongFrames": 43,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 5020,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 43,
+          "idleLongFrames": 0,
+          "activeBodies": 1,
+          "sleepingBodies": 193,
+          "totalBodies": 194,
+          "visualFragments": 334,
+          "textureBytes": 5731200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 13,
+            "sleepingCacheIncrementalPaints": 684,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 1,
+          "sleepingBodies": 193,
+          "totalBodies": 194,
+          "visualFragments": 334,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 7,
+          "totalEstimatedBytes": 5731200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 77,
+          "dropReasons": {
+            "pool_full_precheck": 54,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 19
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 7.33,
+          "p95SyncErrorMs": 26,
+          "maxSyncErrorMs": 45.33,
+          "impactScheduledCount": 275,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 10.82,
+          "totalJSHeapMB": 37.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 43,
+          "lifetimeTotalFrames": 5045,
+          "lifetimeLongFrames": 43,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 5045,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 43,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 13,
+            "sleepingCacheIncrementalPaints": 684,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 77,
+          "dropReasons": {
+            "pool_full_precheck": 54,
+            "audio_impact_rate_limit": 4,
+            "evicted_for_higher_priority": 19
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 7.33,
+          "p95SyncErrorMs": 26,
+          "maxSyncErrorMs": 45.33,
+          "impactScheduledCount": 275,
+          "impactDroppedRateLimit": 4,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.51,
+          "totalJSHeapMB": 37.96
+        }
+      }
+    },
+    {
+      "elapsedSec": 110,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 46,
+          "lifetimeTotalFrames": 5999,
+          "lifetimeLongFrames": 46,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 5999,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 46,
+          "idleLongFrames": 0,
+          "activeBodies": 9,
+          "sleepingBodies": 228,
+          "totalBodies": 237,
+          "visualFragments": 237,
+          "textureBytes": 3268800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 35,
+            "sleepingCacheIncrementalPaints": 929,
+            "lastSleepingCachePaintMs": 2.4,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 9,
+          "sleepingBodies": 228,
+          "totalBodies": 237,
+          "visualFragments": 237,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3268800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 117,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 9,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 0,
+          "p95SyncErrorMs": 25.33,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 356,
+          "impactDroppedRateLimit": 9,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 19.88,
+          "totalJSHeapMB": 37.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 46,
+          "lifetimeTotalFrames": 6024,
+          "lifetimeLongFrames": 46,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 6024,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 46,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 35,
+            "sleepingCacheIncrementalPaints": 932,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 117,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 9,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 0,
+          "p95SyncErrorMs": 25.33,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 356,
+          "impactDroppedRateLimit": 9,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 20.64,
+          "totalJSHeapMB": 37.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 120,
+      "event": "minute_tick",
+      "runsCompleted": 22,
+      "emptiesCount": 5,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 16.8,
+        "maxFrameMs": 50,
+        "sampleCount": 1200,
+        "longFrameCount": 46,
+        "lifetimeTotalFrames": 6614,
+        "lifetimeLongFrames": 46,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 6614,
+        "activeP95FrameMs": 16.8,
+        "activeP99FrameMs": 16.8,
+        "activeLongFrames": 46,
+        "idleLongFrames": 0,
+        "activeBodies": 1,
+        "sleepingBodies": 55,
+        "totalBodies": 56,
+        "visualFragments": 336,
+        "textureBytes": 1713600,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 37,
+          "sleepingCacheIncrementalPaints": 987,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 1,
+        "sleepingBodies": 55,
+        "totalBodies": 56,
+        "visualFragments": 336,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 2,
+        "totalEstimatedBytes": 1713600
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 1,
+        "peakVoices": 16,
+        "droppedVoices": 120,
+        "dropReasons": {
+          "pool_full_precheck": 74,
+          "audio_impact_rate_limit": 12,
+          "evicted_for_higher_priority": 34
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 2.67,
+        "p95SyncErrorMs": 25.33,
+        "maxSyncErrorMs": 38.67,
+        "impactScheduledCount": 397,
+        "impactDroppedRateLimit": 12,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 13.93,
+        "totalJSHeapMB": 36.7
+      }
+    },
+    {
+      "elapsedSec": 121,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 46,
+          "lifetimeTotalFrames": 6624,
+          "lifetimeLongFrames": 46,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 6624,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 46,
+          "idleLongFrames": 0,
+          "activeBodies": 1,
+          "sleepingBodies": 55,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 37,
+            "sleepingCacheIncrementalPaints": 987,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 1,
+          "sleepingBodies": 55,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 120,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 12,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 2.67,
+          "p95SyncErrorMs": 25.33,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 397,
+          "impactDroppedRateLimit": 12,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 15.11,
+          "totalJSHeapMB": 36.7
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 47,
+          "lifetimeTotalFrames": 6648,
+          "lifetimeLongFrames": 47,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 6648,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 47,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 37,
+            "sleepingCacheIncrementalPaints": 987,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 120,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 12,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 2.67,
+          "p95SyncErrorMs": 25.33,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 397,
+          "impactDroppedRateLimit": 12,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 15.66,
+          "totalJSHeapMB": 36.7
+        }
+      }
+    },
+    {
+      "elapsedSec": 137,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 50,
+          "lifetimeTotalFrames": 7599,
+          "lifetimeLongFrames": 50,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 7599,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 50,
+          "idleLongFrames": 0,
+          "activeBodies": 16,
+          "sleepingBodies": 65,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 42,
+            "sleepingCacheIncrementalPaints": 1057,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 16,
+          "sleepingBodies": 65,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 122,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 14,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 0,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 460,
+          "impactDroppedRateLimit": 14,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 10.18,
+          "totalJSHeapMB": 36.72
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 50,
+          "lifetimeTotalFrames": 7623,
+          "lifetimeLongFrames": 50,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 7623,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 50,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 42,
+            "sleepingCacheIncrementalPaints": 1057,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 122,
+          "dropReasons": {
+            "pool_full_precheck": 74,
+            "audio_impact_rate_limit": 14,
+            "evicted_for_higher_priority": 34
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 0,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 462,
+          "impactDroppedRateLimit": 14,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 10.82,
+          "totalJSHeapMB": 36.72
+        }
+      }
+    },
+    {
+      "elapsedSec": 175,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.2,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 64,
+          "lifetimeTotalFrames": 9292,
+          "lifetimeLongFrames": 64,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 9292,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.2,
+          "activeLongFrames": 64,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 43,
+            "sleepingCacheIncrementalPaints": 1437,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 37.33,
+          "impactScheduledCount": 549,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 28.78,
+          "totalJSHeapMB": 42.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 64,
+          "lifetimeTotalFrames": 9315,
+          "lifetimeLongFrames": 64,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 9315,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 64,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 43,
+            "sleepingCacheIncrementalPaints": 1437,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 37.33,
+          "impactScheduledCount": 549,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 29.36,
+          "totalJSHeapMB": 43.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 180,
+      "event": "minute_tick",
+      "runsCompleted": 33,
+      "emptiesCount": 8,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 16.8,
+        "maxFrameMs": 50,
+        "sampleCount": 1200,
+        "longFrameCount": 64,
+        "lifetimeTotalFrames": 9620,
+        "lifetimeLongFrames": 64,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 9620,
+        "activeP95FrameMs": 16.8,
+        "activeP99FrameMs": 16.8,
+        "activeLongFrames": 64,
+        "idleLongFrames": 0,
+        "activeBodies": 3,
+        "sleepingBodies": 25,
+        "totalBodies": 28,
+        "visualFragments": 168,
+        "textureBytes": 806400,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 46,
+          "sleepingCacheIncrementalPaints": 1462,
+          "lastSleepingCachePaintMs": 0,
+          "lastEmptyBinMs": 0,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 3,
+        "sleepingBodies": 25,
+        "totalBodies": 28,
+        "visualFragments": 168,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 1,
+        "totalEstimatedBytes": 806400
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 184,
+        "dropReasons": {
+          "pool_full_precheck": 111,
+          "audio_impact_rate_limit": 16,
+          "evicted_for_higher_priority": 57
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 14.67,
+        "p95SyncErrorMs": 28,
+        "maxSyncErrorMs": 37.33,
+        "impactScheduledCount": 569,
+        "impactDroppedRateLimit": 16,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 12.62,
+        "totalJSHeapMB": 50.95
+      }
+    },
+    {
+      "elapsedSec": 186,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 64,
+          "lifetimeTotalFrames": 9944,
+          "lifetimeLongFrames": 64,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 9944,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 64,
+          "idleLongFrames": 0,
+          "activeBodies": 2,
+          "sleepingBodies": 54,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 47,
+            "sleepingCacheIncrementalPaints": 1492,
+            "lastSleepingCachePaintMs": 1.4,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 2,
+          "sleepingBodies": 54,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 37.33,
+          "impactScheduledCount": 593,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 13.44,
+          "totalJSHeapMB": 48.7
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 64,
+          "lifetimeTotalFrames": 9969,
+          "lifetimeLongFrames": 64,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 9969,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 64,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 47,
+            "sleepingCacheIncrementalPaints": 1492,
+            "lastSleepingCachePaintMs": 1.4,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 28,
+          "maxSyncErrorMs": 37.33,
+          "impactScheduledCount": 593,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 14.09,
+          "totalJSHeapMB": 48.7
+        }
+      }
+    },
+    {
+      "elapsedSec": 202,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 67,
+          "lifetimeTotalFrames": 10917,
+          "lifetimeLongFrames": 67,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 10917,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 67,
+          "idleLongFrames": 0,
+          "activeBodies": 3,
+          "sleepingBodies": 78,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 52,
+            "sleepingCacheIncrementalPaints": 1572,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 3,
+          "sleepingBodies": 78,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 13.33,
+          "p95SyncErrorMs": 22.67,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 663,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 21.57,
+          "totalJSHeapMB": 57.97
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 68,
+          "lifetimeTotalFrames": 10941,
+          "lifetimeLongFrames": 68,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 10941,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 68,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 52,
+            "sleepingCacheIncrementalPaints": 1573,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 184,
+          "dropReasons": {
+            "pool_full_precheck": 111,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 57
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 13.33,
+          "p95SyncErrorMs": 22.67,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 663,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 22.21,
+          "totalJSHeapMB": 57.97
+        }
+      }
+    },
+    {
+      "elapsedSec": 240,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 96,
+          "lifetimeTotalFrames": 12704,
+          "lifetimeLongFrames": 96,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 12704,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 96,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 61,
+            "sleepingCacheIncrementalPaints": 1962,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8.67,
+          "p95SyncErrorMs": 24.67,
+          "maxSyncErrorMs": 32,
+          "impactScheduledCount": 757,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.86,
+          "totalJSHeapMB": 14.2
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 97,
+          "lifetimeTotalFrames": 12726,
+          "lifetimeLongFrames": 97,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 12726,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 97,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 61,
+            "sleepingCacheIncrementalPaints": 1962,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8.67,
+          "p95SyncErrorMs": 24.67,
+          "maxSyncErrorMs": 32,
+          "impactScheduledCount": 757,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.75,
+          "totalJSHeapMB": 14.95
+        }
+      }
+    },
+    {
+      "elapsedSec": 246,
+      "event": "minute_tick",
+      "runsCompleted": 45,
+      "emptiesCount": 11,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 33.3,
+        "maxFrameMs": 50,
+        "sampleCount": 1200,
+        "longFrameCount": 98,
+        "lifetimeTotalFrames": 13030,
+        "lifetimeLongFrames": 98,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 13030,
+        "activeP95FrameMs": 16.8,
+        "activeP99FrameMs": 33.3,
+        "activeLongFrames": 98,
+        "idleLongFrames": 0,
+        "activeBodies": 3,
+        "sleepingBodies": 25,
+        "totalBodies": 28,
+        "visualFragments": 168,
+        "textureBytes": 806400,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 63,
+          "sleepingCacheIncrementalPaints": 1987,
+          "lastSleepingCachePaintMs": 0.5,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 3,
+        "sleepingBodies": 25,
+        "totalBodies": 28,
+        "visualFragments": 168,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 1,
+        "totalEstimatedBytes": 806400
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 244,
+        "dropReasons": {
+          "pool_full_precheck": 153,
+          "audio_impact_rate_limit": 16,
+          "evicted_for_higher_priority": 75
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 10,
+        "p95SyncErrorMs": 26,
+        "maxSyncErrorMs": 32,
+        "impactScheduledCount": 774,
+        "impactDroppedRateLimit": 16,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 8.84,
+        "totalJSHeapMB": 16.7
+      }
+    },
+    {
+      "elapsedSec": 252,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 100,
+          "lifetimeTotalFrames": 13356,
+          "lifetimeLongFrames": 100,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 13356,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 100,
+          "idleLongFrames": 0,
+          "activeBodies": 3,
+          "sleepingBodies": 53,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 66,
+            "sleepingCacheIncrementalPaints": 2018,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 3,
+          "sleepingBodies": 53,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 10,
+          "p95SyncErrorMs": 26,
+          "maxSyncErrorMs": 32,
+          "impactScheduledCount": 806,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 9.57,
+          "totalJSHeapMB": 13.45
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 33.3,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 102,
+          "lifetimeTotalFrames": 13378,
+          "lifetimeLongFrames": 102,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 13378,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 33.3,
+          "activeLongFrames": 102,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 66,
+            "sleepingCacheIncrementalPaints": 2018,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 10,
+          "p95SyncErrorMs": 26,
+          "maxSyncErrorMs": 32,
+          "impactScheduledCount": 806,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 10.14,
+          "totalJSHeapMB": 13.45
+        }
+      }
+    },
+    {
+      "elapsedSec": 268,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 107,
+          "lifetimeTotalFrames": 14298,
+          "lifetimeLongFrames": 107,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 14298,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 107,
+          "idleLongFrames": 0,
+          "activeBodies": 8,
+          "sleepingBodies": 73,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 74,
+            "sleepingCacheIncrementalPaints": 2093,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 8,
+          "sleepingBodies": 73,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 9.33,
+          "p95SyncErrorMs": 26.67,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 864,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 11.65,
+          "totalJSHeapMB": 17.72
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 110,
+          "lifetimeTotalFrames": 14321,
+          "lifetimeLongFrames": 110,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 14321,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 110,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 74,
+            "sleepingCacheIncrementalPaints": 2094,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 244,
+          "dropReasons": {
+            "pool_full_precheck": 153,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 75
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 9.33,
+          "p95SyncErrorMs": 26.67,
+          "maxSyncErrorMs": 38.67,
+          "impactScheduledCount": 864,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 9.28,
+          "totalJSHeapMB": 17.72
+        }
+      }
+    },
+    {
+      "elapsedSec": 305,
+      "event": "minute_tick",
+      "runsCompleted": 56,
+      "emptiesCount": 13,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 16.8,
+        "maxFrameMs": 50,
+        "sampleCount": 1200,
+        "longFrameCount": 127,
+        "lifetimeTotalFrames": 16220,
+        "lifetimeLongFrames": 127,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 16220,
+        "activeP95FrameMs": 16.8,
+        "activeP99FrameMs": 16.8,
+        "activeLongFrames": 127,
+        "idleLongFrames": 0,
+        "activeBodies": 4,
+        "sleepingBodies": 378,
+        "totalBodies": 382,
+        "visualFragments": 382,
+        "textureBytes": 5673600,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 77,
+          "sleepingCacheIncrementalPaints": 2473,
+          "lastSleepingCachePaintMs": 3.5,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 4,
+        "sleepingBodies": 378,
+        "totalBodies": 382,
+        "visualFragments": 382,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 7,
+        "totalEstimatedBytes": 5673600
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 303,
+        "dropReasons": {
+          "pool_full_precheck": 190,
+          "audio_impact_rate_limit": 16,
+          "evicted_for_higher_priority": 97
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 8,
+        "p95SyncErrorMs": 18.67,
+        "maxSyncErrorMs": 28,
+        "impactScheduledCount": 974,
+        "impactDroppedRateLimit": 16,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 12.5,
+        "totalJSHeapMB": 26.45
+      }
+    },
+    {
+      "elapsedSec": 306,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 127,
+          "lifetimeTotalFrames": 16235,
+          "lifetimeLongFrames": 127,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 16235,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 127,
+          "idleLongFrames": 0,
+          "activeBodies": 4,
+          "sleepingBodies": 378,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 77,
+            "sleepingCacheIncrementalPaints": 2473,
+            "lastSleepingCachePaintMs": 3.5,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 4,
+          "sleepingBodies": 378,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 303,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 974,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 15.57,
+          "totalJSHeapMB": 26.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.8,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 127,
+          "lifetimeTotalFrames": 16260,
+          "lifetimeLongFrames": 127,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 16260,
+          "activeP95FrameMs": 16.8,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 127,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 77,
+            "sleepingCacheIncrementalPaints": 2473,
+            "lastSleepingCachePaintMs": 3.5,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 303,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 8,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 974,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.42,
+          "totalJSHeapMB": 26.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 317,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 127,
+          "lifetimeTotalFrames": 16887,
+          "lifetimeLongFrames": 127,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 16887,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 127,
+          "idleLongFrames": 0,
+          "activeBodies": 2,
+          "sleepingBodies": 54,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 81,
+            "sleepingCacheIncrementalPaints": 2529,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 2,
+          "sleepingBodies": 54,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 303,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 7.33,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 1014,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.37,
+          "totalJSHeapMB": 30.71
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 16.7,
+          "p99FrameMs": 16.8,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 127,
+          "lifetimeTotalFrames": 16912,
+          "lifetimeLongFrames": 127,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 16912,
+          "activeP95FrameMs": 16.7,
+          "activeP99FrameMs": 16.8,
+          "activeLongFrames": 127,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 81,
+            "sleepingCacheIncrementalPaints": 2529,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 303,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 16,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 7.33,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 1015,
+          "impactDroppedRateLimit": 16,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.97,
+          "totalJSHeapMB": 31.21
+        }
+      }
+    },
+    {
+      "elapsedSec": 338,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 50,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 166.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 238,
+          "lifetimeTotalFrames": 17658,
+          "lifetimeLongFrames": 238,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 17658,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 166.7,
+          "activeLongFrames": 238,
+          "idleLongFrames": 0,
+          "activeBodies": 7,
+          "sleepingBodies": 74,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 84,
+            "sleepingCacheIncrementalPaints": 2604,
+            "lastSleepingCachePaintMs": 0.3,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 7,
+          "sleepingBodies": 74,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 2,
+          "peakVoices": 16,
+          "droppedVoices": 306,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 19,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 9.33,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 1082,
+          "impactDroppedRateLimit": 19,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.27,
+          "totalJSHeapMB": 36.21
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.4,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 50,
+          "p99FrameMs": 166.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 253,
+          "lifetimeTotalFrames": 17673,
+          "lifetimeLongFrames": 253,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 17673,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 166.7,
+          "activeLongFrames": 253,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 85,
+            "sleepingCacheIncrementalPaints": 2605,
+            "lastSleepingCachePaintMs": 0.3,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 2,
+          "peakVoices": 16,
+          "droppedVoices": 306,
+          "dropReasons": {
+            "pool_full_precheck": 190,
+            "audio_impact_rate_limit": 19,
+            "evicted_for_higher_priority": 97
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 9.33,
+          "p95SyncErrorMs": 18.67,
+          "maxSyncErrorMs": 28,
+          "impactScheduledCount": 1083,
+          "impactDroppedRateLimit": 19,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 17.34,
+          "totalJSHeapMB": 36.21
+        }
+      }
+    },
+    {
+      "elapsedSec": 366,
+      "event": "minute_tick",
+      "runsCompleted": 66,
+      "emptiesCount": 16,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 66.6,
+        "p99FrameMs": 166.7,
+        "maxFrameMs": 416.6,
+        "sampleCount": 1200,
+        "longFrameCount": 680,
+        "lifetimeTotalFrames": 18670,
+        "lifetimeLongFrames": 680,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 18670,
+        "activeP95FrameMs": 66.6,
+        "activeP99FrameMs": 166.7,
+        "activeLongFrames": 680,
+        "idleLongFrames": 0,
+        "activeBodies": 0,
+        "sleepingBodies": 225,
+        "totalBodies": 225,
+        "visualFragments": 225,
+        "textureBytes": 4017600,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 90,
+          "sleepingCacheIncrementalPaints": 2831,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 225,
+        "totalBodies": 225,
+        "visualFragments": 225,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 5,
+        "totalEstimatedBytes": 4017600
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 332,
+        "dropReasons": {
+          "pool_full_precheck": 203,
+          "audio_impact_rate_limit": 27,
+          "evicted_for_higher_priority": 102
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 6,
+        "p95SyncErrorMs": 40.67,
+        "maxSyncErrorMs": 48,
+        "impactScheduledCount": 1164,
+        "impactDroppedRateLimit": 27,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 13.93,
+        "totalJSHeapMB": 37.2
+      }
+    },
+    {
+      "elapsedSec": 378,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 50,
+          "p99FrameMs": 66.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 795,
+          "lifetimeTotalFrames": 18910,
+          "lifetimeLongFrames": 795,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 18910,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 66.7,
+          "activeLongFrames": 795,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 90,
+            "sleepingCacheIncrementalPaints": 2988,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 345,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 27,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 10,
+          "p95SyncErrorMs": 44.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1191,
+          "impactDroppedRateLimit": 27,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.24,
+          "totalJSHeapMB": 43.2
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 50,
+          "p99FrameMs": 66.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 803,
+          "lifetimeTotalFrames": 18920,
+          "lifetimeLongFrames": 803,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 18920,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 66.7,
+          "activeLongFrames": 803,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 90,
+            "sleepingCacheIncrementalPaints": 2988,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0.2,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 2,
+          "peakVoices": 16,
+          "droppedVoices": 345,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 27,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 10,
+          "p95SyncErrorMs": 44.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1191,
+          "impactDroppedRateLimit": 27,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.86,
+          "totalJSHeapMB": 43.2
+        }
+      }
+    },
+    {
+      "elapsedSec": 389,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 50,
+          "p99FrameMs": 66.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 861,
+          "lifetimeTotalFrames": 19502,
+          "lifetimeLongFrames": 861,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 19502,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 66.7,
+          "activeLongFrames": 861,
+          "idleLongFrames": 0,
+          "activeBodies": 1,
+          "sleepingBodies": 55,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 92,
+            "sleepingCacheIncrementalPaints": 3039,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0.2,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 1,
+          "sleepingBodies": 55,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 346,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 28,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 12.67,
+          "p95SyncErrorMs": 44.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1227,
+          "impactDroppedRateLimit": 28,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 16.87,
+          "totalJSHeapMB": 39.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 50,
+          "p99FrameMs": 66.7,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 863,
+          "lifetimeTotalFrames": 19525,
+          "lifetimeLongFrames": 863,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 19525,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 66.7,
+          "activeLongFrames": 863,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 92,
+            "sleepingCacheIncrementalPaints": 3039,
+            "lastSleepingCachePaintMs": 0.2,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 346,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 28,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 12.67,
+          "p95SyncErrorMs": 44.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1228,
+          "impactDroppedRateLimit": 28,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 17.45,
+          "totalJSHeapMB": 39.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 407,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.3,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 954,
+          "lifetimeTotalFrames": 20374,
+          "lifetimeLongFrames": 954,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 20374,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 954,
+          "idleLongFrames": 0,
+          "activeBodies": 2,
+          "sleepingBodies": 79,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 94,
+            "sleepingCacheIncrementalPaints": 3117,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 2,
+          "sleepingBodies": 79,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 347,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 29,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 42.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1279,
+          "impactDroppedRateLimit": 29,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.74,
+          "totalJSHeapMB": 39.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.4,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 966,
+          "lifetimeTotalFrames": 20396,
+          "lifetimeLongFrames": 966,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 20396,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 966,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 94,
+            "sleepingCacheIncrementalPaints": 3117,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 347,
+          "dropReasons": {
+            "pool_full_precheck": 211,
+            "audio_impact_rate_limit": 29,
+            "evicted_for_higher_priority": 107
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 14.67,
+          "p95SyncErrorMs": 42.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1279,
+          "impactDroppedRateLimit": 29,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 13.58,
+          "totalJSHeapMB": 39.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 424,
+      "event": "minute_tick",
+      "runsCompleted": 76,
+      "emptiesCount": 19,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 33.4,
+        "p99FrameMs": 50,
+        "maxFrameMs": 416.6,
+        "sampleCount": 1200,
+        "longFrameCount": 1204,
+        "lifetimeTotalFrames": 21044,
+        "lifetimeLongFrames": 1204,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 21044,
+        "activeP95FrameMs": 33.4,
+        "activeP99FrameMs": 50,
+        "activeLongFrames": 1204,
+        "idleLongFrames": 0,
+        "activeBodies": 0,
+        "sleepingBodies": 68,
+        "totalBodies": 68,
+        "visualFragments": 68,
+        "textureBytes": 2462400,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 97,
+          "sleepingCacheIncrementalPaints": 3184,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 0,
+        "sleepingBodies": 68,
+        "totalBodies": 68,
+        "visualFragments": 68,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 3,
+        "totalEstimatedBytes": 2462400
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 1,
+        "peakVoices": 16,
+        "droppedVoices": 350,
+        "dropReasons": {
+          "pool_full_precheck": 211,
+          "audio_impact_rate_limit": 32,
+          "evicted_for_higher_priority": 107
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 18,
+        "p95SyncErrorMs": 42.67,
+        "maxSyncErrorMs": 48,
+        "impactScheduledCount": 1335,
+        "impactDroppedRateLimit": 32,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 10.11,
+        "totalJSHeapMB": 39.72
+      }
+    },
+    {
+      "elapsedSec": 447,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 83.3,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1380,
+          "lifetimeTotalFrames": 21827,
+          "lifetimeLongFrames": 1380,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 21827,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 83.3,
+          "activeLongFrames": 1380,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 103,
+            "sleepingCacheIncrementalPaints": 3504,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 394,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 32,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 19.33,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1392,
+          "impactDroppedRateLimit": 32,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 27.14,
+          "totalJSHeapMB": 64.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.4,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 83.3,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1386,
+          "lifetimeTotalFrames": 21842,
+          "lifetimeLongFrames": 1386,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 21842,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 83.3,
+          "activeLongFrames": 1386,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 103,
+            "sleepingCacheIncrementalPaints": 3504,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 2,
+          "peakVoices": 16,
+          "droppedVoices": 394,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 32,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 19.33,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1392,
+          "impactDroppedRateLimit": 32,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 27.74,
+          "totalJSHeapMB": 64.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 458,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 83.3,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1408,
+          "lifetimeTotalFrames": 22430,
+          "lifetimeLongFrames": 1408,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 22430,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 83.3,
+          "activeLongFrames": 1408,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 56,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 104,
+            "sleepingCacheIncrementalPaints": 3559,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 56,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 395,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 33,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 18,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1421,
+          "impactDroppedRateLimit": 33,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.77,
+          "totalJSHeapMB": 60.71
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.4,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 83.3,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1415,
+          "lifetimeTotalFrames": 22444,
+          "lifetimeLongFrames": 1415,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 22444,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 83.3,
+          "activeLongFrames": 1415,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 104,
+            "sleepingCacheIncrementalPaints": 3559,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 395,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 33,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 18,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1421,
+          "impactDroppedRateLimit": 33,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 13.3,
+          "totalJSHeapMB": 60.71
+        }
+      }
+    },
+    {
+      "elapsedSec": 476,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 33.4,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1499,
+          "lifetimeTotalFrames": 23336,
+          "lifetimeLongFrames": 1499,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 23336,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1499,
+          "idleLongFrames": 0,
+          "activeBodies": 10,
+          "sleepingBodies": 71,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 107,
+            "sleepingCacheIncrementalPaints": 3629,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 10,
+          "sleepingBodies": 71,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 398,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 36,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 18.67,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1483,
+          "impactDroppedRateLimit": 36,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 12.73,
+          "totalJSHeapMB": 61.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.8,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1506,
+          "lifetimeTotalFrames": 23359,
+          "lifetimeLongFrames": 1506,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 23359,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1506,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 107,
+            "sleepingCacheIncrementalPaints": 3630,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 398,
+          "dropReasons": {
+            "pool_full_precheck": 239,
+            "audio_impact_rate_limit": 36,
+            "evicted_for_higher_priority": 123
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 18.67,
+          "p95SyncErrorMs": 40,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1483,
+          "impactDroppedRateLimit": 36,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 13.73,
+          "totalJSHeapMB": 61.96
+        }
+      }
+    },
+    {
+      "elapsedSec": 481,
+      "event": "minute_tick",
+      "runsCompleted": 86,
+      "emptiesCount": 22,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.8,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 33.3,
+        "p99FrameMs": 33.4,
+        "maxFrameMs": 416.6,
+        "sampleCount": 1200,
+        "longFrameCount": 1541,
+        "lifetimeTotalFrames": 23634,
+        "lifetimeLongFrames": 1541,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 23634,
+        "activeP95FrameMs": 33.3,
+        "activeP99FrameMs": 33.4,
+        "activeLongFrames": 1541,
+        "idleLongFrames": 0,
+        "activeBodies": 5,
+        "sleepingBodies": 19,
+        "totalBodies": 24,
+        "visualFragments": 24,
+        "textureBytes": 748800,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 109,
+          "sleepingCacheIncrementalPaints": 3649,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 5,
+        "sleepingBodies": 19,
+        "totalBodies": 24,
+        "visualFragments": 24,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 1,
+        "totalEstimatedBytes": 748800
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 399,
+        "dropReasons": {
+          "pool_full_precheck": 239,
+          "audio_impact_rate_limit": 37,
+          "evicted_for_higher_priority": 123
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 19.33,
+        "p95SyncErrorMs": 40,
+        "maxSyncErrorMs": 48,
+        "impactScheduledCount": 1506,
+        "impactDroppedRateLimit": 37,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 30.71,
+        "totalJSHeapMB": 61.97
+      }
+    },
+    {
+      "elapsedSec": 514,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.8,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1631,
+          "lifetimeTotalFrames": 24873,
+          "lifetimeLongFrames": 1631,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 24873,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1631,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 111,
+            "sleepingCacheIncrementalPaints": 4009,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 382,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 451,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 37,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 17.33,
+          "p95SyncErrorMs": 32.67,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1567,
+          "impactDroppedRateLimit": 37,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 23.87,
+          "totalJSHeapMB": 65.65
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.8,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1632,
+          "lifetimeTotalFrames": 24895,
+          "lifetimeLongFrames": 1632,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 24895,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1632,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 111,
+            "sleepingCacheIncrementalPaints": 4009,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 451,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 37,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 17.33,
+          "p95SyncErrorMs": 32.67,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1567,
+          "impactDroppedRateLimit": 37,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 24.48,
+          "totalJSHeapMB": 65.65
+        }
+      }
+    },
+    {
+      "elapsedSec": 525,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1664,
+          "lifetimeTotalFrames": 25491,
+          "lifetimeLongFrames": 1664,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 25491,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1664,
+          "idleLongFrames": 0,
+          "activeBodies": 4,
+          "sleepingBodies": 52,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 114,
+            "sleepingCacheIncrementalPaints": 4062,
+            "lastSleepingCachePaintMs": 1.3,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 4,
+          "sleepingBodies": 52,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 453,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 39,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 16.67,
+          "p95SyncErrorMs": 32,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1614,
+          "impactDroppedRateLimit": 39,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 14.58,
+          "totalJSHeapMB": 60.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.7,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1670,
+          "lifetimeTotalFrames": 25510,
+          "lifetimeLongFrames": 1670,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 25510,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1670,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 114,
+            "sleepingCacheIncrementalPaints": 4062,
+            "lastSleepingCachePaintMs": 1.3,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 453,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 39,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 16.67,
+          "p95SyncErrorMs": 32,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1614,
+          "impactDroppedRateLimit": 39,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 15.19,
+          "totalJSHeapMB": 60.96
+        }
+      }
+    },
+    {
+      "elapsedSec": 541,
+      "event": "minute_tick",
+      "runsCompleted": 97,
+      "emptiesCount": 24,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.6,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 33.3,
+        "p99FrameMs": 33.4,
+        "maxFrameMs": 416.6,
+        "sampleCount": 1200,
+        "longFrameCount": 1750,
+        "lifetimeTotalFrames": 26410,
+        "lifetimeLongFrames": 1750,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 26410,
+        "activeP95FrameMs": 33.3,
+        "activeP99FrameMs": 33.4,
+        "activeLongFrames": 1750,
+        "idleLongFrames": 0,
+        "activeBodies": 13,
+        "sleepingBodies": 68,
+        "totalBodies": 81,
+        "visualFragments": 381,
+        "textureBytes": 2462400,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 118,
+          "sleepingCacheIncrementalPaints": 4131,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0.1,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 13,
+        "sleepingBodies": 68,
+        "totalBodies": 81,
+        "visualFragments": 381,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 3,
+        "totalEstimatedBytes": 2462400
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 454,
+        "dropReasons": {
+          "pool_full_precheck": 277,
+          "audio_impact_rate_limit": 40,
+          "evicted_for_higher_priority": 137
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 15.33,
+        "p95SyncErrorMs": 32,
+        "maxSyncErrorMs": 46.67,
+        "impactScheduledCount": 1681,
+        "impactDroppedRateLimit": 40,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 19.67,
+        "totalJSHeapMB": 60.96
+      }
+    },
+    {
+      "elapsedSec": 542,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.8,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1753,
+          "lifetimeTotalFrames": 26424,
+          "lifetimeLongFrames": 1753,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 26424,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1753,
+          "idleLongFrames": 0,
+          "activeBodies": 12,
+          "sleepingBodies": 69,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "textureBytes": 3211200,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 118,
+            "sleepingCacheIncrementalPaints": 4132,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 12,
+          "sleepingBodies": 69,
+          "totalBodies": 81,
+          "visualFragments": 381,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 4,
+          "totalEstimatedBytes": 3211200
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 454,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 40,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 15.33,
+          "p95SyncErrorMs": 32,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1681,
+          "impactDroppedRateLimit": 40,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 21.62,
+          "totalJSHeapMB": 60.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1759,
+          "lifetimeTotalFrames": 26447,
+          "lifetimeLongFrames": 1759,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 26447,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1759,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 118,
+            "sleepingCacheIncrementalPaints": 4132,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 454,
+          "dropReasons": {
+            "pool_full_precheck": 277,
+            "audio_impact_rate_limit": 40,
+            "evicted_for_higher_priority": 137
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 15.33,
+          "p95SyncErrorMs": 32,
+          "maxSyncErrorMs": 46.67,
+          "impactScheduledCount": 1682,
+          "impactDroppedRateLimit": 40,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 22.42,
+          "totalJSHeapMB": 60.96
+        }
+      }
+    },
+    {
+      "elapsedSec": 581,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1971,
+          "lifetimeTotalFrames": 28251,
+          "lifetimeLongFrames": 1971,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 28251,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1971,
+          "idleLongFrames": 0,
+          "activeBodies": 3,
+          "sleepingBodies": 379,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "textureBytes": 6480000,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 123,
+            "sleepingCacheIncrementalPaints": 4514,
+            "lastSleepingCachePaintMs": 5.2,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 3,
+          "sleepingBodies": 379,
+          "totalBodies": 382,
+          "visualFragments": 382,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 8,
+          "totalEstimatedBytes": 6480000
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 530,
+          "dropReasons": {
+            "pool_full_precheck": 324,
+            "audio_impact_rate_limit": 42,
+            "evicted_for_higher_priority": 164
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 4.67,
+          "p95SyncErrorMs": 34.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1775,
+          "impactDroppedRateLimit": 42,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 32.38,
+          "totalJSHeapMB": 63.46
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.4,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1972,
+          "lifetimeTotalFrames": 28275,
+          "lifetimeLongFrames": 1972,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 28275,
+          "activeP95FrameMs": 33.4,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1972,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 806400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 123,
+            "sleepingCacheIncrementalPaints": 4514,
+            "lastSleepingCachePaintMs": 5.2,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 806400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 530,
+          "dropReasons": {
+            "pool_full_precheck": 324,
+            "audio_impact_rate_limit": 42,
+            "evicted_for_higher_priority": 164
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 4.67,
+          "p95SyncErrorMs": 34.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1775,
+          "impactDroppedRateLimit": 42,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 33.24,
+          "totalJSHeapMB": 63.46
+        }
+      }
+    },
+    {
+      "elapsedSec": 592,
+      "event": "empty_bin",
+      "preEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.6,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 1997,
+          "lifetimeTotalFrames": 28827,
+          "lifetimeLongFrames": 1997,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 28827,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 1997,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 56,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "textureBytes": 2462400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 128,
+            "sleepingCacheIncrementalPaints": 4573,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0.1,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 56,
+          "totalBodies": 56,
+          "visualFragments": 336,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 2462400
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 0,
+          "peakVoices": 16,
+          "droppedVoices": 534,
+          "dropReasons": {
+            "pool_full_precheck": 324,
+            "audio_impact_rate_limit": 46,
+            "evicted_for_higher_priority": 164
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 4,
+          "p95SyncErrorMs": 34.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1821,
+          "impactDroppedRateLimit": 46,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 14.4,
+          "totalJSHeapMB": 62.96
+        }
+      },
+      "postEmpty": {
+        "metrics": {
+          "fps": 59.9,
+          "frameTimeMs": 16.8,
+          "p50FrameMs": 16.7,
+          "p95FrameMs": 33.3,
+          "p99FrameMs": 33.4,
+          "maxFrameMs": 416.6,
+          "sampleCount": 1200,
+          "longFrameCount": 2000,
+          "lifetimeTotalFrames": 28847,
+          "lifetimeLongFrames": 2000,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 28847,
+          "activeP95FrameMs": 33.3,
+          "activeP99FrameMs": 33.4,
+          "activeLongFrames": 2000,
+          "idleLongFrames": 0,
+          "activeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "textureBytes": 748800,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 128,
+            "sleepingCacheIncrementalPaints": 4573,
+            "lastSleepingCachePaintMs": 0.1,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 1.5
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 0,
+          "totalBodies": 0,
+          "visualFragments": 0,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 1,
+          "totalEstimatedBytes": 748800
+        },
+        "audio": {
+          "supported": true,
+          "contextState": "running",
+          "contextCount": 1,
+          "sampleRate": 48000,
+          "baseLatencySec": 0.01,
+          "outputLatencySec": 0.04,
+          "activeVoices": 1,
+          "peakVoices": 16,
+          "droppedVoices": 534,
+          "dropReasons": {
+            "pool_full_precheck": 324,
+            "audio_impact_rate_limit": 46,
+            "evicted_for_higher_priority": 164
+          },
+          "cachedAssets": 23,
+          "cachedPcmBytes": 1188480,
+          "cacheBudgetBytes": 16777216,
+          "syncSampleCount": 400,
+          "p50SyncErrorMs": 4,
+          "p95SyncErrorMs": 34.67,
+          "maxSyncErrorMs": 48,
+          "impactScheduledCount": 1821,
+          "impactDroppedRateLimit": 46,
+          "blockedReason": null
+        },
+        "mem": {
+          "usedJSHeapMB": 14.91,
+          "totalJSHeapMB": 62.96
+        }
+      }
+    },
+    {
+      "elapsedSec": 603,
+      "event": "minute_tick",
+      "runsCompleted": 108,
+      "emptiesCount": 27,
+      "metrics": {
+        "fps": 59.9,
+        "frameTimeMs": 16.7,
+        "p50FrameMs": 16.7,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 33.4,
+        "maxFrameMs": 416.6,
+        "sampleCount": 1200,
+        "longFrameCount": 2019,
+        "lifetimeTotalFrames": 29463,
+        "lifetimeLongFrames": 2019,
+        "longFrameThresholdMs": 25,
+        "activeFrameCount": 29463,
+        "activeP95FrameMs": 16.8,
+        "activeP99FrameMs": 33.4,
+        "activeLongFrames": 2019,
+        "idleLongFrames": 0,
+        "activeBodies": 2,
+        "sleepingBodies": 58,
+        "totalBodies": 60,
+        "visualFragments": 360,
+        "textureBytes": 1555200,
+        "pendingQueueCount": 0,
+        "queuePreviewBytes": 0,
+        "perfBreakdown": {
+          "sleepingCacheFullRebuilds": 134,
+          "sleepingCacheIncrementalPaints": 4633,
+          "lastSleepingCachePaintMs": 0.1,
+          "lastEmptyBinMs": 0,
+          "lastResizeMs": 1.5
+        }
+      },
+      "phys": {
+        "awakeBodies": 2,
+        "sleepingBodies": 58,
+        "totalBodies": 60,
+        "visualFragments": 360,
+        "escapedRecoveryCount": 0
+      },
+      "tex": {
+        "entryCount": 2,
+        "totalEstimatedBytes": 1555200
+      },
+      "audio": {
+        "supported": true,
+        "contextState": "running",
+        "contextCount": 1,
+        "sampleRate": 48000,
+        "baseLatencySec": 0.01,
+        "outputLatencySec": 0.04,
+        "activeVoices": 0,
+        "peakVoices": 16,
+        "droppedVoices": 536,
+        "dropReasons": {
+          "pool_full_precheck": 324,
+          "audio_impact_rate_limit": 48,
+          "evicted_for_higher_priority": 164
+        },
+        "cachedAssets": 23,
+        "cachedPcmBytes": 1188480,
+        "cacheBudgetBytes": 16777216,
+        "syncSampleCount": 400,
+        "p50SyncErrorMs": 8,
+        "p95SyncErrorMs": 34.67,
+        "maxSyncErrorMs": 48,
+        "impactScheduledCount": 1861,
+        "impactDroppedRateLimit": 48,
+        "blockedReason": null
+      },
+      "mem": {
+        "usedJSHeapMB": 8.61,
+        "totalJSHeapMB": 62.96
+      }
+    }
+  ]
+}

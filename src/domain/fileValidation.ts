@@ -3,6 +3,7 @@ import type { JobErrorCode } from './types';
 export const MAX_IMAGE_BYTES = 50 * 1024 * 1024; // 50 MiB
 export const MAX_IMAGE_PIXELS = 40_000_000; // 40 MP
 export const MAX_PREVIEW_LONG_EDGE = 1536;
+export const MAX_PENDING_QUEUE = 10;
 export const MAX_QUEUE_SIZE = 20;
 
 export type SupportedImageMime = 'image/png' | 'image/jpeg' | 'image/webp';
@@ -144,6 +145,26 @@ export interface DecodedPreviewResult {
   mimeType: SupportedImageMime;
 }
 
+async function readHeaderBytes(file: Blob, byteCount: number): Promise<Uint8Array> {
+  const slice = file.slice(0, byteCount);
+  if (typeof slice.arrayBuffer === 'function') {
+    return new Uint8Array(await slice.arrayBuffer());
+  }
+  if (typeof file.arrayBuffer === 'function') {
+    return new Uint8Array(await file.arrayBuffer()).subarray(0, byteCount);
+  }
+  return new Promise<Uint8Array>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      resolve(new Uint8Array(reader.result as ArrayBuffer));
+    };
+    reader.onerror = () => {
+      reject(new FileValidationError('IMAGE_DECODE_FAILED'));
+    };
+    reader.readAsArrayBuffer(slice);
+  });
+}
+
 /**
  * Validates magic bytes, decodes image respecting EXIF orientation when supported,
  * enforces 40 MP limit, scales preview to <= 1536 px longest edge, and returns an
@@ -158,8 +179,8 @@ export async function validateAndCreatePreview(
     type: file.type,
   });
 
-  const headerBuf = await file.slice(0, 16).arrayBuffer();
-  const detectedMime = detectImageMimeFromMagicBytes(new Uint8Array(headerBuf));
+  const headerBytes = await readHeaderBytes(file, 16);
+  const detectedMime = detectImageMimeFromMagicBytes(headerBytes);
   if (!detectedMime || detectedMime !== expectedMime) {
     throw new FileValidationError('INVALID_FILE_TYPE');
   }

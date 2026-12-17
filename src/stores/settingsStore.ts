@@ -1,7 +1,39 @@
 import { create } from 'zustand';
-import type { AppSettings, JobMode, Language, MaterialId } from '../domain/types';
+import type {
+  AppSettings,
+  CutMode,
+  JobMode,
+  Language,
+  MaterialPreference,
+} from '../domain/types';
 
 const SETTINGS_STORAGE_KEY = 'shredly.settings.v1';
+
+const VALID_MATERIALS: ReadonlySet<string> = new Set([
+  'plain_paper',
+  'photo_paper',
+  'thermal_paper',
+  'kraft_paper',
+  'film',
+  'auto',
+]);
+
+const VALID_CUT_MODES: ReadonlySet<string> = new Set(['strip', 'cross', 'micro']);
+
+function sanitizeMaterial(val: unknown): MaterialPreference {
+  if (val === 'plastic_film') return 'film';
+  if (typeof val === 'string' && VALID_MATERIALS.has(val)) {
+    return val as MaterialPreference;
+  }
+  return 'plain_paper';
+}
+
+function sanitizeCutMode(val: unknown): CutMode {
+  if (typeof val === 'string' && VALID_CUT_MODES.has(val)) {
+    return val as CutMode;
+  }
+  return 'strip';
+}
 
 function detectSystemReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -19,8 +51,48 @@ export function createDefaultSettings(): AppSettings {
     speed: 1,
     reducedMotion: detectSystemReducedMotion(),
     material: 'plain_paper',
+    cutMode: 'strip',
     alwaysOnTop: false,
     language: 'zh-CN',
+  };
+}
+
+function sanitizeSettingsCandidate(raw: unknown): AppSettings {
+  const defaults = createDefaultSettings();
+  if (typeof raw !== 'object' || raw === null) return defaults;
+  const candidate = raw as Record<string, unknown>;
+  if (candidate.schemaVersion !== 1) return defaults;
+
+  // Never auto-restore trash mode across restarts per DEVELOPMENT.md §11
+  return {
+    schemaVersion: 1,
+    mode: 'simulation',
+    volume:
+      typeof candidate.volume === 'number' &&
+      Number.isFinite(candidate.volume) &&
+      candidate.volume >= 0 &&
+      candidate.volume <= 1
+        ? candidate.volume
+        : defaults.volume,
+    muted: typeof candidate.muted === 'boolean' ? candidate.muted : defaults.muted,
+    speed:
+      typeof candidate.speed === 'number' &&
+      Number.isFinite(candidate.speed) &&
+      candidate.speed >= 0.75 &&
+      candidate.speed <= 1.5
+        ? candidate.speed
+        : defaults.speed,
+    reducedMotion:
+      typeof candidate.reducedMotion === 'boolean'
+        ? candidate.reducedMotion
+        : defaults.reducedMotion,
+    material: sanitizeMaterial(candidate.material),
+    cutMode: sanitizeCutMode(candidate.cutMode),
+    alwaysOnTop:
+      typeof candidate.alwaysOnTop === 'boolean'
+        ? candidate.alwaysOnTop
+        : defaults.alwaysOnTop,
+    language: candidate.language === 'en' ? 'en' : 'zh-CN',
   };
 }
 
@@ -33,36 +105,7 @@ function loadInitialSettings(): AppSettings {
     const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (!raw) return defaults;
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return defaults;
-    const candidate = parsed as Partial<AppSettings>;
-    if (candidate.schemaVersion !== 1) return defaults;
-
-    // Never auto-restore trash mode across restarts per DEVELOPMENT.md §11
-    return {
-      schemaVersion: 1,
-      mode: 'simulation',
-      volume:
-        typeof candidate.volume === 'number' &&
-        candidate.volume >= 0 &&
-        candidate.volume <= 1
-          ? candidate.volume
-          : defaults.volume,
-      muted: typeof candidate.muted === 'boolean' ? candidate.muted : defaults.muted,
-      speed:
-        typeof candidate.speed === 'number' &&
-        candidate.speed >= 0.75 &&
-        candidate.speed <= 1.5
-          ? candidate.speed
-          : defaults.speed,
-      reducedMotion:
-        typeof candidate.reducedMotion === 'boolean'
-          ? candidate.reducedMotion
-          : defaults.reducedMotion,
-      material:
-        candidate.material === 'plain_paper' ? candidate.material : 'plain_paper',
-      alwaysOnTop: false,
-      language: candidate.language === 'en' ? 'en' : 'zh-CN',
-    };
+    return sanitizeSettingsCandidate(parsed);
   } catch {
     return defaults;
   }
@@ -87,9 +130,12 @@ interface SettingsState extends AppSettings {
   setMuted: (muted: boolean) => void;
   setSpeed: (speed: number) => void;
   setReducedMotion: (reducedMotion: boolean) => void;
+  setAlwaysOnTop: (alwaysOnTop: boolean) => void;
   setLanguage: (language: Language) => void;
-  setMode: (mode: JobMode) => void;
-  setMaterial: (material: MaterialId) => void;
+  setMode: (mode: JobMode, trashModeSupported?: boolean) => void;
+  setMaterial: (material: MaterialPreference) => void;
+  setCutMode: (cutMode: CutMode) => void;
+  hydrateFromBackend: (remote: Partial<AppSettings> | null | undefined) => void;
   resetDefaults: () => void;
 }
 
@@ -139,6 +185,14 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     });
   },
 
+  setAlwaysOnTop: (alwaysOnTop) => {
+    set((state) => {
+      const next = { ...state, alwaysOnTop };
+      persistSettings(next);
+      return { alwaysOnTop };
+    });
+  },
+
   setLanguage: (language) => {
     set((state) => {
       const next = { ...state, language };
@@ -147,14 +201,60 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     });
   },
 
-  setMode: (_mode) => {
-    // M0 strictly enforces simulation mode; M4 will unlock guarded trash opt-in.
-    set({ mode: 'simulation' });
+  setMode: (mode, trashModeSupported = false) => {
+    // Only allow session-local 'trash' if backend capabilities explicitly support it.
+    // Never persisted across restarts.
+    if (mode === 'trash' && trashModeSupported) {
+      set({ mode: 'trash' });
+    } else {
+      set({ mode: 'simulation' });
+    }
   },
 
-  setMaterial: (_material) => {
-    // M0 only exposes plain_paper; M6 unlocks extended materials.
-    set({ material: 'plain_paper' });
+  setMaterial: (material) => {
+    const clean = sanitizeMaterial(material);
+    set((state) => {
+      const next: AppSettings = {
+        schemaVersion: state.schemaVersion,
+        mode: state.mode,
+        volume: state.volume,
+        muted: state.muted,
+        speed: state.speed,
+        reducedMotion: state.reducedMotion,
+        material: clean,
+        cutMode: state.cutMode ?? 'strip',
+        alwaysOnTop: state.alwaysOnTop,
+        language: state.language,
+      };
+      persistSettings(next);
+      return { material: clean };
+    });
+  },
+
+  setCutMode: (cutMode) => {
+    const clean = sanitizeCutMode(cutMode);
+    set((state) => {
+      const next: AppSettings = {
+        schemaVersion: state.schemaVersion,
+        mode: state.mode,
+        volume: state.volume,
+        muted: state.muted,
+        speed: state.speed,
+        reducedMotion: state.reducedMotion,
+        material: state.material,
+        cutMode: clean,
+        alwaysOnTop: state.alwaysOnTop,
+        language: state.language,
+      };
+      persistSettings(next);
+      return { cutMode: clean };
+    });
+  },
+
+  hydrateFromBackend: (remote) => {
+    const clean = sanitizeSettingsCandidate(remote);
+    persistSettings(clean);
+    set(clean);
   },
 
   resetDefaults: () => {

@@ -1,5 +1,6 @@
 import {
   FileValidationError,
+  MAX_PENDING_QUEUE,
   MAX_QUEUE_SIZE,
   validateAndCreatePreview,
 } from '../domain/fileValidation';
@@ -32,13 +33,19 @@ export class BrowserSimulationBridge implements DesktopBridge {
   readonly kind: 'browser-simulation' | 'tauri-desktop' = 'browser-simulation';
   protected readonly jobs = new Map<string, JobView>();
   private readonly allocatedUrls = new Set<string>();
+  private readonly fileFingerprintsByJob = new Map<string, string>();
 
   async getCapabilities(): Promise<RuntimeCapabilities> {
     return Promise.resolve({
       platform: 'browser',
       trashModeSupported: false,
       nativeDropSupported: false,
-      milestone: 'M1',
+      nativePickerSupported: false,
+      adapterKind: 'simulation',
+      milestone: 'v0.1.0',
+      appVersion: '0.1.0',
+      portableMode: false,
+      portableReadOnly: false,
     });
   }
 
@@ -60,8 +67,14 @@ export class BrowserSimulationBridge implements DesktopBridge {
     }
 
     for (const file of files) {
-      if (this.activeJobCount() >= MAX_QUEUE_SIZE) {
+      if (this.pendingQueuedCount() >= MAX_PENDING_QUEUE || this.activeJobCount() >= MAX_QUEUE_SIZE) {
         rejected.push({ name: file.name, errorCode: 'QUEUE_FULL' });
+        continue;
+      }
+
+      const fingerprint = `${file.name}:${String(file.size)}:${String(file.lastModified)}`;
+      if (this.hasActiveFingerprint(fingerprint)) {
+        rejected.push({ name: file.name, errorCode: 'DUPLICATE_IMAGE' });
         continue;
       }
 
@@ -84,6 +97,7 @@ export class BrowserSimulationBridge implements DesktopBridge {
         };
 
         this.jobs.set(job.id, job);
+        this.fileFingerprintsByJob.set(job.id, fingerprint);
         accepted.push(job);
       } catch (err) {
         const errorCode: JobErrorCode =
@@ -146,6 +160,7 @@ export class BrowserSimulationBridge implements DesktopBridge {
       if (job.previewUrl) {
         this.revokePreviewUrl(job.previewUrl);
       }
+      this.fileFingerprintsByJob.delete(id);
       delete updated.previewUrl;
     }
 
@@ -160,6 +175,7 @@ export class BrowserSimulationBridge implements DesktopBridge {
     if (job.previewUrl) {
       this.revokePreviewUrl(job.previewUrl);
     }
+    this.fileFingerprintsByJob.delete(id);
 
     const nextState = assertTransitionJobState(job.state, 'cancelled', job.mode);
     const updated: JobView = {
@@ -181,7 +197,35 @@ export class BrowserSimulationBridge implements DesktopBridge {
       URL.revokeObjectURL(url);
     }
     this.allocatedUrls.clear();
+    this.fileFingerprintsByJob.clear();
     this.jobs.clear();
+  }
+
+  private pendingQueuedCount(): number {
+    let count = 0;
+    for (const job of this.jobs.values()) {
+      if (job.state === 'queued') {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  private hasActiveFingerprint(fp: string): boolean {
+    for (const [jobId, existing] of this.fileFingerprintsByJob.entries()) {
+      if (existing !== fp) continue;
+      const job = this.jobs.get(jobId);
+      if (
+        job &&
+        job.state !== 'completed' &&
+        job.state !== 'cancelled' &&
+        job.state !== 'failed' &&
+        job.state !== 'unknown'
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private activeJobCount(): number {

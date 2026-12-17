@@ -1,0 +1,83 @@
+{
+  "milestone": "M4",
+  "date": "2026-12-15",
+  "hostPlatform": "windows",
+  "webview2Runtime": "159.0.4402.55",
+  "defaultAdapter": "DisabledTrashAdapter",
+  "trashModeSupportedInDefaultBuild": false,
+  "threatModelDoc": "docs/security/M4-THREAT-MODEL.md",
+  "capabilitiesAudit": {
+    "capabilitiesFile": "src-tauri/capabilities/default.json",
+    "windows": ["main"],
+    "permissions": ["core:default"],
+    "fsPluginExposed": false,
+    "shellPluginExposed": false,
+    "wildcardAssetScope": false,
+    "productionBundleMockHarnessCheck": "passed (0 matches in dist/assets/*.js)"
+  },
+  "securityAcceptance": {
+    "S01": {
+      "status": "passed_automated_mock",
+      "coverage": [
+        "DisabledTrashAdapter rejects JobMode::Trash at import and commit",
+        "Simulation jobs & synthetic sample images never invoke TrashAdapter",
+        "MockTrashHarnessBridge never increments real recycledCount or recycledBytes",
+        "Tampered localStorage and ?enableTrash=1 query params keep trash locked in Chromium E2E"
+      ]
+    },
+    "S02": {
+      "status": "passed_automated_mock",
+      "coverage": [
+        "Premature mark_animation_complete rejected with PREVIEW_TOO_EARLY",
+        "ManualMonotonicClock at 7,999ms refuses commit; cancel at 7,999ms keeps file intact",
+        "20-round multi-threaded barrier race (cancel vs 2x try_commit_job_due) invokes MockTrashAdapter <= 1 time",
+        "Cancel during Committing returns COMMIT_IN_PROGRESS in Rust and Vitest"
+      ]
+    },
+    "S03": {
+      "status": "passed_automated_windows_partial",
+      "coverage": [
+        "Rejects Untrusted source, non-main window, mismatched sessionId, unknown jobId",
+        "Rejects relative paths, '..' segments, UNC \\\\server\\share, directory paths, empty files, mismatched extension/magic, corrupted PNG",
+        "Rejects NTFS hardlinks (nlink > 1) and duplicate active file identities",
+        "TauriBridge rejects stale revisions and wrong sessionId events"
+      ],
+      "skippedOrUnverified": [
+        "OS symlink creation under unprivileged Windows account requires elevated/Developer Mode privilege; ancestor symlink/reparse checks audited in files.rs",
+        "OneDrive cloud placeholder attribute rejection audited statically; live OneDrive folder not tested"
+      ]
+    },
+    "S04": {
+      "status": "passed_automated_mock",
+      "coverage": [
+        "Replacing file contents before commit fails closed with FILE_IDENTITY_CHANGED and 0 TrashAdapter calls",
+        "Residual OS path-based TOCTOU window documented in M4-THREAT-MODEL.md"
+      ]
+    },
+    "S05": {
+      "status": "passed_automated_mock",
+      "coverage": [
+        "DefiniteFailure keeps original file intact with 0 recycledCount increase and no permanent-delete fallback",
+        "UnknownOutcome transitions to Unknown and blocks auto-retry and subsequent commit attempts"
+      ]
+    },
+    "S06": {
+      "status": "passed_automated_mock",
+      "coverage": [
+        "shutdown_cancel_uncommitted cancels PendingUndo/Shredding/Feeding/Queued jobs",
+        "Restart with anonymous in_flight_commit.json surfaces CrashRecoveryNotice (token only, zero path/filename) without auto-committing",
+        "Corrupt settings.v1.json falls back cleanly to defaults; mode always resets to simulation"
+      ]
+    }
+  },
+  "evidenceFiles": [
+    "docs/evidence/m4/m4-native-windows-tauri.png",
+    "docs/evidence/m4/m4-native-windows-smoke.txt",
+    "docs/evidence/m4/m4-01-trash-confirm.png",
+    "docs/evidence/m4/m4-02-pending-undo.png",
+    "docs/evidence/m4/m4-03-committing-locked.png",
+    "docs/evidence/m4/m4-04-mock-completed.png",
+    "docs/evidence/m4/m4-mock-undo-demo.webm",
+    "docs/evidence/m4/m4-s01-s06-security-report.json"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "viewport": "560x780",
+  "syntheticImage": "320x240 opaque PNG",
+  "material": "plain_paper",
+  "notes": "approx2DVoidRatio uses 2D column-envelope projection approximation.",
+  "modes": {
+    "strip": {
+      "sheetsProcessed": 4,
+      "stoppedReason": "m81_strip_5.png: 出纸口下方局部纸屑堆高阻挡，箱体角落仍有空隙，请点击「抖一抖」或「压一压」散平纸堆后再继续。\n×",
+      "final": {
+        "sheet": 4,
+        "capacityPercent": 78,
+        "liveBodies": 92,
+        "visualFragments": 92,
+        "archivedVisual": 0,
+        "totalMemBytes": 5513616,
+        "uprightStripRatio": 0.17391304347826086,
+        "approx2DVoidRatio": 0.013566320160236955,
+        "throatClearanceNorm": 0.013625053515667895
+      }
+    },
+    "cross": {
+      "sheetsProcessed": 5,
+      "stoppedReason": "m81_cross_6.png: 出纸口下方局部纸屑堆高阻挡，箱体角落仍有空隙，请点击「抖一抖」或「压一压」散平纸堆后再继续。\n×",
+      "final": {
+        "sheet": 5,
+        "capacityPercent": 75,
+        "liveBodies": 77,
+        "visualFragments": 385,
+        "archivedVisual": 308,
+        "totalMemBytes": 10958296,
+        "uprightStripRatio": 0,
+        "approx2DVoidRatio": 0.019590224582583304,
+        "throatClearanceNorm": 0.002615003341616462
+      }
+    },
+    "micro": {
+      "sheetsProcessed": 6,
+      "stoppedReason": "m81_micro_7.png: 出纸口下方局部纸屑堆高阻挡，箱体角落仍有空隙，请点击「抖一抖」或「压一压」散平纸堆后再继续。\n×",
+      "final": {
+        "sheet": 6,
+        "capacityPercent": 76,
+        "liveBodies": 64,
+        "visualFragments": 1152,
+        "archivedVisual": 768,
+        "totalMemBytes": 11248216,
+        "uprightStripRatio": 0,
+        "approx2DVoidRatio": 0.018015850388646948,
+        "throatClearanceNorm": 0.03549598651842978
+      }
+    }
+  }
+}

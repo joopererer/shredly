@@ -1,0 +1,25 @@
+{
+  "muxVerified": true,
+  "audioTelemetry": {
+    "supported": true,
+    "contextState": "running",
+    "contextCount": 1,
+    "sampleRate": 48000,
+    "baseLatencySec": 0.01,
+    "outputLatencySec": 0.048,
+    "activeVoices": 0,
+    "peakVoices": 14,
+    "droppedVoices": 0,
+    "dropReasons": {},
+    "cachedAssets": 28,
+    "cachedPcmBytes": 1553280,
+    "cacheBudgetBytes": 16777216,
+    "syncSampleCount": 54,
+    "p50SyncErrorMs": 0,
+    "p95SyncErrorMs": 16.67,
+    "maxSyncErrorMs": 28,
+    "impactScheduledCount": 40,
+    "impactDroppedRateLimit": 0,
+    "blockedReason": null
+  }
+}

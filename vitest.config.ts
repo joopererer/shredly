@@ -6,6 +6,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: false,
+    pool: 'forks',
+    fileParallelism: false,
+    testTimeout: 15_000,
     setupFiles: ['./src/tests/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     coverage: {

@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0-rc.2",
+  "milestone": "M6",
+  "generatedAt": "2026-12-15T18:56:00+01:00",
+  "tracks": {
+    "trackA_simulationOnlyRC": "GO",
+    "trackB_realTrashMode": "NO-GO"
+  },
+  "checks": {
+    "typecheck": "pass (exit 0)",
+    "lint": "pass (exit 0, 0 errors/warnings)",
+    "vitest": "pass (10 files, 40 tests)",
+    "viteBuild": "pass (59 modules, 482.56 kB; MockTrashHarnessBridge hits = 0)",
+    "cargoFmt": "pass (exit 0)",
+    "cargoClippy": "pass (0 warnings)",
+    "cargoCheck": "pass (all targets)",
+    "cargoTest": "pass (2 unit + 9 security_s01_s06 integration tests)",
+    "playwrightE2E": "pass (10 specs, 3.2m; batch A/V & modes A/V WebM muxVerified=true; m6-audio-sample-modes.wav generated)",
+    "stress10m": {
+      "durationMs": 600932,
+      "runsCompleted": 110,
+      "emptiesCount": 29,
+      "minFps": 59.9,
+      "finalP50FrameMs": 16.7,
+      "finalP95FrameMs": 16.8,
+      "maxSampleP95FrameMs": 49.9,
+      "maxActiveBodies": 12,
+      "maxTotalBodies": 382,
+      "maxVisualFragments": 382,
+      "maxTextureBytes": 6580800,
+      "peakVoicesObserved": 16,
+      "cachedPcmBytes": 1188480,
+      "p95SyncErrorMs": 33.33,
+      "maxSyncErrorMs": 48.67,
+      "heapStartMB": 9.54,
+      "heapEndMB": 10.34,
+      "consoleErrors": 0
+    }
+  },
+  "windowsNativeSmoke": {
+    "freshDefaultClient": "560x780",
+    "resize1033Client": "1033x979",
+    "resize340Client": "340x460",
+    "minimizeRestore": "OK",
+    "cleanClose": true,
+    "settingsV1PersistedInLocalAppData": true
+  },
+  "installer": {
+    "path": "src-tauri/target/release/bundle/nsis/Shredly_0.1.0-rc.2_x64-setup.exe",
+    "sizeBytes": 2498537,
+    "sha256": "32DF25E7F879DB60B2B2622E089BBEB5356BAE604A339A4BD92397397A8032FF",
+    "unsigned": true,
+    "silentInstallLaunchUninstallVerified": true
+  },
+  "pendingHumanVerification": [
+    "Physical speaker/headphone subjective ASMR audition across strip/cross/micro and 5 materials at 0.75x/1.0x/1.5x",
+    "Physical mouse multi-file Explorer drag-and-drop & interactive OS multi-select dialog inside Tauri desktop window",
+    "Isolated Real Trash verification on dedicated non-public build per M5-MANUAL-CHECKLIST.md (NO-GO in public RC)",
+    "macOS & Linux native builds and runtime validation"
+  ]
+}

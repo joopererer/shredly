@@ -1,0 +1,16 @@
+Timestamp: 2026-12-15T16:57:10.7687026+01:00
+InstallerPath: src-tauri/target/release/bundle/nsis/Shredly_0.1.0-rc.1_x64-setup.exe
+InstallerBytes: 2481733
+InstallerSHA256: 8B9D35B113913405BC6E9404447E9D3722E605432809D945FCB52D8A21966FBF
+AuthenticodeStatus: NotSigned (unsigned RC as required)
+ReleaseExePath: src-tauri/target/release/shredly.exe
+ReleaseExeBytes: 10257920
+ReleaseExeSHA256: ED6FA2354208AACD9BFCE8ADABE1D69E7EE2FED34612CEDC807C605537280408
+InstallExitCode: 0
+InstalledExePresent: True
+UninstallerPresent: True
+InstalledAppWindowOpened: True
+InstalledAppWindowTitle: Shredly · 碎碎
+InstalledAppClosedCleanly: True
+UninstallExitCode: 0
+InstalledExeRemovedAfterUninstall: True

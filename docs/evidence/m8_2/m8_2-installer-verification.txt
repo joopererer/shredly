@@ -1,0 +1,16 @@
+Shredly 0.1.0-rc.6 Windows x64 NSIS Installer & Native WebView2 Verification
+Date: 2026-12-16T22:38:29.048Z
+Installer: d:\workspace\Antigravity\shredly\src-tauri\target\release\bundle\nsis\Shredly_0.1.0-rc.6_x64-setup.exe
+Installer Size: 2509198 bytes (2.39 MiB)
+Installer SHA-256: 55E8B574DC5B959B5FA9D793FF6B32456A3828E18E56380286D0896121F1CF6F
+Binary: d:\workspace\Antigravity\shredly\src-tauri\target\release\shredly.exe
+Binary Size: 10270208 bytes (9.79 MiB)
+Binary SHA-256: 3A454BD56E3E3CB406D10C096CF6363D2CB63A6BCA636DE544712AB297A999A9
+Signing Status: UNSIGNED (local release candidate only; Track B NO-GO)
+Isolated Install Target: C:\Users\univasity\.gemini\antigravity\brain\38917923-f9bf-4462-9e7a-71b9646a2b01\scratch\shredly-rc6-install
+Silent Install (/S): exit 0
+Installed files verified: shredly.exe, uninstall.exe
+Native launch verified: inner=560x780 dpr=1 badge=纯模拟模式
+Native WebView2 width parity: landscape=99.6%, portrait=99.6%; activeP95=10.2ms consoleErrors=0
+Native App Clean Exit Code: 0
+Silent Uninstall (/S): exit 0, shredly.exe removed=true

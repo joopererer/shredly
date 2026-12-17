@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.1",
+  "milestone": "M5",
+  "generatedAt": "2026-12-15T16:58:00+01:00",
+  "tracks": {
+    "simulationOnlyReleaseCandidate": {
+      "decision": "GO",
+      "adapter": "DisabledTrashAdapter",
+      "trashModeSupported": false,
+      "rationale": "All frontend, Rust, security (S01-S06), Playwright A/V E2E, 10-minute stress benchmark, live Windows Tauri window checks, and unsigned NSIS RC installer install/launch/uninstall checks passed with zero real file modification."
+    },
+    "realTrashMode": {
+      "decision": "NO-GO",
+      "adapter": "DisabledTrashAdapter (locked)",
+      "blockers": [
+        "Path-based TOCTOU micro-window (T8) between pre-commit handle check and OS trash call via trash@5.4.2",
+        "Upstream trash@5.4.2 maintenance and unverified macOS/Linux runtime behavior",
+        "Manual hardware verification pending (Explorer mouse drag, real Recycle Bin roundtrip, real speaker audio audition)"
+      ]
+    }
+  },
+  "installer": {
+    "platform": "windows-x64",
+    "format": "nsis",
+    "path": "src-tauri/target/release/bundle/nsis/Shredly_0.1.0-rc.1_x64-setup.exe",
+    "bytes": 2481733,
+    "sha256": "8B9D35B113913405BC6E9404447E9D3722E605432809D945FCB52D8A21966FBF",
+    "signed": false,
+    "verifiedInstallLaunchUninstall": true
+  },
+  "checks": {
+    "typecheck": { "status": "passed", "exitCode": 0 },
+    "lint": { "status": "passed", "exitCode": 0 },
+    "vitest": { "status": "passed", "files": 9, "tests": 34 },
+    "viteBuild": { "status": "passed", "mockHarnessLeak": false },
+    "cargoFmtCheck": { "status": "passed", "exitCode": 0 },
+    "cargoClippy": { "status": "passed", "exitCode": 0 },
+    "cargoCheck": { "status": "passed", "exitCode": 0 },
+    "cargoTest": { "status": "passed", "unitTests": 2, "securityIntegrationTests": 8 },
+    "playwrightE2E": { "status": "passed", "specs": 7 },
+    "stress10m": {
+      "status": "passed",
+      "durationMs": 601067,
+      "runsCompleted": 113,
+      "emptiesCount": 7,
+      "fps": 59.9,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "longFrameCount": 330,
+      "maxBodies": 387,
+      "maxTextureBytes": 14774400,
+      "peakVoicesObserved": 16,
+      "consoleErrors": 0
+    }
+  }
+}

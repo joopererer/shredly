@@ -50,6 +50,8 @@ function saveStats(stats: AppStats): void {
 
 interface StatsState extends AppStats {
   incrementSimulation: () => void;
+  incrementRealRecycled: (bytes: number) => void;
+  applyBackendStats: (stats: AppStats) => void;
   resetStats: () => void;
 }
 
@@ -66,6 +68,32 @@ export const useStatsStore = create<StatsState>((set) => ({
       saveStats(next);
       return { simulationCount: next.simulationCount };
     });
+  },
+
+  incrementRealRecycled: (bytes) => {
+    set((state) => {
+      const safeBytes = Number.isFinite(bytes) && bytes > 0 ? bytes : 0;
+      const next: AppStats = {
+        recycledCount: state.recycledCount + 1,
+        recycledBytes: state.recycledBytes + safeBytes,
+        simulationCount: state.simulationCount,
+      };
+      saveStats(next);
+      return {
+        recycledCount: next.recycledCount,
+        recycledBytes: next.recycledBytes,
+      };
+    });
+  },
+
+  applyBackendStats: (stats) => {
+    const clean: AppStats = {
+      recycledCount: Math.max(0, stats.recycledCount),
+      recycledBytes: Math.max(0, stats.recycledBytes),
+      simulationCount: Math.max(0, stats.simulationCount),
+    };
+    saveStats(clean);
+    set(clean);
   },
 
   resetStats: () => {

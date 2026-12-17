@@ -1,0 +1,85 @@
+{
+  "version": "0.1.0-rc.6",
+  "startupMeta": {
+    "innerWidth": 560,
+    "innerHeight": 780,
+    "dpr": 1,
+    "modeBadge": "纯模拟模式"
+  },
+  "nativeWidths": [
+    {
+      "id": "landscape",
+      "feedSpan": {
+        "leftCss": 100.7,
+        "rightCss": 399.7,
+        "spanCss": 299
+      },
+      "binSpan": {
+        "leftCss": 100.3,
+        "rightCss": 398.1,
+        "spanCss": 297.8
+      },
+      "exitToFeedWidthPercent": 99.6
+    },
+    {
+      "id": "portrait",
+      "feedSpan": {
+        "leftCss": 175.4,
+        "rightCss": 325,
+        "spanCss": 149.5
+      },
+      "binSpan": {
+        "leftCss": 174.7,
+        "rightCss": 323.7,
+        "spanCss": 148.9
+      },
+      "exitToFeedWidthPercent": 99.6
+    }
+  ],
+  "finalMetrics": {
+    "fps": 100,
+    "frameTimeMs": 10.1,
+    "p50FrameMs": 10,
+    "p95FrameMs": 10.2,
+    "p99FrameMs": 20.1,
+    "maxFrameMs": 90,
+    "sampleCount": 690,
+    "longFrameCount": 2,
+    "lifetimeTotalFrames": 690,
+    "lifetimeLongFrames": 2,
+    "longFrameThresholdMs": 25,
+    "activeFrameCount": 690,
+    "activeP95FrameMs": 10.2,
+    "activeP99FrameMs": 20.1,
+    "activeLongFrames": 2,
+    "idleLongFrames": 0,
+    "activeBodies": 0,
+    "sleepingBodies": 0,
+    "totalBodies": 0,
+    "visualFragments": 0,
+    "archivedBodies": 0,
+    "archivedVisualFragments": 0,
+    "textureBytes": 0,
+    "pileAtlasBytes": 0,
+    "offscreenCacheBytes": 535068,
+    "archiveMetaBytes": 0,
+    "totalRendererMemoryBytes": 535068,
+    "binCapacityPercent": 0,
+    "binNearFull": false,
+    "binPhysicallyFull": false,
+    "throatBlocked": false,
+    "conservedPaperUnits": 0,
+    "compactionGainPercent": 0,
+    "lastAdmissionReason": "ok",
+    "pendingQueueCount": 0,
+    "queuePreviewBytes": 0,
+    "perfBreakdown": {
+      "sleepingCacheFullRebuilds": 0,
+      "sleepingCacheIncrementalPaints": 0,
+      "lastSleepingCachePaintMs": 0,
+      "lastEmptyBinMs": 0,
+      "lastResizeMs": 0.2
+    }
+  },
+  "consoleErrors": []
+}

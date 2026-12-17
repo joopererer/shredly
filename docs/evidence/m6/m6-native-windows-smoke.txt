@@ -1,0 +1,32 @@
+﻿Timestamp: 2026-12-15T18:51:21.9319216+01:00
+WindowTitle: 
+DPI: 96 (scale=1)
+FreshDefaultClient: 560x780
+FreshDefaultOuter: 576x819 at (1432,290)
+Resize1033Client: 1033x979
+Resize1033Outer: 1049x1018 at (80,30)
+Resize340Client: 340x460
+Resize340Outer: 356x499 at (200,140)
+MinimizeRestoreTest: OK
+CloseMainWindowSent: True
+ExitedCleanly: True
+SettingsFilePresent: True
+PersistedSettingsSnapshot:
+{
+  "schemaVersion": 1,
+  "mode": "simulation",
+  "volume": 0.5,
+  "muted": false,
+  "speed": 1.0,
+  "reducedMotion": false,
+  "material": "plain_paper",
+  "cutMode": "strip",
+  "alwaysOnTop": false,
+  "language": "zh-CN",
+  "windowBounds": {
+    "x": 200,
+    "y": 140,
+    "width": 340,
+    "height": 460
+  }
+}

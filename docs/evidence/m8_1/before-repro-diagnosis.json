@@ -1,0 +1,160 @@
+{
+  "baselineVersion": "0.1.0-rc.4",
+  "viewport": "560x780",
+  "syntheticImage": "320x240 opaque PNG",
+  "results": {
+    "strip": {
+      "baselineRunsBeforeReject": 17,
+      "rejectedReason": "repro_strip_18.png: 虚拟收集箱已满（已达碎片或内存上限），请先清空收集箱后再继续；清空不会影响历史统计或真实文件。\n×",
+      "lastSnapshot": {
+        "attempt": 18,
+        "alertBeforeFeed": true,
+        "metrics": {
+          "fps": 20,
+          "frameTimeMs": 50,
+          "p50FrameMs": 50,
+          "p95FrameMs": 50,
+          "p99FrameMs": 50,
+          "maxFrameMs": 50,
+          "sampleCount": 1200,
+          "longFrameCount": 1564,
+          "lifetimeTotalFrames": 1564,
+          "lifetimeLongFrames": 1564,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 1157,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 50,
+          "activeLongFrames": 1157,
+          "idleLongFrames": 407,
+          "activeBodies": 0,
+          "sleepingBodies": 391,
+          "totalBodies": 391,
+          "visualFragments": 391,
+          "textureBytes": 5529600,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 1,
+            "sleepingCacheIncrementalPaints": 390,
+            "lastSleepingCachePaintMs": 0.4,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 13.9
+          }
+        },
+        "phys": {
+          "awakeBodies": 0,
+          "sleepingBodies": 391,
+          "totalBodies": 391,
+          "visualFragments": 391,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 18,
+          "totalEstimatedBytes": 5529600
+        }
+      }
+    },
+    "cross": {
+      "baselineRunsBeforeReject": 1,
+      "rejectedReason": "repro_cross_2.png: 虚拟收集箱已满（已达碎片或内存上限），请先清空收集箱后再继续；清空不会影响历史统计或真实文件。\n×",
+      "lastSnapshot": {
+        "attempt": 2,
+        "alertBeforeFeed": true,
+        "metrics": {
+          "fps": 20,
+          "frameTimeMs": 50,
+          "p50FrameMs": 50,
+          "p95FrameMs": 50,
+          "p99FrameMs": 50,
+          "maxFrameMs": 50,
+          "sampleCount": 68,
+          "longFrameCount": 68,
+          "lifetimeTotalFrames": 68,
+          "lifetimeLongFrames": 68,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 68,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 50,
+          "activeLongFrames": 68,
+          "idleLongFrames": 0,
+          "activeBodies": 57,
+          "sleepingBodies": 20,
+          "totalBodies": 77,
+          "visualFragments": 77,
+          "textureBytes": 614400,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 1,
+            "sleepingCacheIncrementalPaints": 17,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 6.3
+          }
+        },
+        "phys": {
+          "awakeBodies": 57,
+          "sleepingBodies": 20,
+          "totalBodies": 77,
+          "visualFragments": 77,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 2,
+          "totalEstimatedBytes": 614400
+        }
+      }
+    },
+    "micro": {
+      "baselineRunsBeforeReject": 2,
+      "rejectedReason": "repro_micro_3.png: 虚拟收集箱已满（已达碎片或内存上限），请先清空收集箱后再继续；清空不会影响历史统计或真实文件。\n×",
+      "lastSnapshot": {
+        "attempt": 3,
+        "alertBeforeFeed": true,
+        "metrics": {
+          "fps": 20,
+          "frameTimeMs": 50,
+          "p50FrameMs": 50,
+          "p95FrameMs": 50,
+          "p99FrameMs": 50,
+          "maxFrameMs": 50,
+          "sampleCount": 184,
+          "longFrameCount": 184,
+          "lifetimeTotalFrames": 184,
+          "lifetimeLongFrames": 184,
+          "longFrameThresholdMs": 25,
+          "activeFrameCount": 178,
+          "activeP95FrameMs": 50,
+          "activeP99FrameMs": 50,
+          "activeLongFrames": 178,
+          "idleLongFrames": 6,
+          "activeBodies": 10,
+          "sleepingBodies": 54,
+          "totalBodies": 64,
+          "visualFragments": 384,
+          "textureBytes": 921600,
+          "pendingQueueCount": 0,
+          "queuePreviewBytes": 0,
+          "perfBreakdown": {
+            "sleepingCacheFullRebuilds": 1,
+            "sleepingCacheIncrementalPaints": 52,
+            "lastSleepingCachePaintMs": 0,
+            "lastEmptyBinMs": 0,
+            "lastResizeMs": 5.9
+          }
+        },
+        "phys": {
+          "awakeBodies": 10,
+          "sleepingBodies": 54,
+          "totalBodies": 64,
+          "visualFragments": 384,
+          "escapedRecoveryCount": 0
+        },
+        "tex": {
+          "entryCount": 3,
+          "totalEstimatedBytes": 921600
+        }
+      }
+    }
+  }
+}

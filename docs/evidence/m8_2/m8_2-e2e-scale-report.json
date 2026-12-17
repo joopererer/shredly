@@ -1,0 +1,44 @@
+{
+  "ratios": [
+    {
+      "id": "landscape",
+      "feedPx": 298.2,
+      "binPx": 296.1,
+      "pct": 99.3
+    },
+    {
+      "id": "portrait",
+      "feedPx": 149.4,
+      "binPx": 148.3,
+      "pct": 99.3
+    },
+    {
+      "id": "square",
+      "feedPx": 223.6,
+      "binPx": 224.7,
+      "pct": 100.5
+    },
+    {
+      "id": "ultrawide",
+      "feedPx": 451.6,
+      "binPx": 448.8,
+      "pct": 99.4
+    },
+    {
+      "id": "long",
+      "feedPx": 74.7,
+      "binPx": 74.9,
+      "pct": 100.3
+    }
+  ],
+  "binLarge": {
+    "leftCss": 131.2,
+    "rightCss": 515.7,
+    "spanCss": 384.5
+  },
+  "binSmall": {
+    "leftCss": 84.4,
+    "rightCss": 228,
+    "spanCss": 143.6
+  }
+}

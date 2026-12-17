@@ -1,0 +1,88 @@
+{
+  "milestone": "M8",
+  "version": "0.1.0-rc.4",
+  "date": "2026-12-15",
+  "gates": {
+    "trackA_simulationOnlyRC4": "GO",
+    "trackB_realTrashRecycle": "NO-GO"
+  },
+  "installer": {
+    "path": "src-tauri/target/release/bundle/nsis/Shredly_0.1.0-rc.4_x64-setup.exe",
+    "bytes": 2492141,
+    "sha256": "278AD57C0FEACA13F078698B991E9993F85BADC0CA6D6AB651621706EED25F79",
+    "signed": false,
+    "distAuditHits": 0,
+    "releaseBinaryForbiddenSymbolHits": 0,
+    "silentInstallVerify": "PASSED (install, launch, close exit 0, uninstall /S, folder removed)"
+  },
+  "security": {
+    "trashCrateRemovedFromCargoLock": true,
+    "windowsCandidateFeature": "audit-windows-recycle (disabled by default; DisabledTrashAdapter wired in public builds)",
+    "cargoTestsDefault": "2 unit + 12 security integration tests PASSED",
+    "cargoTestsCandidateFeature": "2 unit + 12 security integration tests PASSED"
+  },
+  "performanceComparison": {
+    "unthrottled20ImageChromium": {
+      "runsCompleted": 20,
+      "fps": 59.9,
+      "maxActiveP95Ms": 16.8,
+      "maxP99Ms": 16.8,
+      "lifetimeTotalFrames": 3585,
+      "lifetimeLongFrames": 9,
+      "maxActiveBodies": 29,
+      "maxVisualFragments": 385,
+      "maxTextureBytes": 13968000,
+      "lastSleepingCachePaintMs": 0.1,
+      "lastEmptyBinMs": 0.1,
+      "lastResizeMs": 0.4
+    },
+    "nativeWebView2ProductionRC4": {
+      "browser": "Edg/159.0.4402.55",
+      "viewport": "560x780",
+      "totalFrames": 4089,
+      "overallFps": 99.5,
+      "overallP50Ms": 10.0,
+      "overallP95Ms": 10.1,
+      "overallP99Ms": 10.2,
+      "overallLongFrames25Ms": 2,
+      "stripActiveP95Ms": 10.2,
+      "crossActiveP95Ms": 10.1,
+      "microActiveP95Ms": 10.1
+    },
+    "stress10MinHeadlessChromium": {
+      "m7Baseline": {
+        "durationMs": 603775,
+        "runsCompleted": 108,
+        "emptiesCount": 28,
+        "finalFps": 59.9,
+        "finalActiveP95FrameMs": 16.8,
+        "finalActiveP99FrameMs": 33.4,
+        "maxSampleP95FrameMs": 66.6,
+        "maxP99FrameMs": 166.7,
+        "maxFrameMsObserved": 416.6,
+        "lifetimeTotalFrames": 29488,
+        "lifetimeLongFrames": 2020
+      },
+      "m8Current": {
+        "durationMs": 603898,
+        "runsCompleted": 108,
+        "emptiesCount": 28,
+        "finalFps": 59.9,
+        "finalActiveP95FrameMs": 16.8,
+        "finalActiveP99FrameMs": 16.8,
+        "maxSampleP95FrameMs": 50.1,
+        "maxP99FrameMs": 83.3,
+        "maxFrameMsObserved": 266.7,
+        "lifetimeTotalFrames": 27640,
+        "lifetimeLongFrames": 3403,
+        "maxActiveBodies": 20,
+        "maxVisualFragments": 382,
+        "maxTextureBytes": 6580800,
+        "peakVoicesObserved": 16,
+        "p95SyncErrorMs": 27.33,
+        "maxSyncErrorMs": 37.33,
+        "consoleErrors": 0
+      }
+    }
+  }
+}

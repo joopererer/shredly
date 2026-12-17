@@ -1,0 +1,28 @@
+Timestamp: 2026-12-15T16:50:24.7244164+01:00
+WindowTitle: 
+DPI: 96 (scale=1)
+InitialPhysicalRect: 416x599
+Capture400x560: 416x599 at (1512,400)
+Capture340x460: 356x499 at (1512,400)
+MinimizeRestoreTest: OK
+CloseMainWindowSent: True
+ExitedCleanly: True (exitCode=)
+SettingsFilePresent: True
+PersistedSettingsSnapshot:
+{
+  "schemaVersion": 1,
+  "mode": "simulation",
+  "volume": 0.5,
+  "muted": false,
+  "speed": 1.0,
+  "reducedMotion": false,
+  "material": "plain_paper",
+  "alwaysOnTop": false,
+  "language": "zh-CN",
+  "windowBounds": {
+    "x": 1512,
+    "y": 400,
+    "width": 400,
+    "height": 560
+  }
+}

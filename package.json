@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:stress10m": "node tests/e2e/stress-10min.mjs",
+    "package:portable": "node scripts/package-portable.mjs",
     "tauri": "tauri"
   },
   "dependencies": {

@@ -1,0 +1,103 @@
+=== M8 Rust Security & Recycle Candidate Verification ===
+Timestamp: 2026-12-15T21:06:41.5082704+01:00
+
+--- cargo fmt --check ---
+
+--- cargo clippy --all-targets -- -D warnings ---
+   Compiling shredly v0.1.0-rc.4 (D:\workspace\Antigravity\shredly\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 42.57s
+
+--- cargo clippy --all-targets --features audit-windows-recycle -- -D warnings ---
+   Compiling shredly v0.1.0-rc.4 (D:\workspace\Antigravity\shredly\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.86s
+
+--- cargo check --all-targets ---
+   Compiling shredly v0.1.0-rc.4 (D:\workspace\Antigravity\shredly\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.48s
+
+--- cargo test (default / DisabledTrashAdapter) ---
+   Compiling shredly v0.1.0-rc.4 (D:\workspace\Antigravity\shredly\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 36.57s
+     Running unittests src\lib.rs (target\debug\deps\shredly_lib-33b6951d899ea9a4.exe)
+
+running 2 tests
+test trash_adapter::tests::disabled_and_locked_native_adapters_keep_trash_disabled ... ok
+test commands::tests::m4_default_capabilities_keep_trash_disabled_and_native_drop_enabled ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\shredly-d8adb2ce63713bbe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\security_s01_s06.rs (target\debug\deps\security_s01_s06-eec8dcf46d73107c.exe)
+
+running 12 tests
+test s05_m8_windows_candidate_parsing_hresult_and_locked_state ... ok
+test s06_m5_marker_failure_aborts_before_trash_and_multi_markers_never_clobber ... ok
+test s01_simulation_never_invokes_trash_adapter_and_disabled_rejects_trash ... ok
+test s06_shutdown_cancels_uncommitted_and_restart_never_auto_commits ... ok
+test s04_identity_or_content_change_before_commit_fails_closed ... ok
+test s03_rejects_unauthorized_ids_path_injection_fake_mime_hardlinks_and_duplicates ... ok
+test s03_m5_closures_oversized_device_names_attributes_and_reparse ... ok
+test s04_m7_parent_directory_swap_junction_and_handle_share_semantics ... ok
+test s03_m6_batch_import_enforces_pending_cap_10_and_dedup ... ok
+test s05_m7_concurrent_jobs_unknown_abort_and_delayed_shutdown ... ok
+test s05_failure_and_unknown_never_retry_and_committing_blocks_cancel ... ok
+test s02_undo_window_boundary_cancellation_and_race_at_most_once ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+   Doc-tests shredly_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+--- cargo test --features audit-windows-recycle (candidate compilation & Mock/Disabled verification) ---
+   Compiling shredly v0.1.0-rc.4 (D:\workspace\Antigravity\shredly\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.06s
+     Running unittests src\lib.rs (target\debug\deps\shredly_lib-089337008d5bfb8b.exe)
+
+running 2 tests
+test trash_adapter::tests::disabled_and_locked_native_adapters_keep_trash_disabled ... ok
+test commands::tests::m4_default_capabilities_keep_trash_disabled_and_native_drop_enabled ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\shredly-c8665888e8e9eb31.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\security_s01_s06.rs (target\debug\deps\security_s01_s06-5952a7041b8aacc9.exe)
+
+running 12 tests
+test s06_m5_marker_failure_aborts_before_trash_and_multi_markers_never_clobber ... ok
+test s05_m8_windows_candidate_parsing_hresult_and_locked_state ... ok
+test s01_simulation_never_invokes_trash_adapter_and_disabled_rejects_trash ... ok
+test s06_shutdown_cancels_uncommitted_and_restart_never_auto_commits ... ok
+test s04_identity_or_content_change_before_commit_fails_closed ... ok
+test s03_rejects_unauthorized_ids_path_injection_fake_mime_hardlinks_and_duplicates ... ok
+test s03_m5_closures_oversized_device_names_attributes_and_reparse ... ok
+test s03_m6_batch_import_enforces_pending_cap_10_and_dedup ... ok
+test s04_m7_parent_directory_swap_junction_and_handle_share_semantics ... ok
+test s05_m7_concurrent_jobs_unknown_abort_and_delayed_shutdown ... ok
+test s05_failure_and_unknown_never_retry_and_committing_blocks_cancel ... ok
+test s02_undo_window_boundary_cancellation_and_race_at_most_once ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+   Doc-tests shredly_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+--- Cargo.lock trash check ---
+trash entries in Cargo.lock: 0

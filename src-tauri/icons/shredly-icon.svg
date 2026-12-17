@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="deskBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="100%" stop-color="#DFD7C8"/>
+    </linearGradient>
+    <linearGradient id="headMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#48443F"/>
+      <stop offset="50%" stop-color="#33302C"/>
+      <stop offset="100%" stop-color="#22201D"/>
+    </linearGradient>
+    <linearGradient id="paperSheet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE9DC"/>
+    </linearGradient>
+    <linearGradient id="binGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7E2D7"/>
+      <stop offset="100%" stop-color="#CBC4B7"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1E1914" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Outer squircle appliance tile -->
+  <rect x="44" y="44" width="936" height="936" rx="208" fill="url(#deskBg)" stroke="#C6BEB0" stroke-width="8"/>
+  <rect x="64" y="64" width="896" height="896" rx="188" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="6"/>
+
+  <!-- Paper sheet entering recessed throat -->
+  <g filter="url(#softShadow)">
+    <path d="M 284 176 H 660 L 740 256 V 438 H 284 Z" fill="url(#paperSheet)" stroke="#D4CCBE" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 660 176 V 256 H 740" fill="#E3DBCC" stroke="#D4CCBE" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Stylized screenshot graphic bars on paper -->
+    <rect x="336" y="236" width="248" height="34" rx="12" fill="#DF5B38"/>
+    <rect x="336" y="294" width="328" height="22" rx="10" fill="#7C8E9B" fill-opacity="0.55"/>
+    <rect x="336" y="334" width="240" height="22" rx="10" fill="#B5ADA0" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Translucent polycarbonate collector bin -->
+  <rect x="196" y="530" width="632" height="328" rx="44" fill="#2A2724" stroke="#181614" stroke-width="8"/>
+  <rect x="220" y="544" width="584" height="292" rx="30" fill="url(#binGlass)" stroke="#1B1917" stroke-width="6"/>
+
+  <!-- Cut strips falling and settling inside bin -->
+  <g>
+    <rect x="276" y="556" width="38" height="218" rx="4" transform="rotate(-11 295 665)" fill="#FCFAF5" stroke="#BEB6A8" stroke-width="3"/>
+    <rect x="282" y="570" width="26" height="44" rx="2" transform="rotate(-11 295 665)" fill="#DF5B38"/>
+
+    <rect x="360" y="564" width="38" height="228" rx="4" transform="rotate(6 379 678)" fill="#FCFAF5" stroke="#BEB6A8" stroke-width="3"/>
+    <rect x="366" y="578" width="26" height="48" rx="2" transform="rotate(6 379 678)" fill="#E49642"/>
+
+    <rect x="444" y="548" width="38" height="236" rx="4" transform="rotate(-4 463 666)" fill="#FCFAF5" stroke="#BEB6A8" stroke-width="3"/>
+    <rect x="450" y="562" width="26" height="52" rx="2" transform="rotate(-4 463 666)" fill="#DF5B38"/>
+
+    <rect x="528" y="558" width="38" height="232" rx="4" transform="rotate(9 547 674)" fill="#E6DFD1" stroke="#BEB6A8" stroke-width="3"/>
+    <rect x="534" y="576" width="26" height="40" rx="2" transform="rotate(9 547 674)" fill="#55879E"/>
+
+    <rect x="614" y="552" width="38" height="226" rx="4" transform="rotate(-8 633 665)" fill="#FCFAF5" stroke="#BEB6A8" stroke-width="3"/>
+    <rect x="620" y="568" width="26" height="44" rx="2" transform="rotate(-8 633 665)" fill="#DF5B38"/>
+
+    <rect x="692" y="564" width="38" height="212" rx="4" transform="rotate(14 711 670)" fill="#F3EEE4" stroke="#BEB6A8" stroke-width="3"/>
+  </g>
+
+  <!-- Bin glass sheen -->
+  <rect x="220" y="544" width="584" height="292" rx="30" fill="url(#glassSheen)"/>
+
+  <!-- Matte charcoal shredder head -->
+  <g filter="url(#softShadow)">
+    <rect x="160" y="388" width="704" height="176" rx="36" fill="url(#headMetal)" stroke="#1A1816" stroke-width="8"/>
+    <path d="M 196 396 H 828" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Recessed paper feed slot -->
+    <rect x="242" y="408" width="540" height="44" rx="14" fill="#141311" stroke="#0C0B0A" stroke-width="4"/>
+    <!-- Metallic roller teeth hint -->
+    <line x1="262" y1="430" x2="762" y2="430" stroke="#4D4842" stroke-width="10" stroke-dasharray="18 14"/>
+
+    <!-- Status LED (coral/emerald) and hardware accent bar -->
+    <circle cx="240" cy="506" r="24" fill="#181614" stroke="#56514B" stroke-width="4"/>
+    <circle cx="240" cy="506" r="13" fill="#49C279"/>
+    <rect x="292" y="494" width="144" height="24" rx="12" fill="#23201D" stroke="#4A453F" stroke-width="3"/>
+    <rect x="696" y="486" width="112" height="40" rx="14" fill="#DF5B38" stroke="#A63B1F" stroke-width="4"/>
+  </g>
+</svg>

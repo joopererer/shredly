@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "milestone": "M3",
-  "note": "All M3 placeholder audio assets are 100% offline procedural synthesis generated deterministically by src/engine/audio/proceduralSamples.ts. Zero third-party or copyrighted audio files are included.",
+  "milestone": "M8.1",
+  "note": "All M3-M8.1 placeholder audio assets are 100% offline procedural synthesis generated deterministically by src/engine/audio/proceduralSamples.ts. Zero third-party or copyrighted audio files are included.",
   "assets": [
     { "id": "sensor_click", "category": "ui", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 1001)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.06 },
     { "id": "motor_start", "category": "motor", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 2001)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.32 },
@@ -25,6 +25,11 @@
     { "id": "impact_03", "category": "impact", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 7003)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.09 },
     { "id": "impact_04", "category": "impact", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 7004)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.12 },
     { "id": "bin_empty", "category": "impact", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8001)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.68 },
-    { "id": "undo", "category": "ui", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 9001)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.24 }
+    { "id": "undo", "category": "ui", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 9001)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.24 },
+    { "id": "shake_01", "category": "paper", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8101)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.36 },
+    { "id": "shake_02", "category": "paper", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8102)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.34 },
+    { "id": "compact_motor", "category": "motor", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8201)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.56 },
+    { "id": "compact_press", "category": "paper", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8202)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.42 },
+    { "id": "compact_release", "category": "ui", "kind": "synthetic", "author": "Shredly Project", "source": "Offline procedural synthesis (seed 8203)", "license": "MIT / Project Original", "modified": "none", "durationSec": 0.22 }
   ]
 }

@@ -1,0 +1,8 @@
+Shredly v0.1.0 Release Package Verification (Standard Installer + Portable ZIP)
+Date: 2026-12-17T09:35:37.424Z
+Setup EXE: src-tauri/target/release/bundle/nsis/Shredly_0.1.0_x64-setup.exe (2515464 bytes, SHA256=5D058F28369C81D03EE8D3F95CE033B7F72B3B9732CCE243B9F40500EF6030A5)
+Portable ZIP: src-tauri/target/release/bundle/portable/Shredly_0.1.0_x64-portable.zip (3349471 bytes, SHA256=91E834FF4D5099921D465E62C486624C478D89BE86BDFF9BE3993B5A1714FDD7)
+A1 Fresh Install: exit=0 appVersion=0.1.0 portableMode=false trashSupported=false closeExit=0 uninstallRemoved=true
+A2 RC6->v0.1.0 Upgrade: exit=0 version=0.1.0 retainedCross=true retainedKraft=true closeExit=0 uninstallRemoved=true
+B1 Portable Chinese/Space/Moved: portableMode=true ro=false dataSettings=true dataStats=false dataWv2=true stdAppDataUntouched=true movedSettingsRetained=true audioAssets=28 exits=[0,0]
+B2 Portable Read-Only Fallback: portableMode=true portableReadOnly=true stdAppDataUntouched=true closeExit=0

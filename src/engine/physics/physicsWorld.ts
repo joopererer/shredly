@@ -63,6 +63,7 @@ export interface PhysicsWorldStats {
   awakeBodies: number;
   sleepingBodies: number;
   totalBodies: number;
+  visualFragments?: number;
   escapedRecoveryCount: number;
 }
 
@@ -76,6 +77,15 @@ export interface PhysicsWorldAdapter extends EngineDisposable {
   getSnapshots(): readonly PhysicsBodySnapshot[];
   getStats(): PhysicsWorldStats;
   removeJobFragments(jobId: string): number;
+  getJobSnapshots?(jobId: string): readonly PhysicsBodySnapshot[];
+  getSettledJobIds?(excludeJobId?: string | null, allowUnslept?: boolean): string[];
+  updateStaticPileContour?(heightsAboveFloorPx: readonly number[]): void;
+  applyShakeImpulse?(
+    intensityNorm: number,
+    phaseSign: number,
+    rng: () => number,
+  ): number;
+  applyCompactStep?(platenY: number, flattenRate: number): void;
   setImpactListener(listener: ((event: PaperImpactEvent) => void) | null): void;
   clear(): void;
 }
@@ -93,6 +103,7 @@ interface TrackedPaperBody {
   flipAngle: number;
   flipVel: number;
   calmSteps: number;
+  uprightHoldTicks: number;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -107,6 +118,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
   private engine: Matter.Engine | null = null;
   private bounds: WorldBounds | null = null;
   private walls: Matter.Body[] = [];
+  private contourWalls: Matter.Body[] = [];
   private readonly trackedBodies = new Map<number, TrackedPaperBody>();
   private readonly orderedBodyIds: number[] = [];
   private impactListener: ((event: PaperImpactEvent) => void) | null = null;
@@ -165,6 +177,8 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
 
     const oldSpanX = Math.max(1, oldBounds.binRightX - oldBounds.binLeftX);
     const newSpanX = Math.max(1, newBounds.binRightX - newBounds.binLeftX);
+    const oldSpanY = Math.max(1, oldBounds.binBottomY - oldBounds.binTopY);
+    const newSpanY = Math.max(1, newBounds.binBottomY - newBounds.binTopY);
     const floorDelta = newBounds.binBottomY - oldBounds.binBottomY;
 
     for (const item of this.trackedBodies.values()) {
@@ -175,14 +189,18 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
         newBounds.binLeftX +
         ((item.body.position.x - oldBounds.binLeftX) / oldSpanX) * newSpanX;
       const clampedX = clamp(mappedX, minX, maxX);
+
+      // Anchor resting Y proportionally relative to the bin floor so resizing preserves piles
+      const oldBottomOffset = oldBounds.binBottomY - item.body.position.y;
+      const mappedY = newBounds.binBottomY - oldBottomOffset * (newSpanY / oldSpanY);
       const clampedY = clamp(
-        item.body.position.y,
+        mappedY,
         newBounds.binTopY - 80,
         newBounds.binBottomY - 6,
       );
 
       Matter.Body.setPosition(item.body, Matter.Vector.create(clampedX, clampedY));
-      if (Math.abs(floorDelta) > 1 && item.body.isSleeping) {
+      if (Math.abs(floorDelta) > 6 && item.body.isSleeping) {
         Matter.Sleeping.set(item.body, false);
         item.calmSteps = 0;
       }
@@ -217,9 +235,29 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
     const { fragment } = seedState;
     const profile = MATERIAL_PROFILES[fragment.materialId];
 
-    // Slightly inset collision proxy avoids adjacent-strip overlap explosions on spawn
-    const proxyWidth = Math.max(4, seedState.width * 0.8);
-    const proxyHeight = Math.max(12, seedState.height * 0.92);
+    const isMicro = Boolean(fragment.microChips && fragment.microChips.length > 0);
+    const isTallStrip = !isMicro && seedState.height > seedState.width * 2.2;
+    const isShortSegment = isMicro || seedState.height < 36;
+
+    const binSpanX = Math.max(80, this.bounds.binRightX - this.bounds.binLeftX);
+    const binSpanY = Math.max(60, this.bounds.binBottomY - this.bounds.binTopY);
+
+    // Compact compliant collision proxy decoupled from large visual dimensions so full-width
+    // strips never re-introduce rebar bridging tents or premature throat clogs.
+    const proxyWidth = isMicro
+      ? clamp(seedState.width * 0.56, 4, 24)
+      : isTallStrip
+        ? clamp(seedState.width * 0.66, 4, 18)
+        : clamp(seedState.width * 0.62, 4, Math.min(28, binSpanX * 0.08));
+    const proxyHeight = isMicro
+      ? clamp(seedState.height * 0.3, 4.2, Math.min(18, binSpanY * 0.09))
+      : isTallStrip
+        ? clamp(seedState.height * 0.34, 12, Math.min(68, binSpanY * 0.28))
+        : clamp(seedState.height * 0.28, 4.2, Math.min(15, binSpanY * 0.075));
+    const chamferRadius = Math.max(
+      1.1,
+      Math.min(proxyWidth, proxyHeight) * 0.4,
+    );
 
     const minX = this.bounds.binLeftX + proxyWidth * 0.5 + 1;
     const maxX = Math.max(minX, this.bounds.binRightX - proxyWidth * 0.5 - 1);
@@ -232,9 +270,10 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
 
     const body = Matter.Bodies.rectangle(safeX, safeY, proxyWidth, proxyHeight, {
       angle: seedState.angleRad,
+      chamfer: { radius: chamferRadius },
       density: profile.density,
-      friction: profile.friction,
-      frictionStatic: 0.65,
+      friction: profile.friction * (isMicro ? 0.4 : isShortSegment ? 0.34 : 0.68),
+      frictionStatic: isMicro ? 0.11 : isShortSegment ? 0.08 : 0.22,
       frictionAir: profile.frictionAir,
       restitution: profile.restitution,
       sleepThreshold: profile.sleepAfterCalmSteps,
@@ -284,6 +323,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       flipAngle: seedState.flipPhase,
       flipVel: seedState.flipVel,
       calmSteps: 0,
+      uprightHoldTicks: 0,
     });
     this.orderedBodyIds.push(body.id);
   }
@@ -300,26 +340,41 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       const b = item.body;
       if (b.isSleeping) continue;
 
-      if (b.speed > 0.35 && b.position.y < this.bounds.binBottomY - 20) {
+      const profile = MATERIAL_PROFILES[item.fragment.materialId];
+      if (b.speed > 0.35 && b.position.y < this.bounds.binBottomY - 16) {
         const flutterForceX =
-          Math.sin(timeSec * item.swayFreq + item.phase) * 0.000024 * b.mass;
-        const liftDragY = -Math.min(0.000026, b.speed * 0.000009) * b.mass;
+          Math.sin(timeSec * item.swayFreq + item.phase) *
+          0.000024 *
+          profile.stiffness *
+          b.mass;
+        const liftDragY = -Math.min(0.000028, b.speed * 0.0000095) * b.mass;
         Matter.Body.applyForce(
           b,
           b.position,
           Matter.Vector.create(flutterForceX, liftDragY),
         );
+      }
 
-        // Gently encourage actively falling upright strips to tip toward natural diagonal/flat rest
-        if (
-          b.speed > 0.6 &&
-          Math.abs(Math.cos(b.angle)) > 0.68 &&
-          Math.abs(b.angularVelocity) < 0.06
-        ) {
-          const tipDir = Math.sin(item.phase) >= 0 ? 1 : -1;
+      // Encourage upright tall strips to tip sideways toward horizontal (±PI/2, minimizing cos²(angle))
+      const isTallStrip = item.visualHeight > item.visualWidth * 1.45;
+      const cosA = Math.cos(b.angle);
+      const sinA = Math.sin(b.angle);
+      const absCos = Math.abs(cosA);
+      if (isTallStrip && absCos > 0.22 && Math.abs(b.angularVelocity) < 0.09) {
+        if (b.speed > 0.003 || absCos > 0.42) {
+          const nearFloorBoost =
+            b.position.y > this.bounds.binBottomY - item.visualHeight * 0.48 ? 1.55 : 1;
+          const grad = cosA * sinA;
+          const tipDir =
+            Math.abs(grad) > 0.04
+              ? Math.sign(grad)
+              : Math.sin(item.phase) >= 0
+                ? 1
+                : -1;
           Matter.Body.setAngularVelocity(
             b,
-            b.angularVelocity + tipDir * 0.0038,
+            b.angularVelocity +
+              tipDir * 0.009 * nearFloorBoost * (0.7 + 0.3 * profile.stiffness),
           );
         }
       }
@@ -380,10 +435,24 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
           item.flipVel *= 0.85;
         }
 
-        // Track calm ticks (~0.8s) to guarantee sleep and eliminate resting micro-jitter
-        if (b.speed < 0.14 && Math.abs(b.angularVelocity) < 0.012) {
+        // Track calm ticks (~0.8s strips / ~0.4s short chips) while delaying sleep on steep propped strips
+        const isShort = item.visualHeight < 36;
+        const steepTallPropped =
+          item.visualHeight > item.visualWidth * 2.0 &&
+          Math.abs(Math.cos(b.angle)) > 0.46 &&
+          b.position.y < this.bounds.binBottomY - 18 &&
+          item.uprightHoldTicks < 120;
+        const speedLimit = isShort ? 0.22 : 0.14;
+        const angLimit = isShort ? 0.02 : 0.012;
+        const calmReq = isShort
+          ? Math.min(26, profile.sleepAfterCalmSteps)
+          : profile.sleepAfterCalmSteps;
+        if (steepTallPropped) {
+          item.uprightHoldTicks += 1;
+          item.calmSteps = 0;
+        } else if (b.speed < speedLimit && Math.abs(b.angularVelocity) < angLimit) {
           item.calmSteps += 1;
-          if (item.calmSteps >= profile.sleepAfterCalmSteps) {
+          if (item.calmSteps >= calmReq) {
             Matter.Body.setVelocity(b, Matter.Vector.create(0, 0));
             Matter.Body.setAngularVelocity(b, 0);
             Matter.Sleeping.set(b, true);
@@ -424,14 +493,17 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
   getStats(): PhysicsWorldStats {
     let awakeBodies = 0;
     let sleepingBodies = 0;
+    let visualFragments = 0;
     for (const item of this.trackedBodies.values()) {
       if (item.body.isSleeping) sleepingBodies += 1;
       else awakeBodies += 1;
+      visualFragments += item.fragment.visualCount ?? 1;
     }
     return {
       awakeBodies,
       sleepingBodies,
       totalBodies: this.trackedBodies.size,
+      visualFragments,
       escapedRecoveryCount: this.escapedRecoveryCount,
     };
   }
@@ -457,6 +529,205 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
     return removed;
   }
 
+  getJobSnapshots(jobId: string): readonly PhysicsBodySnapshot[] {
+    const snapshots: PhysicsBodySnapshot[] = [];
+    for (const id of this.orderedBodyIds) {
+      const item = this.trackedBodies.get(id);
+      if (!item || item.jobId !== jobId) continue;
+      snapshots.push({
+        fragmentId: item.fragment.id,
+        jobId: item.jobId,
+        fragment: item.fragment,
+        x: item.body.position.x,
+        y: item.body.position.y,
+        width: item.visualWidth,
+        height: item.visualHeight,
+        angle: item.body.angle,
+        speed: item.body.speed * 60,
+        isSleeping: item.body.isSleeping,
+        flipAngle: item.flipAngle,
+        curlAmp: item.curlAmp,
+        swayFreq: item.swayFreq,
+        phase: item.phase,
+        residualCurl: item.residualCurl,
+      });
+    }
+    return snapshots;
+  }
+
+  getSettledJobIds(
+    excludeJobId: string | null = null,
+    allowUnslept = false,
+  ): string[] {
+    const order: string[] = [];
+    const jobAwake = new Map<string, number>();
+    for (const id of this.orderedBodyIds) {
+      const item = this.trackedBodies.get(id);
+      if (!item || item.jobId === excludeJobId) continue;
+      if (!jobAwake.has(item.jobId)) {
+        jobAwake.set(item.jobId, 0);
+        order.push(item.jobId);
+      }
+      if (!item.body.isSleeping) {
+        jobAwake.set(item.jobId, (jobAwake.get(item.jobId) ?? 0) + 1);
+      }
+    }
+    if (allowUnslept) {
+      return order;
+    }
+    return order.filter((jid) => (jobAwake.get(jid) ?? 1) === 0);
+  }
+
+  updateStaticPileContour(heightsAboveFloorPx: readonly number[]): void {
+    if (!this.engine || !this.bounds) return;
+    for (const wall of this.contourWalls) {
+      Matter.Composite.remove(this.engine.world, wall);
+    }
+    this.contourWalls = [];
+
+    if (heightsAboveFloorPx.length === 0) return;
+    const spanX = Math.max(40, this.bounds.binRightX - this.bounds.binLeftX);
+    const buckets = Math.min(12, heightsAboveFloorPx.length);
+    const step = Math.max(1, Math.floor(heightsAboveFloorPx.length / buckets));
+    const bucketW = spanX / buckets;
+
+    const wallOpts: Matter.IChamferableBodyDefinition = {
+      isStatic: true,
+      friction: 0.42,
+      restitution: 0.04,
+      collisionFilter: {
+        category: WALL_CATEGORY,
+        mask: PAPER_CATEGORY,
+      },
+    };
+
+    for (let i = 0; i < buckets; i += 1) {
+      let sum = 0;
+      let cnt = 0;
+      for (
+        let k = i * step;
+        k < Math.min(heightsAboveFloorPx.length, (i + 1) * step);
+        k += 1
+      ) {
+        sum += heightsAboveFloorPx[k] ?? 0;
+        cnt += 1;
+      }
+      const avgH = cnt > 0 ? sum / cnt : 0;
+      // Keep thin surface margin so falling chips settle snugly onto archived strips
+      const colliderH = Math.max(0, avgH - 6);
+      if (colliderH <= 3) continue;
+      const cx = this.bounds.binLeftX + (i + 0.5) * bucketW;
+      const cy = this.bounds.binBottomY - colliderH * 0.5;
+      const body = Matter.Bodies.rectangle(
+        cx,
+        cy,
+        bucketW + 2,
+        colliderH,
+        { ...wallOpts, chamfer: { radius: 2 }, label: `contour:${String(i)}` },
+      );
+      this.contourWalls.push(body);
+    }
+
+    if (this.contourWalls.length > 0) {
+      Matter.Composite.add(this.engine.world, this.contourWalls);
+    }
+  }
+
+  applyShakeImpulse(
+    intensityNorm: number,
+    phaseSign: number,
+    rng: () => number,
+  ): number {
+    if (!this.engine || !this.bounds) return 0;
+    const intensity = clamp(intensityNorm, 0.1, 1.4);
+    let woken = 0;
+    for (const item of this.trackedBodies.values()) {
+      const b = item.body;
+      Matter.Sleeping.set(b, false);
+      item.calmSteps = 0;
+      item.uprightHoldTicks = 0;
+      woken += 1;
+
+      const isTall = item.visualHeight > item.visualWidth * 1.6;
+      const vx =
+        b.velocity.x +
+        (phaseSign * 0.85 + (rng() - 0.5) * 0.75) * intensity;
+      const vy =
+        b.velocity.y - (0.35 + rng() * 0.85) * intensity;
+      Matter.Body.setVelocity(
+        b,
+        Matter.Vector.create(
+          clamp(vx, -MAX_SUBSTEP_SPEED_PX, MAX_SUBSTEP_SPEED_PX),
+          clamp(vy, -MAX_SUBSTEP_SPEED_PX, MAX_SUBSTEP_SPEED_PX),
+        ),
+      );
+
+      let angularKick = (rng() - 0.5) * 0.05 * intensity;
+      if (isTall && Math.abs(Math.cos(b.angle)) > 0.28) {
+        const sign = Math.sin(b.angle) >= 0 ? 1 : -1;
+        angularKick += sign * 0.036 * intensity;
+      }
+      Matter.Body.setAngularVelocity(
+        b,
+        clamp(
+          b.angularVelocity + angularKick,
+          -MAX_SUBSTEP_ANGULAR_VEL,
+          MAX_SUBSTEP_ANGULAR_VEL,
+        ),
+      );
+      item.residualCurl = Math.max(0.45, item.residualCurl * 0.985);
+    }
+    return woken;
+  }
+
+  applyCompactStep(platenY: number, flattenRate: number): void {
+    if (!this.engine || !this.bounds) return;
+    const rate = clamp(flattenRate, 0.04, 0.6);
+    const minY = this.bounds.binTopY + 8;
+    const maxY = this.bounds.binBottomY - 6;
+
+    for (const item of this.trackedBodies.values()) {
+      const b = item.body;
+      Matter.Sleeping.set(b, false);
+      item.calmSteps = 0;
+
+      const halfH = Math.max(3, item.visualHeight * 0.25);
+      const topApprox = b.position.y - halfH;
+      if (topApprox < platenY) {
+        const pushedY = clamp(
+          b.position.y + (platenY - topApprox) * (0.45 + 0.35 * rate),
+          minY,
+          maxY,
+        );
+        const minX = this.bounds.binLeftX + Math.max(3, item.visualWidth * 0.35);
+        const maxX = Math.max(
+          minX,
+          this.bounds.binRightX - Math.max(3, item.visualWidth * 0.35),
+        );
+        const spreadX =
+          b.position.x < (minX + maxX) * 0.5 ? -0.45 * rate : 0.45 * rate;
+        Matter.Body.setPosition(
+          b,
+          Matter.Vector.create(clamp(b.position.x + spreadX, minX, maxX), pushedY),
+        );
+        Matter.Body.setVelocity(
+          b,
+          Matter.Vector.create(b.velocity.x * 0.5, Math.max(0, b.velocity.y * 0.3)),
+        );
+      }
+
+      if (item.visualHeight > item.visualWidth * 1.45) {
+        const twoPi = Math.PI * 2;
+        let wrapped = ((b.angle % twoPi) + twoPi) % twoPi;
+        if (wrapped > Math.PI) wrapped -= twoPi;
+        const target = wrapped >= 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+        Matter.Body.setAngle(b, b.angle + (target - wrapped) * rate * 0.65);
+        Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.4);
+      }
+      item.residualCurl = Math.max(0.35, item.residualCurl * (1 - rate * 0.2));
+    }
+  }
+
   setImpactListener(listener: ((event: PaperImpactEvent) => void) | null): void {
     this.impactListener = listener;
   }
@@ -466,7 +737,11 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       for (const item of this.trackedBodies.values()) {
         Matter.Composite.remove(this.engine.world, item.body);
       }
+      for (const wall of this.contourWalls) {
+        Matter.Composite.remove(this.engine.world, wall);
+      }
     }
+    this.contourWalls = [];
     this.trackedBodies.clear();
     this.orderedBodyIds.length = 0;
     this.lastFragmentImpactMs.clear();
@@ -485,6 +760,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
     }
     this.engine = null;
     this.walls = [];
+    this.contourWalls = [];
     this.bounds = null;
     this.impactListener = null;
   }

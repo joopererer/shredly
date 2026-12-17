@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { getCopy } from '../domain/i18n';
 import type { Language } from '../domain/types';
 
@@ -5,6 +6,7 @@ interface ToolbarProps {
   language: Language;
   volume: number;
   muted: boolean;
+  settingsBtnRef?: RefObject<HTMLButtonElement | null>;
   onVolumeChange: (volume: number) => void;
   onToggleMute: () => void;
   onOpenSettings: () => void;
@@ -14,6 +16,7 @@ export function Toolbar({
   language,
   volume,
   muted,
+  settingsBtnRef,
   onVolumeChange,
   onToggleMute,
   onOpenSettings,
@@ -63,6 +66,7 @@ export function Toolbar({
       </div>
 
       <button
+        ref={settingsBtnRef}
         type="button"
         className="hardware-icon-btn"
         aria-label={copy.settingsBtnLabel}

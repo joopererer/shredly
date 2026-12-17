@@ -1,0 +1,107 @@
+{
+  "baselineVersion": "0.1.0-rc.5",
+  "viewport": "560x780",
+  "dpr": 2,
+  "results": [
+    {
+      "case": "landscape",
+      "imageSize": "320x240",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 100.6,
+        "rightCss": 398.8,
+        "spanCss": 298.2
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 171.6,
+        "rightCss": 325.8,
+        "spanCss": 154.2
+      },
+      "exitToFeedWidthPercent": 51.7,
+      "feedDistance": 0.8902298850574727
+    },
+    {
+      "case": "portrait",
+      "imageSize": "300x450",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 175.3,
+        "rightCss": 324.6,
+        "spanCss": 149.4
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 210.8,
+        "rightCss": 286.1,
+        "spanCss": 75.4
+      },
+      "exitToFeedWidthPercent": 50.5,
+      "feedDistance": 0.8792528735632198
+    },
+    {
+      "case": "square",
+      "imageSize": "320x320",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 137.9,
+        "rightCss": 361.5,
+        "spanCss": 223.6
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 191.4,
+        "rightCss": 304.5,
+        "spanCss": 113.1
+      },
+      "exitToFeedWidthPercent": 50.6,
+      "feedDistance": 0.8902298850574727
+    },
+    {
+      "case": "ultrawide",
+      "imageSize": "640x160",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 23.9,
+        "rightCss": 475.5,
+        "spanCss": 451.6
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 19.8,
+        "rightCss": 473.1,
+        "spanCss": 453.3
+      },
+      "exitToFeedWidthPercent": 100.4,
+      "feedDistance": 0.8902298850574727
+    },
+    {
+      "case": "long",
+      "imageSize": "240x720",
+      "feedStandby": {
+        "rectW": 499.4,
+        "rectH": 308.1,
+        "leftCss": 212.1,
+        "rightCss": 286.8,
+        "spanCss": 74.7
+      },
+      "binEmerging": {
+        "rectW": 497.4,
+        "rectH": 263.1,
+        "leftCss": 227.1,
+        "rightCss": 268.3,
+        "spanCss": 41.2
+      },
+      "exitToFeedWidthPercent": 55.2,
+      "feedDistance": 0.9121839080459786
+    }
+  ]
+}

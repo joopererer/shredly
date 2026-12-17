@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Minimal M0 capability for Shredly main window",
+  "description": "Minimal M4 capability for Shredly main window without fs, shell, or wildcard asset scope",
   "windows": ["main"],
   "permissions": ["core:default"]
 }

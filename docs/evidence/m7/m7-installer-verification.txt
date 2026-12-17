@@ -1,0 +1,11 @@
+InstallerPath: D:\workspace\Antigravity\shredly\src-tauri\target\release\bundle\nsis\Shredly_0.1.0-rc.3_x64-setup.exe
+InstallerSizeBytes: 2500267
+InstallerSha256: F89A3874EEE3412BA29C7C047C3ED32FDD98907BE4313BE332EB50C6C4347024
+SilentInstallExitCode: 0
+InstalledExePresent: True
+LaunchedMainWindow: True
+WindowTitle: Shredly · 碎碎
+CloseMainWindowSent: True
+ExitedCleanly: True (ExitCode=0)
+SilentUninstallExitCode: 0
+ExeRemovedAfterUninstall: True

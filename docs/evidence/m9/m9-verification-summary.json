@@ -1,0 +1,93 @@
+{
+  "setup": {
+    "fresh": {
+      "installExit": 0,
+      "caps": {
+        "platform": "windows",
+        "trashModeSupported": false,
+        "nativeDropSupported": true,
+        "nativePickerSupported": true,
+        "adapterKind": "disabled",
+        "milestone": "v0.1.0",
+        "sessionId": "29e814c8-6dd9-42c7-b91b-2de6708da65d",
+        "portableMode": false,
+        "portableReadOnly": false,
+        "appVersion": "0.1.0"
+      },
+      "closeExit": 0,
+      "uninstallExit": 0,
+      "removed": true
+    },
+    "upgradeFromRc6": {
+      "upgradeExit": 0,
+      "caps": {
+        "platform": "windows",
+        "trashModeSupported": false,
+        "nativeDropSupported": true,
+        "nativePickerSupported": true,
+        "adapterKind": "disabled",
+        "milestone": "v0.1.0",
+        "sessionId": "aae7b0f7-b3e3-4131-9aae-d69a07ea08a7",
+        "portableMode": false,
+        "portableReadOnly": false,
+        "appVersion": "0.1.0"
+      },
+      "retainedCrossSelected": true,
+      "retainedKraftSelected": true,
+      "closeExit": 0,
+      "uninstallExit": 0,
+      "removed": true
+    }
+  },
+  "portable": {
+    "filesInZipRoot": [
+      "portable.flag",
+      "PRIVACY.md",
+      "README-PORTABLE.txt",
+      "Shredly.exe",
+      "THIRD_PARTY_LICENSES.md"
+    ],
+    "caps": {
+      "platform": "windows",
+      "trashModeSupported": false,
+      "nativeDropSupported": true,
+      "nativePickerSupported": true,
+      "adapterKind": "disabled",
+      "milestone": "v0.1.0",
+      "sessionId": "5a215f12-c5e8-4450-a7f9-83470c12a0e2",
+      "portableMode": true,
+      "portableReadOnly": false,
+      "appVersion": "0.1.0"
+    },
+    "audioCachedAssets": 28,
+    "localDataPathsCreated": {
+      "settings": true,
+      "stats": false,
+      "webview2EBWebView": true
+    },
+    "standardAppDataUntouchedBeforeMove": true,
+    "standardAppDataUntouchedAfterMove": true,
+    "movedMicroRetained": true,
+    "movedPhotoRetained": true,
+    "readOnlyFallback": {
+      "caps": {
+        "platform": "windows",
+        "trashModeSupported": false,
+        "nativeDropSupported": true,
+        "nativePickerSupported": true,
+        "adapterKind": "disabled",
+        "milestone": "v0.1.0",
+        "sessionId": "36571762-9a61-4c0d-b2fc-b32cde508f0a",
+        "portableMode": true,
+        "portableReadOnly": true,
+        "appVersion": "0.1.0"
+      },
+      "standardAppDataUntouched": true,
+      "closeExit": 0
+    },
+    "closeExits": [
+      0,
+      0
+    ]
+  }
+}

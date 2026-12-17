@@ -21,9 +21,15 @@ export const MINIMAL_VALID_PNG_BYTES = new Uint8Array([
   0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
 ]);
 
+const cachedSampleCanvasBlobs = new Map<
+  string,
+  { blob: Blob; width: number; height: number }
+>();
+
 /**
  * Generates original synthetic screenshot fixtures purely on local Canvas 2D.
- * Contains zero third-party or copyrighted artwork.
+ * Contains zero third-party or copyrighted artwork. Caches encoded PNG bytes per
+ * `(kind, language)` to avoid repeated main-thread `canvas.toBlob` stalls.
  */
 export async function createSyntheticSample(
   kind: SampleKind,
@@ -44,6 +50,12 @@ export async function createSyntheticSample(
       width: 1,
       height: 1,
     };
+  }
+
+  const cacheKey = `${kind}:${language}`;
+  const cached = cachedSampleCanvasBlobs.get(cacheKey);
+  if (cached) {
+    return { name, blob: cached.blob, width: cached.width, height: cached.height };
   }
 
   const canvas = document.createElement('canvas');
@@ -75,6 +87,7 @@ export async function createSyntheticSample(
     }, 'image/png');
   });
 
+  cachedSampleCanvasBlobs.set(cacheKey, { blob, width, height });
   return { name, blob, width, height };
 }
 

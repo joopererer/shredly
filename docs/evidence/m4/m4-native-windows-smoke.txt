@@ -1,0 +1,24 @@
+Shredly M4 Windows Native Tauri 2 + WebView2 Smoke Record
+Date: 2026-12-15
+Host OS: Windows (WebView2 Runtime 159.0.4402.55, rustc 1.95.0, cargo 1.95.0)
+Command: npm run tauri dev (Vite 8.4.4 on http://localhost:1420 + target\debug\shredly.exe)
+
+Observed Window & Process Telemetry:
+- Process: shredly (PID 43308), MainWindowTitle: "Shredly · 碎碎"
+- Initial Window Rect: 416x599 px (400x560 client area + Windows frame)
+- Screenshot Captured: docs/evidence/m4/m4-native-windows-tauri.png (PrintWindow OK = True)
+- Resize Check (MoveWindow +60x+40): 476x639 px
+- Shutdown Check (WM_CLOSE via CloseMainWindow): True, Process Exited: True
+
+Capabilities Verified in Native Mode:
+- trashModeSupported: false (DisabledTrashAdapter active by default)
+- nativeDropSupported: true (WindowEvent::DragDrop registered on "main")
+- nativePickerSupported: true (rfd::FileDialog registered via select_images)
+- adapterKind: "disabled"
+
+Unverified Interactive Desktop Operations (Deferred to Human M5 Verification):
+- Manual mouse drag-drop from Windows Explorer into live Tauri window
+- Manual interactive native file picker click inside live Tauri window
+- Subjective loudspeaker/headphone audio audition in live WebView2
+- Real OS Recycle Bin execution on isolated synthetic temp images (locked by design in M4)
+- macOS / Linux native runtime execution and DMG/MSI bundle testing

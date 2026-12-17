@@ -19,6 +19,7 @@ export default tseslint.config(
             'vitest.config.ts',
             'playwright.config.ts',
             'tests/e2e/shredder.spec.ts',
+            'tests/e2e/mock-harness-main.tsx',
           ],
         },
         tsconfigRootDir: import.meta.dirname,

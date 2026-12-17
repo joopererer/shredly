@@ -1,0 +1,15 @@
+﻿Timestamp: 2026-12-15T21:15:57.0290290+01:00
+InstallerPath: D:\workspace\Antigravity\shredly\src-tauri\target\release\bundle\nsis\Shredly_0.1.0-rc.4_x64-setup.exe
+InstallerBytes: 2492141
+InstallerSHA256: 278AD57C0FEACA13F078698B991E9993F85BADC0CA6D6AB651621706EED25F79
+SignatureStatus: Unsigned Release Candidate
+ReleaseBinaryForbiddenSymbolHits: 0
+InstallDir: C:\Users\UNIVAS~1\AppData\Local\Temp\shredly-rc4-verify
+SilentInstallExitCode: 0
+InstalledWindowTitle: Shredly · 碎碎
+WebView2PerfProbe: CDP_MEASURED (Edg/159.0.4402.55)
+CloseMainWindowSent: True
+ExitedCleanly: True
+ProcessExitCode: 0
+UninstallExitCode: 0
+InstallDirRemovedAfterUninstall: True

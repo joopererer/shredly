@@ -400,7 +400,7 @@
 
 4. **Windows RC 安装包（`0.1.0-rc.1`）与发布合规文档**
    - 对齐 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` 版本号为 `0.1.0-rc.1`（`bundle.targets: ["nsis"]`，因 WiX MSI 规范不支持 `-rc.1` SemVer 预发布后缀）。
-   - 完成 [CHANGELOG.md](CHANGELOG.md)、[PRIVACY.md](PRIVACY.md)、[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 与更新 [README.md](README.md)。
+   - 完成 [CHANGELOG.md](../CHANGELOG.md)、[PRIVACY.md](../PRIVACY.md)、[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md) 与更新 [README.md](../README.md)。
 
 ## M5 新增与修改文件
 
@@ -638,7 +638,7 @@
 - **A. 纯模拟 `0.1.0-rc.4`**：**GO（达到纯模拟发布候选标准；未代码签名状态与 SmartScreen 提示已在文档注明）**。
 - **B. Windows 真实回收候选**：工程实现与隔离编译已完成，但路径级 TOCTOU 竞态与人类实机隔离验证未闭环，**继续维持 NO-GO**。
 - **C. 活动阶段性能**：有明确可验证改善（最差窗口峰值下降 24.8%–50.0%，Chromium 非录制 `activeP95: 16.8 ms`，原生 RC4 WebView2 全模式 `p95: 10.1 ms`）；10 分钟压测累计长帧受 headless 注入调度影响高于 M7，已完整透明记录。
-- **D. 必须人工验收事项**：见 [docs/security/M8-MANUAL-CHECKLIST.md](docs/security/M8-MANUAL-CHECKLIST.md)（实体耳机 ASMR 主观试听、Windows Explorer 实体鼠标多图拖拽与文件选择弹窗取消、独立物理设备/VM 隔离真机回收核验、macOS/Linux 实机验证）。
+- **D. 必须人工验收事项**：见 [docs/security/M8-MANUAL-CHECKLIST.md](security/M8-MANUAL-CHECKLIST.md)（实体耳机 ASMR 主观试听、Windows Explorer 实体鼠标多图拖拽与文件选择弹窗取消、独立物理设备/VM 隔离真机回收核验、macOS/Linux 实机验证）。
 - **E. 发布阻断 vs 后续维护**：无硬件签名（仅若对外公开发行有签名要求才阻断，内部 RC 不阻断）及 Track B 未经人工隔离核验是**正式解锁真实回收的阻断项**；macOS/Linux 移植支持、Authenticode 代码签名与真实录音采样资产替换属**后续维护项**。
 
 
@@ -786,4 +786,37 @@
 
 - **Track A (`Simulation-Only v0.1.0`) = GO**；**Track B (`Real Trash Mode`) = NO-GO（锁定禁用 `DisabledTrashAdapter`）**。
 - **签名与运行时声明**：安装包与便携版均未代码签名（SmartScreen 可能提示）；系统需预装 Microsoft Edge WebView2 Runtime；便携版虽隔离应用配置与 WebView2 用户数据于 `./data/`，但不屏蔽操作系统外壳历史/临时读回退或 GPU 缓存；macOS 与 Linux 仍未实机验证；根目录暂未附加开源 `LICENSE` 文件。
+
+
+---
+
+# M9.1 进度追加 — GitHub 产品主页、品牌展示与发布素材完善
+
+## 当前里程碑
+
+- **当前阶段**：`M9.1` — 冻结 `v0.1.0` 应用功能，完成中英文产品主页重塑、原生 `v0.1.0` 宣传素材与音画视频制作、GitHub 仓库元数据与 Topics 完善及营销文案整理（Track B 维持 **NO-GO**，不更改已发布的 `v0.1.0` 二进制产物与 Release 资产）
+- **日期**：2026-12-17
+
+## 已实现与交付内容（M9.1）
+
+1. **GitHub 中英文产品主页重塑**：
+   - 将 [README.md](../README.md) 升级为面向最终用户的英文产品主页，并新增完整简体中文主页 [README.zh-CN.md](../README.zh-CN.md)，双向互相链接，顶部展示原创品牌横幅 [banner.svg](media/banner.svg)、徽标及 `v0.1.0` 安装版 / 绿色版 / `SHA256SUMS.txt` 下载入口，清晰列出纯模拟安全边界、未签名说明、WebView2 依赖与 FAQ。
+   - 将技术架构详情与完整开发测试构建命令移至 [docs/DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md)，保持主 README 简洁可读。
+2. **原创品牌视觉与实机宣传素材（`docs/media/`）**：
+   - 新增可重复执行的媒体生成脚本 [scripts/generate-media.mjs](../scripts/generate-media.mjs)。
+   - 基于实际 Windows `v0.1.0` `Shredly.exe`（Portable Edition）视口捕捉全部 7 张展示截图（`screenshot-main.png`、`screenshot-stack.png`、`screenshot-strip.png`、`screenshot-cross.png`、`screenshot-micro.png`、`screenshot-materials.png`、`screenshot-shake-compact.png`）。
+   - 以 `1.0×` 真实时间速率录制冻结 `v0.1.0` 构建与 Web Audio 主混音总线输出的完整音画演示 [demo-av.mp4](media/demo-av.mp4)（`23.82s`，`H.264 + AAC 48kHz stereo`，`mean -22.7 dB` / `max -4.3 dB`，展示散落卡堆 → 自动抽纸 → 连续碎纸 → 堆积 → 抖一抖 → 压一压 → 清空）及压缩循环动图 [demo.gif](media/demo.gif)（`12.54s`，`400×557`，`2,074,741` bytes）。
+   - 制作原创 SVG 品牌横幅 [banner.svg](media/banner.svg) 与 `1280×640` 社交分享封面 [social-preview.png](media/social-preview.png)，并归档校验清单 [SHA256SUMS.txt](media/SHA256SUMS.txt) 与素材许可归属说明 [MEDIA_LICENSES.md](media/MEDIA_LICENSES.md)。
+3. **GitHub 仓库元数据优化**：
+   - 已通过 GitHub CLI 更新仓库英文 Description 与全部 14 项 Topics（`asmr`, `creative-coding`, `desktop-app`, `local-first`, `paper-shredder`, `physics-simulation`, `portable`, `react`, `relaxing`, `rust`, `screenshot`, `tauri`, `typescript`, `windows`），保持 `PUBLIC` 可见性。
+   - 经 `gh api graphql` 核实 GitHub 公开 API 不支持编程上传自定义仓库 Social Preview 图片，`social-preview.png` 已就绪并在 [docs/marketing/GITHUB_DESCRIPTION.md](marketing/GITHUB_DESCRIPTION.md) 中附上准确的人工上传指引。
+4. **中英文宣传与发布文案草稿（`docs/marketing/`）**：
+   - 创建 [PRODUCT_COPY_EN.md](marketing/PRODUCT_COPY_EN.md)、[PRODUCT_COPY_ZH.md](marketing/PRODUCT_COPY_ZH.md)、[GITHUB_DESCRIPTION.md](marketing/GITHUB_DESCRIPTION.md)、[SOCIAL_POSTS_EN.md](marketing/SOCIAL_POSTS_EN.md)、[SOCIAL_POSTS_ZH.md](marketing/SOCIAL_POSTS_ZH.md) 与 [PRODUCT_HUNT_DRAFT.md](marketing/PRODUCT_HUNT_DRAFT.md)（严格如实表述 Canvas 2D 分段柔体、程序合成 Web Audio 音效及纯模拟安全锁定，未自动外发）。
+
+## 阶段检查与边界核对
+
+- **代码与门禁冻结**：零修改 `src/`、`src-tauri/`、`package.json`、`DisabledTrashAdapter` 与已发布的 `v0.1.0` 二进制产物/Tag/Release 资产。
+- **许可证待决**：仓库根目录仍未代为添加任何开源 `LICENSE` 文件。
+- **媒体与链接完整**：`npm run lint`（含 `scripts/generate-media.mjs`）通过，`docs/media/`、`README.md`、`README.zh-CN.md` 与 `docs/marketing/` 全部本地引用链接与音视频流核对通过，无私人图片、Token 或绝对个人路径泄露。
+
 

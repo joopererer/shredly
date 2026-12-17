@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Shredly banner: Shred your clutter, not your calm.">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="55%" stop-color="#EFE8DA"/>
+      <stop offset="100%" stop-color="#E3DACA"/>
+    </linearGradient>
+    <linearGradient id="headShell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#48443F"/>
+      <stop offset="52%" stop-color="#312E2A"/>
+      <stop offset="100%" stop-color="#1E1C19"/>
+    </linearGradient>
+    <linearGradient id="sheetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F3ECE0"/>
+    </linearGradient>
+    <linearGradient id="binShell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECE7DC"/>
+      <stop offset="100%" stop-color="#CEC6B8"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DF5B38"/>
+      <stop offset="100%" stop-color="#E97E44"/>
+    </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1914" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="subtleGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#C8BFA8" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer light-skeuomorphic desk tile (safe for both Light and Dark GitHub themes) -->
+  <rect x="8" y="8" width="1264" height="344" rx="28" fill="url(#cardBg)" stroke="#C7BEAF" stroke-width="2"/>
+  <rect x="8" y="8" width="1264" height="344" rx="28" fill="url(#subtleGrid)"/>
+  <rect x="14" y="14" width="1252" height="332" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Left Hardware Icon Showcase -->
+  <g transform="translate(88, 34)">
+    <!-- Soft desk shadow -->
+    <ellipse cx="148" cy="284" rx="112" ry="14" fill="#2A241D" fill-opacity="0.14"/>
+
+    <!-- Background stacked card peeking -->
+    <g transform="translate(36, 12) rotate(-7 110 80)" opacity="0.92">
+      <rect x="28" y="10" width="160" height="106" rx="10" fill="#FCF9F2" stroke="#CEC5B5" stroke-width="2"/>
+      <rect x="44" y="26" width="64" height="14" rx="4" fill="#5A8396" fill-opacity="0.78"/>
+      <rect x="44" y="48" width="124" height="8" rx="4" fill="#B9B0A0" fill-opacity="0.7"/>
+      <rect x="44" y="64" width="96" height="8" rx="4" fill="#C9C1B2" fill-opacity="0.7"/>
+    </g>
+
+    <!-- Active sheet entering throat -->
+    <g filter="url(#drop)">
+      <path d="M 64 26 H 204 L 228 50 V 132 H 64 Z" fill="url(#sheetGrad)" stroke="#CFC6B6" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 204 26 V 50 H 228" fill="#E3DACB" stroke="#CFC6B6" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="82" y="46" width="104" height="14" rx="6" fill="url(#accentGlow)"/>
+      <rect x="82" y="70" width="124" height="9" rx="4.5" fill="#6F8391" fill-opacity="0.58"/>
+      <rect x="82" y="88" width="92" height="9" rx="4.5" fill="#ABA293" fill-opacity="0.65"/>
+    </g>
+
+    <!-- Frosted Catch Bin -->
+    <rect x="34" y="164" width="228" height="114" rx="18" fill="#2A2724" stroke="#181614" stroke-width="3"/>
+    <rect x="43" y="170" width="210" height="101" rx="13" fill="url(#binShell)" stroke="#1A1816" stroke-width="2.5"/>
+
+    <!-- Textured paper ribbons inside bin -->
+    <g>
+      <g transform="rotate(-11 72 224)">
+        <rect x="64" y="174" width="16" height="86" rx="2" fill="#FCFAF5" stroke="#B7AEA0" stroke-width="1.2"/>
+        <rect x="67" y="182" width="10" height="20" rx="1" fill="#DF5B38"/>
+      </g>
+      <g transform="rotate(7 104 228)">
+        <rect x="96" y="176" width="16" height="88" rx="2" fill="#FAF6EE" stroke="#B7AEA0" stroke-width="1.2"/>
+        <rect x="99" y="184" width="10" height="22" rx="1" fill="#E69A48"/>
+      </g>
+      <g transform="rotate(-4 136 225)">
+        <rect x="128" y="172" width="16" height="90" rx="2" fill="#FFFFFF" stroke="#B7AEA0" stroke-width="1.2"/>
+        <rect x="131" y="182" width="10" height="24" rx="1" fill="#DF5B38"/>
+      </g>
+      <g transform="rotate(9 168 228)">
+        <rect x="160" y="176" width="16" height="86" rx="2" fill="#EFE9DB" stroke="#B7AEA0" stroke-width="1.2"/>
+        <rect x="163" y="184" width="10" height="18" rx="1" fill="#5A8396"/>
+      </g>
+      <g transform="rotate(-8 200 225)">
+        <rect x="192" y="174" width="16" height="86" rx="2" fill="#FCFAF5" stroke="#B7AEA0" stroke-width="1.2"/>
+        <rect x="195" y="182" width="10" height="20" rx="1" fill="#DF5B38"/>
+      </g>
+      <g transform="rotate(14 228 227)">
+        <rect x="220" y="178" width="15" height="80" rx="2" fill="#F4EFE4" stroke="#B7AEA0" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Bin glass specular sheen -->
+    <rect x="43" y="170" width="210" height="101" rx="13" fill="url(#glassShine)"/>
+
+    <!-- Matte Charcoal Shredder Head -->
+    <g filter="url(#drop)">
+      <rect x="20" y="110" width="256" height="68" rx="14" fill="url(#headShell)" stroke="#171513" stroke-width="3"/>
+      <path d="M 34 114 H 262" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Recessed intake slot & steel roller teeth -->
+      <rect x="52" y="119" width="192" height="17" rx="6" fill="#12110F" stroke="#080706" stroke-width="1.5"/>
+      <line x1="60" y1="127.5" x2="236" y2="127.5" stroke="#534D46" stroke-width="4" stroke-dasharray="8 6"/>
+
+      <!-- LED & physical accents -->
+      <circle cx="52" cy="155" r="8.5" fill="#181614" stroke="#56514B" stroke-width="1.5"/>
+      <circle cx="52" cy="155" r="4.5" fill="#49C279"/>
+      <rect x="70" y="150" width="52" height="10" rx="5" fill="#23201D" stroke="#4A453F" stroke-width="1.2"/>
+      <rect x="206" y="147" width="46" height="16" rx="6" fill="#DF5B38" stroke="#A63B1F" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Right Editorial Lockup -->
+  <g transform="translate(432, 66)">
+    <!-- Eyebrow Pill -->
+    <rect x="0" y="0" width="224" height="30" rx="15" fill="#2A2724"/>
+    <circle cx="18" cy="15" r="4.5" fill="#49C279"/>
+    <text x="32" y="20" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em" fill="#F4EFE5">DESKTOP APPLIANCE · v0.1.0</text>
+
+    <!-- Main Title -->
+    <text x="0" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', sans-serif" font-size="54" font-weight="800" letter-spacing="-0.02em" fill="#201D1A">SHREDLY <tspan fill="#DF5B38" font-weight="700">·</tspan> <tspan font-weight="700" font-size="46">碎碎</tspan></text>
+
+    <!-- Bilingual Taglines -->
+    <text x="2" y="132" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="600" fill="#3D3731">Shred your clutter, not your calm.</text>
+    <text x="2" y="164" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="500" fill="#70665B">碎掉杂乱，留下平静 —— 本地离线轻拟物桌面截图碎纸机</text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 192)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="166" height="34" rx="10" fill="#FAF7F0" stroke="#C9C0B0" stroke-width="1.5"/>
+      <text x="83" y="22" text-anchor="middle" fill="#2F7D4D">Simulation-Only Safe</text>
+
+      <rect x="178" y="0" width="184" height="34" rx="10" fill="#FAF7F0" stroke="#C9C0B0" stroke-width="1.5"/>
+      <text x="270" y="22" text-anchor="middle" fill="#342F2A">Strip · Cross · Micro Cut</text>
+
+      <rect x="374" y="0" width="180" height="34" rx="10" fill="#FAF7F0" stroke="#C9C0B0" stroke-width="1.5"/>
+      <text x="464" y="22" text-anchor="middle" fill="#342F2A">28 ASMR Sound Assets</text>
+
+      <rect x="566" y="0" width="184" height="34" rx="10" fill="#2B2824" stroke="#181614" stroke-width="1.5"/>
+      <text x="658" y="22" text-anchor="middle" fill="#FAF7F0">Windows x64 + Portable</text>
+    </g>
+  </g>
+</svg>

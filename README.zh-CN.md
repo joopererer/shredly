@@ -20,12 +20,12 @@
 
 ---
 
-**Shredly（碎碎）** 是一款完全离线、采用现代轻拟物工业美学打造的桌面级 ASMR 截图碎纸机，基于 **Tauri 2 + Rust + React + Canvas 2D + Matter.js + Web Audio** 构建。将积攒的无用截图拖入散落卡堆，看它们一张张抬升、对准齿纹滚轮咬合切割、化作保留原图纹理的柔性纸条落入透明收集箱，并伴随 28 项实时程序合成 ASMR 音效——还能随时 **抖一抖**、**压一压**、**清空**。
+**Shredly（碎碎）** 是一款离线优先、采用现代轻拟物工业美学打造的桌面级 ASMR 截图碎纸机，基于 **Tauri 2 + Rust + React + Canvas 2D + Matter.js + Web Audio** 构建。将积攒的无用截图拖入散落卡堆，看它们一张张抬升、对准齿纹滚轮咬合切割、化作保留原图纹理的柔性纸条落入透明收集箱，并伴随 28 项实时程序合成 ASMR 音效——还能随时 **抖一抖**、**压一压**、**清空**。
 
 > [!IMPORTANT]
 > **纯模拟安全声明 · Simulation-Only Notice（`v0.1.0`）**
-> - **`v0.1.0` 默认并严格锁定为纯模拟版本（`DisabledTrashAdapter`）**：所有导入截图仅在本地内存中解码与渲染演示，**绝不会修改、移动或删除电脑硬盘上的任何真实文件**。
-> - **真实文件清理模式暂未开放（Track B = NO-GO）**：等待后续完成独立实机安全审计与签名后才会考虑开放。即使未来支持移入系统回收站，也**不等于永久安全擦除**。
+> - **`v0.1.0` 默认并严格锁定为纯模拟版本（`DisabledTrashAdapter`）**：所有导入截图仅在本地内存中解码与渲染演示，**绝不会修改、移动或删除导入的原始图片**（应用仅按需在标准本地目录或便携 `./data/` 写入设置与 WebView2 运行数据，详见 [`PRIVACY.md`](PRIVACY.md)）。
+> - **真实文件清理模式暂未开放（Track B = NO-GO）**：需先完成独立实机安全审计与验收后才会考虑开放。请注意，代码签名仅用于验证发布者身份与安装包完整性，**不等于文件操作安全**；即使未来支持移入系统回收站，也**不等于永久安全擦除**。
 > - **未代码签名提示**：当前两个 Windows 安装/可执行产物均**未进行 Authenticode 代码签名**，首次运行可能弹出 Microsoft Defender SmartScreen 提示，建议先对照 [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) 核验哈希后确认运行。
 
 ---
@@ -34,11 +34,11 @@
 
 <div align="center">
 
-<img src="docs/media/demo.gif" alt="Shredly 实机演示：散落卡堆、自动抽纸、连续条状碎纸与自然堆积" width="400" />
+<img src="docs/media/demo.gif" alt="Shredly 实机演示：散落卡堆、自动抽纸、连续条状碎纸与自然堆积" width="440" />
 
 <br />
 
-**[观看完整 23.8 秒原声音画视频（含 Web Audio 真实音效轨道 · `docs/media/demo-av.mp4`）](docs/media/demo-av.mp4)**
+**[观看完整 19.8 秒原声音画视频（含 Web Audio 真实音效轨道 · `docs/media/demo-av.mp4`）](docs/media/demo-av.mp4)**
 
 </div>
 
@@ -75,8 +75,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>5. 物理箱体容量、抖一抖与压一压</h3>
-      <p>依据真实纸张体积与 24 列堆叠轮廓计算 <code>容量 XX%</code>，旧碎屑持久保留在箱底。遇到纸堆架桥冒尖时，可点击 <strong>抖一抖（Shake）</strong> 震平空隙、<strong>压一压（Compact）</strong> 降下机械压板释放空间，或 <strong>清空（Empty）</strong>。</p>
+      <h3>5. 二维物理容量估算、抖一抖与压一压</h3>
+      <p>基于二维物理模型与 24 列堆叠轮廓估算纸堆容量（<code>容量 XX%</code>），旧碎屑持久保留在箱底。遇到纸堆架桥冒尖时，可点击 <strong>抖一抖（Shake）</strong> 震平空隙、<strong>压一压（Compact）</strong> 降下机械压板释放空间，或 <strong>清空（Empty）</strong>。</p>
       <img src="docs/media/screenshot-shake-compact.png" alt="机械压板降下压实多层彩色碎纸堆实机截图" width="100%" />
     </td>
     <td width="50%" valign="top">
@@ -134,7 +134,7 @@
 
 <details>
 <summary><strong>1. Shredly 会不会真的删掉我电脑上的图片？</strong></summary>
-<p>不会。<code>v0.1.0</code> 公开版本编译并锁定使用 <code>DisabledTrashAdapter</code>（纯模拟模式），所有拖入文件仅读取到内存中进行渲染，绝不会删除、移动或修改任何磁盘原文件。</p>
+<p>不会。<code>v0.1.0</code> 公开版本编译并锁定使用 <code>DisabledTrashAdapter</code>（纯模拟模式），所有导入图片仅读取到内存中进行渲染，绝不会修改、移动或删除导入的原始图片。</p>
 </details>
 
 <details>
@@ -149,7 +149,7 @@
 
 <details>
 <summary><strong>4. 软件联网或上传截图吗？</strong></summary>
-<p>100% 离线，无账户系统、无联网请求、无遥测上报、无缩略图缓存落盘。完整本地磁盘 I/O 说明见 <a href="PRIVACY.md">PRIVACY.md</a>。</p>
+<p>Shredly 不主动上传图片、不包含账户系统、不包含遥测或崩溃上报，也不落盘保存截图缩略图缓存（操作系统与 WebView2 运行时自身行为除外）。完整本地磁盘 I/O 与隐私边界见 <a href="PRIVACY.md">PRIVACY.md</a>。</p>
 </details>
 
 ---

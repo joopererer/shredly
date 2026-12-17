@@ -24,8 +24,8 @@
 
 > [!IMPORTANT]
 > **Pure Simulation Notice (`v0.1.0`)**
-> - **`v0.1.0` runs strictly in Simulation Mode (`DisabledTrashAdapter`)**: all imported images are decoded in local memory only. Shredly **never modifies, moves, or deletes any real files on your computer**.
-> - **Real File Recycling Mode remains disabled (`Track B = NO-GO`)** pending isolated real-hardware security verification and code signing. Even in future versions, moving a file to the OS Recycle Bin is **never** equivalent to permanent cryptographic erasure.
+> - **`v0.1.0` runs strictly in Simulation Mode (`DisabledTrashAdapter`)**: all imported images are decoded in local memory only. Shredly **never modifies, moves, or deletes your imported original images** (only routine local preferences and WebView2 runtime data are stored in `%LOCALAPPDATA%` or portable `./data/`, see [`PRIVACY.md`](PRIVACY.md)).
+> - **Real File Recycling Mode remains disabled (`Track B = NO-GO`)** pending isolated real-hardware security verification. Authenticode code signing verifies publisher identity and binary integrity, and is **not** equivalent to file-operation safety. Even in future versions, moving a file to the OS Recycle Bin is **never** equivalent to permanent cryptographic erasure.
 > - **Unsigned Windows Binaries**: Both packages are currently **unsigned** (no Authenticode certificate). Windows SmartScreen may ask for confirmation on first launch — verify the file SHA-256 against [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) before running.
 
 ---
@@ -34,11 +34,11 @@
 
 <div align="center">
 
-<img src="docs/media/demo.gif" alt="Shredly live demonstration: scattered photo stack, auto-feed, real UV strip shredding, pile settling, and compaction" width="400" />
+<img src="docs/media/demo.gif" alt="Shredly live demonstration: scattered photo stack, auto-feed, real UV strip shredding, pile settling, and compaction" width="440" />
 
 <br />
 
-**[Watch Full 23.8s Product Video with Original Web Audio ASMR (`docs/media/demo-av.mp4`)](docs/media/demo-av.mp4)**
+**[Watch Full 19.8s Product Video with Original Web Audio ASMR (`docs/media/demo-av.mp4`)](docs/media/demo-av.mp4)**
 
 </div>
 
@@ -76,7 +76,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3>5. Dynamic Capacity, Shake, Compact & Empty</h3>
-      <p>True physical bin occupancy (<code>Cap XX%</code>) tracks 24-column pile height rather than raw chip count while archiving deep layers cleanly at the floor. Use <strong>Shake</strong> to collapse central throat bridges, <strong>Compact</strong> to press layers down with a mechanical platen, or <strong>Empty</strong> to dump virtual scraps.</p>
+      <p>Estimated bin occupancy (<code>Cap XX%</code>) uses a 2D physics model and 24-column pile height rather than raw chip count while archiving deep layers cleanly at the floor. Use <strong>Shake</strong> to collapse central throat bridges, <strong>Compact</strong> to press layers down with a mechanical platen, or <strong>Empty</strong> to dump virtual scraps.</p>
       <img src="docs/media/screenshot-shake-compact.png" alt="Mechanical press platen compacting multi-color bin pile" width="100%" />
     </td>
     <td width="50%" valign="top">
@@ -153,7 +153,7 @@ Grab either Windows x64 package from **[GitHub Releases (`v0.1.0`)](https://gith
 
 <details>
 <summary><strong>Does Shredly upload anything or collect analytics?</strong></summary>
-<p>Zero network requests, zero accounts, zero crash telemetry, and zero thumbnail caches. See <a href="PRIVACY.md">PRIVACY.md</a> for the complete local disk I/O disclosure.</p>
+<p>Shredly does not upload your images, requires no accounts, and includes no analytics, crash telemetry, or thumbnail caches. (The underlying OS or WebView2 runtime may still perform routine system behavior; see <a href="PRIVACY.md">PRIVACY.md</a> for the complete local disk I/O and privacy disclosure.)</p>
 </details>
 
 ---

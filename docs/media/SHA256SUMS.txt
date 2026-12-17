@@ -1,7 +1,7 @@
 8d8650fbc05bf4a7e88fb3ab400b2293f96fd45ea695babc08c3190bb992bdf6  banner.svg  # 8675 bytes
 8fc445717920ed3aac1b9689be36c4d62f2e58923c49bc3c52f3751b75ef4e56  social-preview.png  # 498264 bytes
-530191b7ccf1282b3bc49e907ed6ed9f4aa4bd0b2edaba3679b8aa4aade7743a  demo.gif  # 2074741 bytes
-dbb461406a831b697ead86d84e9b38c65ded63432a51a9e4b7e8b791a426cc82  demo-av.mp4  # 1700512 bytes
+e93ab49c16c5e8ac1296092d476f278a2d0b419c95583dc6970ab4c9396ba213  demo.gif  # 4505866 bytes
+3be61e0ebb2eda790e197a65bb81ba35dedeb966d048f142cbfef5ac55930716  demo-av.mp4  # 1798404 bytes
 a4bc8595903e1b0704a5d8f41deb0ea5044f9c743d49bf2b194e0a1423dfca4d  screenshot-main.png  # 131778 bytes
 8249ce3d9b127ddc63d9832a42d7028daf41ecfcc76ec9dbe0cf87c6bd077283  screenshot-stack.png  # 163502 bytes
 1031f8bae0396fbb7dc16c1620db7f8ea4a69a0d67c95617b323485d0c9705cf  screenshot-strip.png  # 161050 bytes

@@ -8,9 +8,9 @@ All product brand graphics, screenshots, animations, and audio-video demos in `d
 - **Synthetic Sample Inputs**: All shredded sample cards (`ui_dashboard.png`, `receipt_slip.png`, `studio_poster.png`, `system_sketch.png`) were procedurally rendered on an isolated HTML5 Canvas during capture. Zero user private files or real screenshots were used.
 - **Static Screenshots (`screenshot-*.png`)**: Captured directly from the compiled Windows `v0.1.0` `Shredly.exe` WebView2 viewport (`560×780`, `Portable Edition`, `DisabledTrashAdapter`).
 - **Hero Video & GIF (`demo-av.mp4`, `demo.gif`)**:
-  - Recorded at real-time `1.0×` simulation speed against the frozen `v0.1.0` production bundle (`vite preview`) with live Web Audio output tapped from `WebAudioEngine.getCaptureMediaStream()`.
-  - Video duration: `23.82s` · Streams: `video:h264, audio:aac` · Audio levels: mean `-22.7 dB`, max `-4.3 dB`.
-  - `demo.gif` is a real-time `12.5s` `1.0×` excerpt rendered via two-pass `ffmpeg palettegen/paletteuse` (no frame speedup).
+  - Recorded at real-time `1.0×` simulation speed against the frozen `v0.1.0` production bundle (`vite preview`) at `1:1` `560×780` canvas parity (`deviceScaleFactor: 1`, zero gray padding) with live Web Audio output tapped from `WebAudioEngine.getCaptureMediaStream()`.
+  - Video: `560×780`, duration `19.80s` · Streams: `video:h264, audio:aac` · Audio levels: mean `-21.9 dB`, max `-4.4 dB`.
+  - `demo.gif` is a real-time `12.54s` `1.0×` excerpt (`400×557`) rendered via two-pass `ffmpeg palettegen/paletteuse` (no frame speedup).
 - **Audio Track Origin**: All audio audible in `demo-av.mp4` originates from Shredly's 28 deterministic offline procedural synthesizers (documented in [src/assets/sounds/manifest.json](../../src/assets/sounds/manifest.json) and [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md)).
 
 ## 2. Asset Manifest

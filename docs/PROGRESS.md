@@ -820,3 +820,24 @@
 - **媒体与链接完整**：`npm run lint`（含 `scripts/generate-media.mjs`）通过，`docs/media/`、`README.md`、`README.zh-CN.md` 与 `docs/marketing/` 全部本地引用链接与音视频流核对通过，无私人图片、Token 或绝对个人路径泄露。
 
 
+---
+
+# M9.2 进度追加 — 宣传演示视频/GIF 画布缩放缺陷修复与 README 措辞校准
+
+## 当前里程碑
+
+- **当前阶段**：`M9.2` — 修复 `docs/media/demo-av.mp4` 与 `docs/media/demo.gif` 因 Playwright `deviceScaleFactor: 1.5` 与 `recordVideo.size: 840×1170` 不匹配导致的右下 1/3 灰色留白缺陷，同步校准中英文 README 严谨措辞，单独提交并推送至 `main`（零修改 `v0.1.0` 二进制、安装包、绿色版、Tag、Release 及核心渲染引擎）
+- **日期**：2026-12-17
+
+## 已实现与验证内容（M9.2）
+
+1. **根因修复与媒体重建**（[scripts/generate-media.mjs](../scripts/generate-media.mjs)）：
+   - 将 `captureHeroDemoAvAndGif` 修正为 `viewport: 560×780`、`deviceScaleFactor: 1`、`recordVideo.size: 560×780`，并内置 `ffprobe` 分辨率断言（`demo-av.mp4 == 560×780`、`demo.gif == 400×557`）与 `--demo-only` 增量重录模式。
+   - 重新生成 1.0× 原速 [docs/media/demo-av.mp4](media/demo-av.mp4)（`560×780`, `19.80s`, `h264 + aac`, `mean -21.9 dB` / `max -4.4 dB`, `1,798,404 B`）与 [docs/media/demo.gif](media/demo.gif)（`400×557`, `12.54s`, `13 fps`, `4,505,866 B`），更新 [docs/media/SHA256SUMS.txt](media/SHA256SUMS.txt) 与 [docs/media/MEDIA_LICENSES.md](media/MEDIA_LICENSES.md)。
+   - 抽取修复前后全时间轴关键帧并完成人工目视对比（见 [docs/evidence/m9.2/M9.2-MEDIA-VERIFICATION.md](evidence/m9.2/M9.2-MEDIA-VERIFICATION.md)），确认零灰边、零黑边、零裁切与零宽高比畸变。
+2. **中英文 README 严谨措辞校准**（[README.md](../README.md)、[README.zh-CN.md](../README.zh-CN.md)）：
+   - 将 `demo.gif` 展示宽度更新为 `440 px`、视频时长更新为 `19.8s`。
+   - 修正 4 处过度绝对化表述：改为“不修改导入的原始图片”“不主动上传图片、不包含遥测”“基于二维物理模型估算纸堆容量”，并明确“代码签名不等于文件操作安全”。
+
+
+

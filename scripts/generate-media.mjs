@@ -370,12 +370,15 @@ async function captureHeroDemoAvAndGif(tmpBase, ffmpegExe, ffprobeExe) {
       headless: true,
       args: ['--autoplay-policy=no-user-gesture-required'],
     });
+    // Playwright Chromium Page.startScreencast captures at CSS viewport pixels (560x780)
+    // regardless of deviceScaleFactor; keeping deviceScaleFactor=1 and recordVideo.size=560x780
+    // guarantees a 1:1 full-bleed recording canvas with zero right/bottom gray padding.
     const context = await browser.newContext({
       viewport: { width: 560, height: 780 },
-      deviceScaleFactor: 1.5,
+      deviceScaleFactor: 1,
       recordVideo: {
         dir: videoTmpDir,
-        size: { width: 840, height: 1170 },
+        size: { width: 560, height: 780 },
       },
     });
     await context.addInitScript(() => {
@@ -486,7 +489,7 @@ async function captureHeroDemoAvAndGif(tmpBase, ffmpegExe, ffprobeExe) {
         '-preset',
         'medium',
         '-crf',
-        '21',
+        '20',
         '-pix_fmt',
         'yuv420p',
         '-c:a',
@@ -501,7 +504,7 @@ async function captureHeroDemoAvAndGif(tmpBase, ffmpegExe, ffprobeExe) {
       { stdio: 'pipe' },
     );
 
-    // Verify MP4 streams and non-silent audio
+    // Verify MP4 streams, exact 560x780 canvas dimensions, and non-silent audio
     const probeJson = JSON.parse(
       execFileSync(
         ffprobeExe,
@@ -509,6 +512,12 @@ async function captureHeroDemoAvAndGif(tmpBase, ffmpegExe, ffprobeExe) {
         { stdio: 'pipe' },
       ).toString('utf8'),
     );
+    const videoStream = (probeJson.streams ?? []).find((s) => s.codec_type === 'video');
+    if (!videoStream || videoStream.width !== 560 || videoStream.height !== 780) {
+      throw new Error(
+        `Unexpected demo-av.mp4 dimensions: ${videoStream?.width ?? '?'}x${videoStream?.height ?? '?'} (expected 560x780)`,
+      );
+    }
 
     let volStats = '';
     try {
@@ -563,8 +572,27 @@ async function captureHeroDemoAvAndGif(tmpBase, ffmpegExe, ffprobeExe) {
       { stdio: 'pipe' },
     );
 
+    const gifProbeJson = JSON.parse(
+      execFileSync(
+        ffprobeExe,
+        ['-v', 'quiet', '-print_format', 'json', '-show_format', '-show_streams', rawGifOut],
+        { stdio: 'pipe' },
+      ).toString('utf8'),
+    );
+    const gifStream = (gifProbeJson.streams ?? []).find((s) => s.codec_type === 'video');
+    if (!gifStream || gifStream.width !== 400 || gifStream.height !== 557) {
+      throw new Error(
+        `Unexpected demo.gif dimensions: ${gifStream?.width ?? '?'}x${gifStream?.height ?? '?'} (expected 400x557)`,
+      );
+    }
+
     return {
       durationSec: Number(probeJson.format?.duration ?? 0),
+      width: videoStream.width,
+      height: videoStream.height,
+      gifWidth: gifStream.width,
+      gifHeight: gifStream.height,
+      gifDurationSec: Number(gifProbeJson.format?.duration ?? 0),
       streams: (probeJson.streams ?? []).map((s) => `${s.codec_type}:${s.codec_name}`),
       volumeMeanDb: volStats.match(/mean_volume:\s*([^\n]+)/)?.[1]?.trim() ?? 'unknown',
       volumeMaxDb: volStats.match(/max_volume:\s*([^\n]+)/)?.[1]?.trim() ?? 'unknown',
@@ -749,6 +777,7 @@ async function generateSocialPreview() {
 }
 
 async function main() {
+  const demoOnly = process.argv.includes('--demo-only');
   fs.mkdirSync(MEDIA_DIR, { recursive: true });
   const ffmpegExe = resolveFfmpeg();
   const ffprobeExe = resolveFfprobe(ffmpegExe);
@@ -757,14 +786,22 @@ async function main() {
   const tmpPortDir = path.join(tmpRoot, 'portable');
 
   try {
-    console.log('1/4 Capturing 7 native Windows v0.1.0 screenshots via Shredly.exe...');
-    await captureNativeScreenshots(tmpPortDir);
+    if (!demoOnly) {
+      console.log('1/4 Capturing 7 native Windows v0.1.0 screenshots via Shredly.exe...');
+      await captureNativeScreenshots(tmpPortDir);
+    } else {
+      console.log('1/4 Skipping static screenshots (--demo-only mode)...');
+    }
 
     console.log('2/4 Capturing real-time 1.0x hero demo-av.mp4 & demo.gif...');
     const avInfo = await captureHeroDemoAvAndGif(tmpRoot, ffmpegExe, ffprobeExe);
 
-    console.log('3/4 Generating 1280x640 social-preview.png...');
-    await generateSocialPreview();
+    if (!demoOnly) {
+      console.log('3/4 Generating 1280x640 social-preview.png...');
+      await generateSocialPreview();
+    } else {
+      console.log('3/4 Skipping social-preview.png (--demo-only mode)...');
+    }
 
     console.log('4/4 Writing docs/media/SHA256SUMS.txt & docs/media/MEDIA_LICENSES.md...');
     const trackedAssets = [
@@ -799,9 +836,9 @@ All product brand graphics, screenshots, animations, and audio-video demos in \`
 - **Synthetic Sample Inputs**: All shredded sample cards (\`ui_dashboard.png\`, \`receipt_slip.png\`, \`studio_poster.png\`, \`system_sketch.png\`) were procedurally rendered on an isolated HTML5 Canvas during capture. Zero user private files or real screenshots were used.
 - **Static Screenshots (\`screenshot-*.png\`)**: Captured directly from the compiled Windows \`v0.1.0\` \`Shredly.exe\` WebView2 viewport (\`560×780\`, \`Portable Edition\`, \`DisabledTrashAdapter\`).
 - **Hero Video & GIF (\`demo-av.mp4\`, \`demo.gif\`)**:
-  - Recorded at real-time \`1.0×\` simulation speed against the frozen \`v0.1.0\` production bundle (\`vite preview\`) with live Web Audio output tapped from \`WebAudioEngine.getCaptureMediaStream()\`.
-  - Video duration: \`${avInfo.durationSec.toFixed(2)}s\` · Streams: \`${avInfo.streams.join(', ')}\` · Audio levels: mean \`${avInfo.volumeMeanDb}\`, max \`${avInfo.volumeMaxDb}\`.
-  - \`demo.gif\` is a real-time \`12.5s\` \`1.0×\` excerpt rendered via two-pass \`ffmpeg palettegen/paletteuse\` (no frame speedup).
+  - Recorded at real-time \`1.0×\` simulation speed against the frozen \`v0.1.0\` production bundle (\`vite preview\`) at \`1:1\` \`${avInfo.width}×${avInfo.height}\` canvas parity (\`deviceScaleFactor: 1\`, zero gray padding) with live Web Audio output tapped from \`WebAudioEngine.getCaptureMediaStream()\`.
+  - Video: \`${avInfo.width}×${avInfo.height}\`, duration \`${avInfo.durationSec.toFixed(2)}s\` · Streams: \`${avInfo.streams.join(', ')}\` · Audio levels: mean \`${avInfo.volumeMeanDb}\`, max \`${avInfo.volumeMaxDb}\`.
+  - \`demo.gif\` is a real-time \`${avInfo.gifDurationSec.toFixed(2)}s\` \`1.0×\` excerpt (\`${avInfo.gifWidth}×${avInfo.gifHeight}\`) rendered via two-pass \`ffmpeg palettegen/paletteuse\` (no frame speedup).
 - **Audio Track Origin**: All audio audible in \`demo-av.mp4\` originates from Shredly's 28 deterministic offline procedural synthesizers (documented in [src/assets/sounds/manifest.json](../../src/assets/sounds/manifest.json) and [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md)).
 
 ## 2. Asset Manifest

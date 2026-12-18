@@ -1,14 +1,14 @@
-# Shredly · 碎碎 — Product & Architecture Summary (`v0.1.0`)
+# Shredly · 碎碎 — Product & Architecture Summary (`v0.2.0`)
 
 > **碎掉杂乱，留下平静 · Shred your clutter, not your calm.**
 
 ## 1. Product Positioning
 
-**Shredly** is an offline-first, desktop-grade interactive digital paper shredder built with **React + TypeScript + HTML5 Canvas + Matter.js + Web Audio + Tauri 2 (Rust)**. It turns the mundane act of clearing unwanted screenshots and temporary images into a tactile, deterministic, visually faithful mechanical shredding ritual — **purely simulated in `v0.1.0`** without touching, moving, or deleting real files on disk.
+**Shredly** is an offline-first, desktop-grade interactive digital paper shredder built with **React + TypeScript + HTML5 Canvas + Matter.js + Web Audio + Tauri 2 (Rust)**. It turns the mundane act of clearing unwanted screenshots and temporary images into a tactile, deterministic, visually faithful mechanical shredding ritual — **purely simulated in `v0.2.0`** without touching, moving, or deleting real files on disk.
 
 ---
 
-## 2. Core User Experience (`v0.1.0`)
+## 2. Core User Experience (`v0.2.0`)
 
 1. **Light-Skeuomorphic Desktop Hardware Aesthetic**
    - Warm off-white & matte charcoal body, machined intake throat, rotating multi-tooth steel rollers, translucent frosted acrylic catch bin, ambient bin shading, mechanical status LED, and crisp scalable vector/canvas geometry at any window size (`560×780` default, `340×460` minimum, resize-safe mid-animation, high-DPI crisp).
@@ -50,8 +50,8 @@ React UI (App / Machine / DropZone / CardPile / Bin / SettingsModal / StatusBar)
 
 ---
 
-## 4. Safety & Privacy Guarantees (`v0.1.0`)
+## 4. Safety & Privacy Guarantees (`v0.2.0`)
 
-- **100% Offline, Zero Network Telemetry**: No remote API calls, no analytics, no screenshot uploads, and no persistent thumbnail database.
+- **Offline-First, Zero Network Telemetry**: Shredly does not upload images, contains no analytics/telemetry, and does not persist thumbnail caches (bounded local settings/stats and OS/WebView2 runtime data are disclosed in `PRIVACY.md`).
 - **Pure Simulation Lock**: Clean public binaries compile and execute only `DisabledTrashAdapter`. Real file deletion/recycling and permanent deletion fallbacks do not exist in user-facing builds.
-- **Strict Rust Trust Boundary**: Even inside the isolated internal candidate code (`audit-windows-recycle`, off by default), arbitrary frontend paths cannot authorize deletion; jobs require backend-verified opaque IDs, 50 MiB / 40 MP bounds, reparse/junction/offline-attribute checks, and an 8-second undo window.
+- **v0.2.0 Performance & Stability**: Emptying the bin releases unused pile atlas and offscreen cache canvases lazily; static pile contour clamping and reinforced walls reduce physics escapes; calibrated curled-strip projection reduces false local throat-clog alerts.

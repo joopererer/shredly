@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-18T10:50:22.910Z",
+  "version": "0.2.0",
+  "realOsRecycleCalls": 0,
+  "artifacts": {
+    "installer": {
+      "name": "Shredly_0.2.0_x64-setup.exe",
+      "path": "src-tauri/target/release/bundle/nsis/Shredly_0.2.0_x64-setup.exe",
+      "bytes": 2513648,
+      "sha256": "D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5"
+    },
+    "portable": {
+      "name": "Shredly_0.2.0_x64-portable.zip",
+      "path": "src-tauri/target/release/bundle/portable/Shredly_0.2.0_x64-portable.zip",
+      "bytes": 3346591,
+      "sha256": "371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D"
+    }
+  },
+  "peVersionInfo": {
+    "FileVersion": "0.2.0",
+    "ProductVersion": "0.2.0",
+    "ProductName": "Shredly"
+  },
+  "binarySymbolScan": {
+    "MockTrashHarnessBridge": 0,
+    "audit-windows-recycle": 0,
+    "windows_candidate_audit": 0,
+    "RecycleItem": 0,
+    "IFileOperation": 0,
+    "DeleteItem": 0
+  },
+  "distBundleScan": {
+    "index-Deb-P7BT.js": {
+      "MockTrashHarnessBridge": 0,
+      "audit-windows-recycle": 0,
+      "windows_candidate_audit": 0,
+      "RecycleItem": 0,
+      "IFileOperation": 0,
+      "DeleteItem": 0
+    }
+  },
+  "installerRuntime": {
+    "installedExists": true,
+    "removedAfterUninstall": true,
+    "title": "Shredly · 碎碎",
+    "showsVersion020": true,
+    "trashDisabled": true,
+    "consoleErrors": [],
+    "exitCode": 0
+  },
+  "portableRuntime": {
+    "portableAppDataCreated": true,
+    "portableWv2Created": true,
+    "originalImageSha256Unchanged": true,
+    "title": "Shredly · 碎碎",
+    "showsVersion020": true,
+    "showsPortable": true,
+    "trashDisabled": true,
+    "consoleErrors": [],
+    "exitCode": 0
+  }
+}

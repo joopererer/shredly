@@ -548,7 +548,7 @@ export function App({ bridge }: AppProps) {
           trashSupported={capabilities.trashModeSupported}
           desktopWindowSupported={capabilities.nativeDropSupported}
           adapterKind={capabilities.adapterKind ?? 'simulation'}
-          appVersion={capabilities.appVersion ?? '0.1.0'}
+          appVersion={capabilities.appVersion ?? '0.2.0'}
           portableMode={Boolean(capabilities.portableMode)}
           portableReadOnly={Boolean(capabilities.portableReadOnly)}
           isShredding={isShredding || currentJob?.state === 'committing'}

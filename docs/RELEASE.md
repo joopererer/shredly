@@ -1,24 +1,24 @@
-# Shredly v0.1.0 — Release Documentation & Verification Record
+# Shredly v0.2.0 — Release Documentation & Verification Record
 
-> **Version**: `0.1.0` (`v0.1.0`)  
-> **Release Type**: First Official Release (**Track A · Simulation-Only = GO** · **Track B · Real Trash Mode = NO-GO / Locked Disabled**)  
+> **Version**: `0.2.0` (`v0.2.0`)  
+> **Release Type**: Performance & Stability Update (**Track A · Simulation-Only = GO** · **Track B · Real Trash Mode = NO-GO / Locked Disabled**)  
 > **Signing Status**: **Unsigned** (No Authenticode / EV code signing certificate applied; Windows SmartScreen may show an unrecognized publisher warning on first launch)  
 > **Supported Platform**: **Windows 10 / 11 (x64)** with Microsoft Edge WebView2 Runtime (`macOS` and `Linux` remain unverified in hardware and are not claimed as supported builds)
 
 ---
 
-## 1. Official Release Artifacts
+## 1. Official Release Artifacts (`v0.2.0`)
 
 | Artifact | Format | Size (Bytes) | Size | SHA-256 | Notes |
 |---|---|---|---|---|---|
-| `Shredly_0.1.0_x64-setup.exe` | Windows x64 NSIS Installer | `2,515,464` | `2.40 MiB` | `5D058F28369C81D03EE8D3F95CE033B7F72B3B9732CCE243B9F40500EF6030A5` | Standard desktop install; settings & WebView2 state in `%LOCALAPPDATA%\app.shredly.desktop` |
-| `Shredly_0.1.0_x64-portable.zip` | Windows x64 Portable Archive | `3,349,471` | `3.19 MiB` | `91E834FF4D5099921D465E62C486624C478D89BE86BDFF9BE3993B5A1714FDD7` | Unzip & run `Shredly.exe`; detects sibling `portable.flag` and stores `./data/` alongside the executable |
-| `SHA256SUMS.txt` | Checksum Manifest | — | — | Matches both binaries verbatim | Standard `sha256sum` verification manifest |
+| `Shredly_0.2.0_x64-setup.exe` | Windows x64 NSIS Installer | `2,513,648` | `2.40 MiB` | `D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5` | Standard desktop install; settings & WebView2 state in `%LOCALAPPDATA%\app.shredly.desktop` |
+| `Shredly_0.2.0_x64-portable.zip` | Windows x64 Portable Archive | `3,346,591` | `3.19 MiB` | `371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D` | Unzip & run `Shredly.exe`; detects sibling `portable.flag` and stores `./data/` alongside the executable |
+| `SHA256SUMS.txt` | Checksum Manifest | `191` | — | Matches both binaries verbatim | Standard `sha256sum` verification manifest |
 
 > **Verification command (PowerShell)**:
 > ```powershell
-> Get-FileHash .\Shredly_0.1.0_x64-setup.exe -Algorithm SHA256
-> Get-FileHash .\Shredly_0.1.0_x64-portable.zip -Algorithm SHA256
+> Get-FileHash .\Shredly_0.2.0_x64-setup.exe -Algorithm SHA256
+> Get-FileHash .\Shredly_0.2.0_x64-portable.zip -Algorithm SHA256
 > ```
 
 ---
@@ -63,18 +63,20 @@ Shredly Portable (`Shredly_0.1.0_x64-portable.zip`) contains at its archive root
 
 ---
 
-## 4. Verification Summary (`v0.1.0`)
+## 4. Verification Summary (`v0.2.0`)
+
+See [docs/M12-RELEASE-RESULT.md](M12-RELEASE-RESULT.md) for the complete M12 automated regression log, first-run failure/fix record, 10-minute stress report, native installer/portable WebView2 checks, and project-owner `12/12` manual acceptance record.
 
 | Check | Outcome | Details |
 |---|---|---|
-| `npm run typecheck` | Pass (`exit 0`) | Strict TypeScript (`tsconfig.json` & `tsconfig.node.json`) |
-| `npm run lint` | Pass (`exit 0`) | `eslint .` — 0 errors, 0 warnings |
+| `npm ci` + `typecheck` + `lint` | Pass (`exit 0`) | `0` vulnerabilities, strict TypeScript & ESLint `0` errors / `0` warnings |
 | `npx vitest run --maxWorkers=1` | Pass (`exit 0`) | `12` test files / `49` unit & integration tests |
-| `npm run build` + `dist/` symbol scan | Pass (`exit 0`) | Production Vite build (`dist/assets/index-aSBs9O10.js`, `536.25 kB`); `0` sensitive symbol hits |
-| `npm run test:e2e` | Pass (`exit 0`) | Playwright Chromium **`14 / 14`** specs (`10.2m`) |
-| Rust Dual-Feature Security Suite | Pass (`exit 0`) | Default + `--features audit-windows-recycle`: `fmt --check`, `clippy --all-targets -- -D warnings`, `check --all-targets`, `test` (`6` unit + `12` S01–S06 integration tests; [m9-rust-security-regression.txt](evidence/m9/m9-rust-security-regression.txt)) |
-| Standard Installer (`Shredly_0.1.0_x64-setup.exe`) | Pass (`exit 0`) | Fresh silent `/S` install, launch (`appVersion: "0.1.0"`, `portableMode: false`), shred, clean close (`exit 0`), uninstall; plus `0.1.0-rc.6 -> 0.1.0` upgrade retaining saved settings |
-| Portable Archive (`Shredly_0.1.0_x64-portable.zip`) | Pass (`exit 0`) | Extracted to Chinese+space folder (`便携 Shredly 测试 0.1.0`), batch shred + Shake + 28 cached audio assets, `./data/app/settings.v1.json` & `./data/webview2/EBWebView` created, moved to new Chinese folder retaining settings, read-only fallback verified, `%LOCALAPPDATA%\app.shredly.desktop` untouched across all portable runs ([m9-package-verification.txt](evidence/m9/m9-package-verification.txt)) |
+| `npm run build` + `dist/` symbol scan | Pass (`exit 0`) | `dist/assets/index-Deb-P7BT.js` (`537.20 kB`); `0` sensitive symbol hits |
+| `npm run test:e2e` | Pass (`exit 0`) | Playwright Chromium `14 / 14` (after calibrating `binCapacity.ts` `0.62 -> 0.68` for Spec 13) |
+| `npm run test:stress10m` | Pass (`exit 0`) | `601,314 ms`, `111` runs, `maxActiveP95FrameMs: 50.1 ms`, `maxFrameMsObserved: 166.7 ms`, `escapedRecoveryCount: 1`, `finalAfterEmpty.totalRendererMemoryBytes: 2,142,408 B` (`pileAtlasBytes: 0`), `0` console errors |
+| Rust Security Suite (`default` features) | Pass (`exit 0`) | `fmt --check`, `clippy --all-targets -- -D warnings`, `test` (`6` unit + `12` S01–S06 integration tests) |
+| Standard Installer (`Shredly_0.2.0_x64-setup.exe`) | Pass (`exit 0`) | Fresh silent `/S` install, WebView2 launch (`0.2.0`, trash disabled, `0` console errors), clean exit (`0`), `/S` uninstall removal |
+| Portable Archive (`Shredly_0.2.0_x64-portable.zip`) | Pass (`exit 0`) | Extracted cleanly, WebView2 launch (`0.2.0`, portable mode, trash disabled), `./data/app` & `./data/webview2` created, continuous shred + Shake/Compact/Empty, original synthetic PNG SHA-256 unchanged, `0` console errors |
 
 ---
 

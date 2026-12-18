@@ -78,8 +78,8 @@ export class TauriBridge extends BrowserSimulationBridge {
         nativeDropSupported: false,
         nativePickerSupported: false,
         adapterKind: 'disabled',
-        milestone: 'v0.1.0',
-        appVersion: '0.1.0',
+        milestone: 'v0.2.0',
+        appVersion: '0.2.0',
         portableMode: false,
         portableReadOnly: false,
       };

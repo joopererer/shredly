@@ -726,15 +726,19 @@ export class M2ShredderRenderer implements ShredderCanvasRenderer {
     this.platenState = null;
     this.historicalCacheDirty = true;
     this.historicalCacheKey = '';
-    if (this.historicalCacheCtx && this.historicalCacheCanvas) {
-      this.historicalCacheCtx.clearRect(
-        0,
-        0,
-        this.historicalCacheCanvas.width,
-        this.historicalCacheCanvas.height,
-      );
+    if (this.historicalCacheCanvas) {
+      this.historicalCacheCanvas.width = 0;
+      this.historicalCacheCanvas.height = 0;
+      this.historicalCacheCtx = null;
+      this.historicalCacheCanvas = null;
     }
     this.invalidateSleepingCache();
+    if (this.sleepingCacheCanvas) {
+      this.sleepingCacheCanvas.width = 0;
+      this.sleepingCacheCanvas.height = 0;
+      this.sleepingCacheCtx = null;
+      this.sleepingCacheCanvas = null;
+    }
     this.renderCurrentState();
   }
 
@@ -784,13 +788,11 @@ export class M2ShredderRenderer implements ShredderCanvasRenderer {
     if (this.binDumpElapsedMs >= this.binDumpDurationMs) {
       this.binDumpActive = false;
       this.binDumpElapsedMs = 0;
-      if (this.binDumpCtx && this.binDumpCanvas) {
-        this.binDumpCtx.clearRect(
-          0,
-          0,
-          this.binDumpCanvas.width,
-          this.binDumpCanvas.height,
-        );
+      if (this.binDumpCanvas) {
+        this.binDumpCanvas.width = 0;
+        this.binDumpCanvas.height = 0;
+        this.binDumpCtx = null;
+        this.binDumpCanvas = null;
       }
       return false;
     }
@@ -1836,6 +1838,8 @@ export class M2ShredderRenderer implements ShredderCanvasRenderer {
     const edgeThick = material.edgeThicknessPx;
     const rimHighlightStyle = `rgba(255, 255, 255, ${(0.32 + material.glossiness * 0.22).toFixed(2)})`;
     const rimHighlightW = Math.max(0.8, edgeThick * 0.85);
+    const waveVal = Math.sin(swayFreq * timeSec + phase);
+    const curlSign = Math.cos(phase * 1.3) >= 0 ? 1 : -1;
 
     for (let s = 0; s < segs; s += 1) {
       const tNorm = (s + 0.5) / segs;
@@ -1848,8 +1852,6 @@ export class M2ShredderRenderer implements ShredderCanvasRenderer {
 
       // Keep permanent residual paper bow/crease after roller release; while clamped in the throat,
       // pin the upper blade contact at 0 deflection with no mid-blade edge twisting.
-      const waveVal = Math.sin(swayFreq * timeSec + phase);
-      const curlSign = Math.cos(phase * 1.3) >= 0 ? 1 : -1;
       let offsetX: number;
       let localFlip: number;
       if (isAttachedToRollers) {

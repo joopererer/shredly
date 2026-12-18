@@ -2,6 +2,25 @@
 
 All notable changes to **Shredly** are documented in this file.
 
+## [0.2.0] — 2026-12-18 (M12 Performance & Stability Update · Simulation-Only Standard Installer & Portable Edition)
+
+### Performance & Memory Release Optimizations
+- **Post-Empty Offscreen Buffer & Pile Atlas Release (`pileAtlas.ts`, `shredderRenderer.ts`)**: `PileAtlasCache.clear()`, `M2ShredderRenderer.clearBin()`, and `stepBinDump()` now explicitly release unused `atlasCanvas`, `deepFloorCanvas`, `historicalCacheCanvas`, `sleepingCacheCanvas`, and `binDumpCanvas` backing buffers and re-allocate lazily when needed. In the reference 10-minute headless Chromium (`560×780 @ DPR 2`, SwiftShader) endurance benchmark, final post-empty `totalRendererMemoryBytes` (`textureBytes = 0`) dropped from `10,621,528 B` (`10.13 MiB`) to `2,142,408 B` (`2.04 MiB`, **−79.8%**) with `pileAtlasBytes` dropping from `4.00 MiB` to `0 B`.
+- **Flexible Strip Render Hot-Path Optimization (`shredderRenderer.ts`)**: Hoisted loop-invariant trigonometric terms (`Math.sin`/`Math.cos`) out of the per-segment loop in `drawFlexBodyStrip`. In the same reference 10-minute headless stress benchmark, worst-window `maxActiveP95FrameMs` improved from `83.3 ms` to `50.1 ms` and `maxFrameMsObserved` improved from `316.7 ms` to `166.7 ms` (actual frame times vary across user hardware and GPU-accelerated WebView2).
+
+### Pile Physics & Multi-Image Stability Fixes
+- **Static Contour Surface Clamping & Reinforced Walls (`physicsWorld.ts`)**: Increased static bin wall thickness (`80 → 120 px`), tracked `contourBucketHeights` in `updateStaticPileContour`, lifted dynamic bodies above newly added static contour surfaces, and clamped `applyCompactStep` platen displacement above the local contour surface (`escapedRecoveryCount` improved from `20` to `1` in the 10-minute reference stress run).
+- **Calibrated Curled-Strip Capacity Projection (`binCapacity.ts`)**: Bounded tall-strip vertical projection envelope in `computePileQualityMetrics` (`min(height, max(64, spanY * 0.68))`) to reduce false `LOCAL_THROAT_CLOG` interruptions during multi-image batch shredding while preserving real throat-cone detection and `uprightStripRatio < 0.35`.
+
+### Safety Gate, Verification & Windows Packaging
+- **Pure Simulation Lock Preserved (`Track B = NO-GO`)**: `v0.2.0` continues to compile and ship strictly with `DisabledTrashAdapter` (`trashModeSupported: false`); production `dist/` and `shredly.exe` binary symbol scans report `0` occurrences of `MockTrashHarnessBridge`, `audit-windows-recycle`, `windows_candidate_audit`, `RecycleItem`, `IFileOperation`, and `DeleteItem`. Real file recycling remains on the separate `feature/native-recycle` research branch pending isolated human security verification.
+- **Official Windows x64 Packages (Unsigned)**:
+  - Standard Installer: `Shredly_0.2.0_x64-setup.exe` (`2,513,648` bytes / `2.40 MiB`, SHA-256 `D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5`)
+  - Portable ZIP: `Shredly_0.2.0_x64-portable.zip` (`3,346,591` bytes / `3.19 MiB`, SHA-256 `371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D`)
+- **Verification**: Passed `npm ci` (`0` vulnerabilities), `typecheck`, `lint`, Vitest (`12` files / `49` tests), `vite build`, Playwright E2E (`14/14` specs after calibrating `0.62 -> 0.68` on Spec 13), Rust `fmt`/`clippy -- -D warnings`/`test` (`6` unit + `12` security tests), real 10-minute endurance stress (`111` runs, `0` console errors), native Windows WebView2 installer & portable smoke verification, and project-owner manual experience acceptance (`12/12` reported passed).
+
+---
+
 ## [0.1.0] — 2026-12-17 (M9 First Official Release · Simulation-Only Standard Installer & Portable Edition)
 
 ### Version Finalization & Safety Gate

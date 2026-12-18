@@ -335,7 +335,7 @@ impl JobRegistry {
             native_drop_supported: true,
             native_picker_supported: true,
             adapter_kind: self.adapter.kind(),
-            milestone: "v0.1.0",
+            milestone: "v0.2.0",
             session_id: self.session_id.clone(),
             portable_mode: false,
             portable_read_only: false,

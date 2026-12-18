@@ -9,12 +9,12 @@
 **Shred your clutter, not your calm.**  
 *碎掉杂乱，留下平静。*
 
-[![Release v0.1.0](https://img.shields.io/badge/Release-v0.1.0-df5b38?style=for-the-badge)](https://github.com/joopererer/shredly/releases/tag/v0.1.0)
+[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-df5b38?style=for-the-badge)](https://github.com/joopererer/shredly/releases/tag/v0.2.0)
 [![Platform Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-2b2824?style=for-the-badge)](https://github.com/joopererer/shredly/releases/latest)
 [![Simulation Only](https://img.shields.io/badge/Mode-Simulation--Only%20Safe-2f7d4d?style=for-the-badge)](PRIVACY.md)
 
 **[English](README.md)** · **[简体中文 (README.zh-CN.md)](README.zh-CN.md)**  
-**[Download Windows Installer](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-setup.exe)** · **[Download Portable ZIP](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-portable.zip)** · **[SHA-256 Checksums](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt)**
+**[Download Windows Installer](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-setup.exe)** · **[Download Portable ZIP](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-portable.zip)** · **[SHA-256 Checksums](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt)**
 
 </div>
 
@@ -23,10 +23,16 @@
 **Shredly** is a tiny, offline-first desktop ASMR screenshot shredder built with **Tauri 2, Rust, React, Canvas 2D, Matter.js, and Web Audio**. Drop unwanted screenshots onto a scattered photo stack and turn everyday desktop clutter into a tactile, unhurried mechanical shredding ritual — complete with real image-textured ribbons, procedural paper physics, 28 synthesized ASMR sounds, and an interactive collector bin you can **Shake**, **Compact**, and **Empty**.
 
 > [!IMPORTANT]
-> **Pure Simulation Notice (`v0.1.0`)**
-> - **`v0.1.0` runs strictly in Simulation Mode (`DisabledTrashAdapter`)**: all imported images are decoded in local memory only. Shredly **never modifies, moves, or deletes your imported original images** (only routine local preferences and WebView2 runtime data are stored in `%LOCALAPPDATA%` or portable `./data/`, see [`PRIVACY.md`](PRIVACY.md)).
-> - **Real File Recycling Mode remains disabled (`Track B = NO-GO`)** pending isolated real-hardware security verification. Authenticode code signing verifies publisher identity and binary integrity, and is **not** equivalent to file-operation safety. Even in future versions, moving a file to the OS Recycle Bin is **never** equivalent to permanent cryptographic erasure.
-> - **Unsigned Windows Binaries**: Both packages are currently **unsigned** (no Authenticode certificate). Windows SmartScreen may ask for confirmation on first launch — verify the file SHA-256 against [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) before running.
+> **Pure Simulation Notice (`v0.2.0`)**
+> - **`v0.2.0` runs strictly in Simulation Mode (`DisabledTrashAdapter`)**: all imported images are decoded in local memory only. Shredly **never modifies, moves, or deletes your imported original images** (only routine local preferences and WebView2 runtime data are stored in `%LOCALAPPDATA%` or portable `./data/`, see [`PRIVACY.md`](PRIVACY.md)).
+> - **Real File Recycling Mode remains disabled (`Track B = NO-GO`)**: real OS Recycle Bin support is still in internal research and isolated security audit. Authenticode code signing verifies publisher identity and binary integrity, and is **not** equivalent to file-operation safety. Even in future versions, moving a file to the OS Recycle Bin is **never** equivalent to permanent cryptographic erasure.
+> - **Unsigned Windows Binaries**: Both packages are currently **unsigned** (no Authenticode certificate). Windows SmartScreen may ask for confirmation on first launch — verify the file SHA-256 against [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt) before running.
+
+### What's New in `v0.2.0` (Performance & Stability Update)
+
+- **More Reliable Multi-Image Continuous Shredding & Pile Physics**: Strengthened bin walls, static pile contour surface clamping during archiving/compaction, and calibrated curled-strip projection to reduce false local throat-clog alerts on non-full bins.
+- **Lower High-Load Frame Latency**: Hoisted per-segment trigonometric calculations out of the flexible strip render loop. *(In our reference 10-minute headless Chromium SwiftShader `560×780 @ DPR 2` stress benchmark against the pre-optimization baseline, worst-window active P95 frame time moved from `83.3 ms` to `50.1 ms` and worst observed frame moved from `316.7 ms` to `166.7 ms`; actual user frame times vary by hardware and GPU/WebView2 acceleration.)*
+- **Faster Resource Release After Emptying the Bin**: Emptying the bin now releases unused historical pile atlas and offscreen cache buffers (`finalAfterEmpty` renderer memory dropped from `10.13 MiB` to `2.04 MiB` in the same reference benchmark) and re-allocates lazily on demand.
 
 ---
 
@@ -97,24 +103,24 @@
 
 ---
 
-## Download & Installation (`v0.1.0`)
+## Download & Installation (`v0.2.0`)
 
-Grab either Windows x64 package from **[GitHub Releases (`v0.1.0`)](https://github.com/joopererer/shredly/releases/tag/v0.1.0)**:
+Grab either Windows x64 package from **[GitHub Releases (`v0.2.0`)](https://github.com/joopererer/shredly/releases/tag/v0.2.0)**:
 
 | Edition | Download | Size | SHA-256 | Best For |
 |---|---|---|---|---|
-| **Standard Installer** | [`Shredly_0.1.0_x64-setup.exe`](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-setup.exe) | `2,515,464` bytes (`2.40 MiB`) | `5D058F28369C81D03EE8D3F95CE033B7F72B3B9732CCE243B9F40500EF6030A5` | Standard desktop install with upgrade & clean uninstall; settings stored in `%LOCALAPPDATA%\app.shredly.desktop` |
-| **Portable ZIP** | [`Shredly_0.1.0_x64-portable.zip`](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-portable.zip) | `3,349,471` bytes (`3.19 MiB`) | `91E834FF4D5099921D465E62C486624C478D89BE86BDFF9BE3993B5A1714FDD7` | Unzip anywhere & run `Shredly.exe`; detects `portable.flag` and isolates settings & WebView2 state inside `./data/` |
-| **Checksums** | [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) | `191` bytes | — | Official `sha256sum` verification manifest |
+| **Standard Installer** | [`Shredly_0.2.0_x64-setup.exe`](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-setup.exe) | `2,513,648` bytes (`2.40 MiB`) | `D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5` | Standard desktop install with upgrade & clean uninstall; settings stored in `%LOCALAPPDATA%\app.shredly.desktop` |
+| **Portable ZIP** | [`Shredly_0.2.0_x64-portable.zip`](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-portable.zip) | `3,346,591` bytes (`3.19 MiB`) | `371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D` | Unzip anywhere & run `Shredly.exe`; detects `portable.flag` and isolates settings & WebView2 state inside `./data/` |
+| **Checksums** | [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt) | `191` bytes | — | Official `sha256sum` verification manifest |
 
 ### Quick Install & Portable Usage
 
-1. **Standard Installer**: Run `Shredly_0.1.0_x64-setup.exe` and follow the install prompt (upgrades cleanly from `0.1.0-rc.6` while preserving your preferences).
-2. **Portable Edition**: Extract `Shredly_0.1.0_x64-portable.zip` to any writable folder (including Chinese/space paths or USB drives) and double-click `Shredly.exe`. Keep `portable.flag` next to `Shredly.exe` so preferences and WebView2 data stay isolated inside `./data/` without creating Start Menu entries, Desktop shortcuts, or `%LOCALAPPDATA%\app.shredly.desktop`.
+1. **Standard Installer**: Run `Shredly_0.2.0_x64-setup.exe` and follow the install prompt (upgrades cleanly from `v0.1.0` while preserving your preferences).
+2. **Portable Edition**: Extract `Shredly_0.2.0_x64-portable.zip` to any writable folder (including Chinese/space paths or USB drives) and double-click `Shredly.exe`. Keep `portable.flag` next to `Shredly.exe` so preferences and WebView2 data stay isolated inside `./data/` without creating Start Menu entries, Desktop shortcuts, or `%LOCALAPPDATA%\app.shredly.desktop`.
 3. **Verify Integrity (PowerShell)**:
    ```powershell
-   Get-FileHash .\Shredly_0.1.0_x64-setup.exe -Algorithm SHA256
-   Get-FileHash .\Shredly_0.1.0_x64-portable.zip -Algorithm SHA256
+   Get-FileHash .\Shredly_0.2.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Shredly_0.2.0_x64-portable.zip -Algorithm SHA256
    ```
 
 ### Quick Guide & Keyboard Shortcuts
@@ -128,7 +134,7 @@ Grab either Windows x64 package from **[GitHub Releases (`v0.1.0`)](https://gith
 
 ## System Requirements & Runtime Notes
 
-- **Supported OS**: **Windows 10 / Windows 11 (64-bit x64)**. *(macOS and Linux have not yet been compiled or tested on real hardware and are not included in `v0.1.0`.)*
+- **Supported OS**: **Windows 10 / Windows 11 (64-bit x64)**. *(macOS and Linux have not yet been compiled or tested on real hardware and are not included in `v0.2.0`.)*
 - **WebView2 Runtime**: To keep downloads ~2–3 MiB, Shredly does **not** bundle the offline WebView2 installer. Windows 11 includes **Microsoft Edge WebView2 Runtime** by default; if missing on Windows 10, Shredly checks the system registry at startup and prompts with Microsoft's official download page: <https://developer.microsoft.com/microsoft-edge/webview2/>.
 - **Portable Storage & OS Traces**: When `portable.flag` is present in a writable folder, Shredly writes settings to `./data/app/` and WebView2 profile data to `./data/webview2/`. In read-only directories, preferences remain in memory and WebView2 uses an isolated `%TEMP%` folder. Note that Windows itself may still maintain routine OS shell artifacts (Explorer recent items, Jump Lists, GPU shader cache), so Portable mode does not claim "zero OS traces."
 
@@ -138,12 +144,12 @@ Grab either Windows x64 package from **[GitHub Releases (`v0.1.0`)](https://gith
 
 <details>
 <summary><strong>Does Shredly delete or modify my real screenshots?</strong></summary>
-<p>No. <code>v0.1.0</code> ships strictly locked to <code>DisabledTrashAdapter</code> (Simulation-Only). Selected images are read purely into local memory to build canvas textures and are never uploaded, moved, renamed, or deleted.</p>
+<p>No. <code>v0.2.0</code> ships strictly locked to <code>DisabledTrashAdapter</code> (Simulation-Only). Selected images are read purely into local memory to build canvas textures and are never uploaded, moved, renamed, or deleted.</p>
 </details>
 
 <details>
 <summary><strong>Why does Windows SmartScreen warn when opening the installer or Shredly.exe?</strong></summary>
-<p>Both <code>v0.1.0</code> binaries are currently unsigned (no Authenticode code signing certificate). Verify the downloaded SHA-256 hash against <a href="https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>, then click <em>More info → Run anyway</em> if you trust the verified release.</p>
+<p>Both <code>v0.2.0</code> binaries are currently unsigned (no Authenticode code signing certificate). Verify the downloaded SHA-256 hash against <a href="https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>, then click <em>More info → Run anyway</em> if you trust the verified release.</p>
 </details>
 
 <details>
@@ -164,5 +170,5 @@ Grab either Windows x64 package from **[GitHub Releases (`v0.1.0`)](https://gith
 - **Documentation Index**:
   - [CHANGELOG.md](CHANGELOG.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/PRODUCT_SUMMARY.md](docs/PRODUCT_SUMMARY.md) · [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)
   - [PRIVACY.md](PRIVACY.md) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md)
-  - [docs/security/M8-RELEASE-GATE.md](docs/security/M8-RELEASE-GATE.md) · [docs/PROGRESS.md](docs/PROGRESS.md)
-- **Repository License Status**: No overarching open-source `LICENSE` file has been selected by the project maintainer as of `v0.1.0` (`package.json`: `"private": true`). Bundled open-source libraries and original icons/procedural audio assets retain their respective licenses listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md).
+  - [docs/security/M8-RELEASE-GATE.md](docs/security/M8-RELEASE-GATE.md) · [docs/M12-RELEASE-RESULT.md](docs/M12-RELEASE-RESULT.md) · [docs/PROGRESS.md](docs/PROGRESS.md)
+- **Repository License Status**: No overarching open-source `LICENSE` file has been selected by the project maintainer as of `v0.2.0` (`package.json`: `"private": true`). Bundled open-source libraries and original icons/procedural audio assets retain their respective licenses listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md).

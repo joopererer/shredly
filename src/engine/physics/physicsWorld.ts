@@ -14,7 +14,7 @@ export const PHYSICS_BUDGET = {
 } as const;
 
 export const PHYSICS_STEP_MS = 1000 / 60;
-const WALL_THICKNESS = 80;
+const WALL_THICKNESS = 120;
 const MAX_SUBSTEP_SPEED_PX = 8.5; // ~510 px/s prevents thin-strip tunneling
 const MAX_SUBSTEP_ANGULAR_VEL = 0.16;
 const MIN_IMPACT_SPEED_PX_SEC = 24;
@@ -119,6 +119,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
   private bounds: WorldBounds | null = null;
   private walls: Matter.Body[] = [];
   private contourWalls: Matter.Body[] = [];
+  private contourBucketHeights: number[] = [];
   private readonly trackedBodies = new Map<number, TrackedPaperBody>();
   private readonly orderedBodyIds: number[] = [];
   private impactListener: ((event: PaperImpactEvent) => void) | null = null;
@@ -584,6 +585,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       Matter.Composite.remove(this.engine.world, wall);
     }
     this.contourWalls = [];
+    this.contourBucketHeights = [];
 
     if (heightsAboveFloorPx.length === 0) return;
     const spanX = Math.max(40, this.bounds.binRightX - this.bounds.binLeftX);
@@ -615,6 +617,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       const avgH = cnt > 0 ? sum / cnt : 0;
       // Keep thin surface margin so falling chips settle snugly onto archived strips
       const colliderH = Math.max(0, avgH - 6);
+      this.contourBucketHeights.push(colliderH);
       if (colliderH <= 3) continue;
       const cx = this.bounds.binLeftX + (i + 0.5) * bucketW;
       const cy = this.bounds.binBottomY - colliderH * 0.5;
@@ -630,7 +633,37 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
 
     if (this.contourWalls.length > 0) {
       Matter.Composite.add(this.engine.world, this.contourWalls);
+      // Lift any live dynamic body that would otherwise be embedded inside a newly added static
+      // contour wall so Matter.js never violently ejects it through the bin walls/floor.
+      for (const item of this.trackedBodies.values()) {
+        const b = item.body;
+        const localTopY = this.getContourSurfaceY(b.position.x);
+        const safeY = localTopY - 4;
+        if (b.position.y > safeY) {
+          Matter.Body.setPosition(
+            b,
+            Matter.Vector.create(b.position.x, Math.max(this.bounds.binTopY + 8, safeY)),
+          );
+          if (b.velocity.y > 0) {
+            Matter.Body.setVelocity(b, Matter.Vector.create(b.velocity.x * 0.5, 0));
+          }
+        }
+      }
     }
+  }
+
+  private getContourSurfaceY(x: number): number {
+    if (!this.bounds || this.contourBucketHeights.length === 0) {
+      return this.bounds?.binBottomY ?? 145;
+    }
+    const spanX = Math.max(40, this.bounds.binRightX - this.bounds.binLeftX);
+    const idx = clamp(
+      Math.floor(((x - this.bounds.binLeftX) / spanX) * this.contourBucketHeights.length),
+      0,
+      this.contourBucketHeights.length - 1,
+    );
+    const h = this.contourBucketHeights[idx] ?? 0;
+    return this.bounds.binBottomY - h;
   }
 
   applyShakeImpulse(
@@ -694,10 +727,11 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
       const halfH = Math.max(3, item.visualHeight * 0.25);
       const topApprox = b.position.y - halfH;
       if (topApprox < platenY) {
+        const localMaxY = Math.min(maxY, this.getContourSurfaceY(b.position.x) - 4);
         const pushedY = clamp(
           b.position.y + (platenY - topApprox) * (0.45 + 0.35 * rate),
           minY,
-          maxY,
+          Math.max(minY, localMaxY),
         );
         const minX = this.bounds.binLeftX + Math.max(3, item.visualWidth * 0.35);
         const maxX = Math.max(
@@ -712,7 +746,7 @@ export class MatterPhysicsWorld implements PhysicsWorldAdapter {
         );
         Matter.Body.setVelocity(
           b,
-          Matter.Vector.create(b.velocity.x * 0.5, Math.max(0, b.velocity.y * 0.3)),
+          Matter.Vector.create(b.velocity.x * 0.5, 0),
         );
       }
 

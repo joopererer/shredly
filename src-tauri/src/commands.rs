@@ -582,8 +582,8 @@ mod tests {
         assert!(caps.native_drop_supported);
         assert!(caps.native_picker_supported);
         assert_eq!(caps.adapter_kind, "disabled");
-        assert_eq!(caps.milestone, "v0.1.0");
-        assert_eq!(caps.app_version, "0.1.0");
+        assert_eq!(caps.milestone, "v0.2.0");
+        assert_eq!(caps.app_version, "0.2.0");
         assert!(!caps.portable_mode);
     }
 }

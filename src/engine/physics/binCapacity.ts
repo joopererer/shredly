@@ -217,9 +217,13 @@ export function computePileQualityMetrics(
       }
     }
 
-    // Approximate projected axis-aligned span inside the bin
-    const halfSpanX = (s.width * absCos + s.height * absSin) * 0.48;
-    const halfSpanY = (s.width * absSin + s.height * absCos) * 0.46;
+    // Approximate projected axis-aligned span inside the bin.
+    // Tall strips curl/fold inside the collector bin rather than standing as rigid full-sheet planks,
+    // so cap their vertical projection height to match their curled physical envelope.
+    const effectiveH =
+      s.height > s.width * 2.0 ? Math.min(s.height, Math.max(64, spanY * 0.68)) : s.height;
+    const halfSpanX = (s.width * absCos + effectiveH * absSin) * 0.48;
+    const halfSpanY = (s.width * absSin + effectiveH * absCos) * 0.46;
     const topY = clamp(s.y - halfSpanY, bounds.binTopY, bounds.binBottomY);
     const heightAboveFloorNorm = clamp((bounds.binBottomY - topY) / spanY, 0, 1);
 

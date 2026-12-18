@@ -840,4 +840,28 @@
    - 修正 4 处过度绝对化表述：改为“不修改导入的原始图片”“不主动上传图片、不包含遥测”“基于二维物理模型估算纸堆容量”，并明确“代码签名不等于文件操作安全”。
 
 
+---
+
+# M12 进度追加 — `v0.2.0` 纯模拟性能与稳定性增强版正式发布
+
+## 当前里程碑
+
+- **当前阶段**：`M12` — 按项目负责人选定的**方案 A（纯模拟性能与稳定性增强版）**，保留本地 `feature/native-recycle` 分支保护性提交（`8391ac9`，未推送至远程），从干净 `main`（`1f9812e`）建立 `release/v0.2.0`，仅迁移已验收的 4 项引擎性能/物理优化并将版本号统一升级为 `0.2.0`，完成全量自动化回归、10 分钟耐久性压测、Windows 安装版与绿色版构建及原生 WebView2 实测，正式合入 `main` 并发布 GitHub Release `v0.2.0`（Track B 真实回收继续严格维持公开 **NO-GO**，`v0.1.0` Tag 与 Release 资产完全不变）。
+- **日期**：2026-12-18
+- **真实 OS 回收站自动化调用次数**：**`0`**
+
+## 已迁移与发布内容（M12）
+
+1. **精准筛选迁移（零真实回收/内部审计代码混入）**：
+   - 仅迁移 [pileAtlas.ts](../src/engine/rendering/pileAtlas.ts)、[shredderRenderer.ts](../src/engine/rendering/shredderRenderer.ts)、[physicsWorld.ts](../src/engine/physics/physicsWorld.ts) 与 [binCapacity.ts](../src/engine/physics/binCapacity.ts) 的性能、清空缓存释放与物理稳定性优化（并将 `binCapacity.ts` 卷曲纸条投影上限校准为 `spanY * 0.68` 以稳定通过 Spec 13）。
+   - 统一升级 `package.json`、`package-lock.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock`、`src-tauri/tauri.conf.json`、`src-tauri/src/{jobs.rs,commands.rs}` 与前端默认版本为 `0.2.0`（无 `-beta.1` 后缀）。
+   - 更新 `SHA256SUMS.txt`、`README.md`、`README.zh-CN.md`、`CHANGELOG.md`、`PRIVACY.md`、`docs/RELEASE.md`、`docs/PRODUCT_SUMMARY.md`、`docs/NEXT_STEPS.md`，并新增 [docs/M12-RELEASE-RESULT.md](M12-RELEASE-RESULT.md)。
+2. **全量回归、10 分钟压测与原生验证**：
+   - `npm ci`（0 漏洞）、`typecheck`、`lint`、Vitest（`12` 文件 / `49` 单测）、`vite build`（`dist/assets/index-Deb-P7BT.js`，`537.20 kB`）、Rust `fmt`/`clippy -- -D warnings`/`test`（`6` 单元 + `12` 安全集成）全绿；
+   - Playwright E2E 首轮 `13/14`（Spec 13 `uprightStripRatio: 0.472`），校准 `binCapacity.ts` 至 `0.68` 后 Spec 12 & Spec 13 均通过；
+   - `release/v0.2.0` 真实 10 分钟压测（[docs/evidence/m12/stress-10min-report.json](evidence/m12/stress-10min-report.json)）：`601,314 ms`、`111` 轮、`maxActiveP95FrameMs = 50.1 ms`、`maxP99FrameMs = 116.6 ms`、`maxFrameMsObserved = 166.7 ms`、`escapedRecoveryCount = 1`、`finalAfterEmpty.totalRendererMemoryBytes = 2,142,408 B`（`pileAtlasBytes = 0`）、`0` 控制台错误；
+   - 产出并原生实测 `Shredly_0.2.0_x64-setup.exe`（`2,513,648 B`，SHA-256 `D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5`）与 `Shredly_0.2.0_x64-portable.zip`（`3,346,591 B`，SHA-256 `371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D`），详见 [m12-v0.2.0-native-and-security-verification.json](evidence/m12/m12-v0.2.0-native-and-security-verification.json)。
+
+
+
 

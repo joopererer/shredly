@@ -482,16 +482,21 @@ export class PileAtlasCache {
     this.deepFloorCols.fill(0);
     this.deepFloorVisualCount = 0;
     this.deepFloorPieceCount = 0;
-    if (this.atlasCtx && this.atlasCanvas) {
-      this.atlasCtx.clearRect(0, 0, this.atlasCanvas.width, this.atlasCanvas.height);
+    // Release backing pixel buffers on clear() so Empty Bin immediately frees atlas/deep-floor RAM;
+    // archiveJob() and collapseOldestJobIntoDeepFloor() lazily re-allocate when needed.
+    if (this.atlasCanvas) {
+      this.atlasCanvas.width = 0;
+      this.atlasCanvas.height = 0;
+      this.atlasCtx = null;
+      this.atlasCanvas = null;
     }
-    if (this.deepFloorCtx && this.deepFloorCanvas) {
-      this.deepFloorCtx.clearRect(
-        0,
-        0,
-        this.deepFloorCanvas.width,
-        this.deepFloorCanvas.height,
-      );
+    if (this.deepFloorCanvas) {
+      this.deepFloorCanvas.width = 0;
+      this.deepFloorCanvas.height = 0;
+      this.deepFloorCtx = null;
+      this.deepFloorCanvas = null;
+      this.deepFloorWidth = 0;
+      this.deepFloorHeight = 0;
     }
   }
 

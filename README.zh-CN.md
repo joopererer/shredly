@@ -9,12 +9,12 @@
 **碎掉杂乱，留下平静。**  
 *Shred your clutter, not your calm.*
 
-[![Release v0.1.0](https://img.shields.io/badge/版本-v0.1.0-df5b38?style=for-the-badge)](https://github.com/joopererer/shredly/releases/tag/v0.1.0)
+[![Release v0.2.0](https://img.shields.io/badge/版本-v0.2.0-df5b38?style=for-the-badge)](https://github.com/joopererer/shredly/releases/tag/v0.2.0)
 [![Platform Windows x64](https://img.shields.io/badge/平台-Windows%20x64-2b2824?style=for-the-badge)](https://github.com/joopererer/shredly/releases/latest)
 [![Simulation Only](https://img.shields.io/badge/模式-纯模拟安全版-2f7d4d?style=for-the-badge)](PRIVACY.md)
 
 **[English (README.md)](README.md)** · **[简体中文](README.zh-CN.md)**  
-**[下载 Windows 安装版](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-setup.exe)** · **[下载绿色免安装版 ZIP](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-portable.zip)** · **[SHA-256 校验文件](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt)**
+**[下载 Windows 安装版](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-setup.exe)** · **[下载绿色免安装版 ZIP](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-portable.zip)** · **[SHA-256 校验文件](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt)**
 
 </div>
 
@@ -23,10 +23,16 @@
 **Shredly（碎碎）** 是一款离线优先、采用现代轻拟物工业美学打造的桌面级 ASMR 截图碎纸机，基于 **Tauri 2 + Rust + React + Canvas 2D + Matter.js + Web Audio** 构建。将积攒的无用截图拖入散落卡堆，看它们一张张抬升、对准齿纹滚轮咬合切割、化作保留原图纹理的柔性纸条落入透明收集箱，并伴随 28 项实时程序合成 ASMR 音效——还能随时 **抖一抖**、**压一压**、**清空**。
 
 > [!IMPORTANT]
-> **纯模拟安全声明 · Simulation-Only Notice（`v0.1.0`）**
-> - **`v0.1.0` 默认并严格锁定为纯模拟版本（`DisabledTrashAdapter`）**：所有导入截图仅在本地内存中解码与渲染演示，**绝不会修改、移动或删除导入的原始图片**（应用仅按需在标准本地目录或便携 `./data/` 写入设置与 WebView2 运行数据，详见 [`PRIVACY.md`](PRIVACY.md)）。
-> - **真实文件清理模式暂未开放（Track B = NO-GO）**：需先完成独立实机安全审计与验收后才会考虑开放。请注意，代码签名仅用于验证发布者身份与安装包完整性，**不等于文件操作安全**；即使未来支持移入系统回收站，也**不等于永久安全擦除**。
-> - **未代码签名提示**：当前两个 Windows 安装/可执行产物均**未进行 Authenticode 代码签名**，首次运行可能弹出 Microsoft Defender SmartScreen 提示，建议先对照 [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) 核验哈希后确认运行。
+> **纯模拟安全声明 · Simulation-Only Notice（`v0.2.0`）**
+> - **`v0.2.0` 默认并严格锁定为纯模拟版本（`DisabledTrashAdapter`）**：所有导入截图仅在本地内存中解码与渲染演示，**绝不会修改、移动或删除导入的原始图片**（应用仅按需在标准本地目录或便携 `./data/` 写入设置与 WebView2 运行数据，详见 [`PRIVACY.md`](PRIVACY.md)）。
+> - **真实文件回收功能仍在研发与安全验收阶段（Track B = NO-GO）**：需完成受控隔离实机安全验收与风险评估后才会考虑开放。请注意，代码签名仅用于验证发布者身份与安装包完整性，**不等于文件操作安全**；即使未来支持移入系统回收站，也**不等于永久安全擦除**。
+> - **未代码签名提示**：当前两个 Windows 安装/可执行产物均**未进行 Authenticode 代码签名**，首次运行可能弹出 Microsoft Defender SmartScreen 提示，建议先对照 [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt) 核验哈希后确认运行。
+
+### `v0.2.0` 性能与稳定性更新亮点
+
+- **改善多图连续碎纸与纸堆物理稳定性**：加厚箱体静态碰撞壁并在纸堆归档/压实阶段对动态刚体执行轮廓顶面安全夹紧；校准卷曲纸条的竖直投影包络，降低非满箱场景下的局部喉口堵塞误报。
+- **降低高负载场景的帧耗时**：优化柔性纸带分段绘制热路径中的三角函数重复计算。*（在参考测试环境 Windows 无头 Chromium SwiftShader `560×780 @ DPR 2` 10 分钟耐久性压测中，相对优化前基线，`maxActiveP95FrameMs` 由 `83.3 ms` 降至 `50.1 ms`，`maxFrameMsObserved` 由 `316.7 ms` 降至 `166.7 ms`；实际帧耗时因不同用户硬件与 GPU/WebView2 环境而异。）*
+- **清空箱体后更及时释放渲染资源**：清空收集箱与倾倒动画结束后显式释放未使用的纸堆图集与离屏缓存画布，按需懒分配。*（同一参考 10 分钟压测中，最终清空快照渲染器总内存由 `10.13 MiB` 降至 `2.04 MiB`。）*
 
 ---
 
@@ -97,25 +103,25 @@
 
 ---
 
-## 下载与安装说明（`v0.1.0`）
+## 下载与安装说明（`v0.2.0`）
 
-请前往 **[GitHub Releases (`v0.1.0`)](https://github.com/joopererer/shredly/releases/tag/v0.1.0)** 下载对应安装包：
+请前往 **[GitHub Releases (`v0.2.0`)](https://github.com/joopererer/shredly/releases/tag/v0.2.0)** 下载对应安装包：
 
 | 版本形式 | 下载链接 | 文件大小 | SHA-256 | 适用说明 |
 |---|---|---|---|---|
-| **Windows 标准安装版** | [`Shredly_0.1.0_x64-setup.exe`](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-setup.exe) | `2,515,464` bytes (`2.40 MiB`) | `5D058F28369C81D03EE8D3F95CE033B7F72B3B9732CCE243B9F40500EF6030A5` | 传统向导安装、支持就地升级与完整卸载；数据存于 `%LOCALAPPDATA%\app.shredly.desktop` |
-| **Windows 绿色免安装版** | [`Shredly_0.1.0_x64-portable.zip`](https://github.com/joopererer/shredly/releases/download/v0.1.0/Shredly_0.1.0_x64-portable.zip) | `3,349,471` bytes (`3.19 MiB`) | `91E834FF4D5099921D465E62C486624C478D89BE86BDFF9BE3993B5A1714FDD7` | 解压即用（包含 `portable.flag`），配置与 WebView2 缓存写入程序目录 `./data/`，不产生安装项 |
-| **校验清单** | [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt) | `191` bytes | — | 官方 `sha256sum` 校验 manifest |
+| **Windows 标准安装版** | [`Shredly_0.2.0_x64-setup.exe`](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-setup.exe) | `2,513,648` bytes (`2.40 MiB`) | `D9D06B75615C76C5E479D40760B74ED78D2CB1BDCC1A76D50D5DB22274B9ECC5` | 传统向导安装、支持就地升级与完整卸载；数据存于 `%LOCALAPPDATA%\app.shredly.desktop` |
+| **Windows 绿色免安装版** | [`Shredly_0.2.0_x64-portable.zip`](https://github.com/joopererer/shredly/releases/download/v0.2.0/Shredly_0.2.0_x64-portable.zip) | `3,346,591` bytes (`3.19 MiB`) | `371C1A5D82C3AE649492CE6FFB13B9A4032241F3B115343C84D4106D7F8C5E2D` | 解压即用（包含 `portable.flag`），配置与 WebView2 缓存写入程序目录 `./data/`，不产生安装项 |
+| **校验清单** | [`SHA256SUMS.txt`](https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt) | `191` bytes | — | 官方 `sha256sum` 校验 manifest |
 
 ### 简明使用步骤与快捷键
 
 1. **标准安装 vs 绿色便携**：
-   - 标准版双击 `Shredly_0.1.0_x64-setup.exe` 安装（支持从 `0.1.0-rc.6` 平滑升级并保留设置）；
+   - 标准版双击 `Shredly_0.2.0_x64-setup.exe` 安装（支持从 `v0.1.0` 平滑升级并保留设置）；
    - 绿色版解压至任意**可写目录**（支持中文目录、空格路径和移动存储），保持 `portable.flag` 与 `Shredly.exe` 同级后直接运行即可。
 2. **核验下载完整性（PowerShell）**：
    ```powershell
-   Get-FileHash .\Shredly_0.1.0_x64-setup.exe -Algorithm SHA256
-   Get-FileHash .\Shredly_0.1.0_x64-portable.zip -Algorithm SHA256
+   Get-FileHash .\Shredly_0.2.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Shredly_0.2.0_x64-portable.zip -Algorithm SHA256
    ```
 3. **日常操作**：从资源管理器拖入 1–10 张图片（PNG / JPEG / WebP），或点击「选择图片 / 示例图片」，按 `Enter` 开始碎纸；箱体将满时点「抖一抖」「压一压」整理空间，或「清空」倒空虚拟纸屑。
 4. **快捷键**：`Enter` 开始碎纸 · `O` 选择图片 · `S` 载入示例 · `M` 静音切换 · `Esc` 取消/弹出。
@@ -134,12 +140,12 @@
 
 <details>
 <summary><strong>1. Shredly 会不会真的删掉我电脑上的图片？</strong></summary>
-<p>不会。<code>v0.1.0</code> 公开版本编译并锁定使用 <code>DisabledTrashAdapter</code>（纯模拟模式），所有导入图片仅读取到内存中进行渲染，绝不会修改、移动或删除导入的原始图片。</p>
+<p>不会。<code>v0.2.0</code> 公开版本编译并锁定使用 <code>DisabledTrashAdapter</code>（纯模拟模式），所有导入图片仅读取到内存中进行渲染，绝不会修改、移动或删除导入的原始图片。</p>
 </details>
 
 <details>
 <summary><strong>2. 为什么 Windows 打开时 SmartScreen 会弹出风险提示？</strong></summary>
-<p><code>v0.1.0</code> 安装包与绿色版可执行程序目前尚未购买并附加 Authenticode 代码签名证书。请先用 <code>Get-FileHash</code> 比对 <a href="https://github.com/joopererer/shredly/releases/download/v0.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 确认一致后再选择继续运行。</p>
+<p><code>v0.2.0</code> 安装包与绿色版可执行程序目前尚未购买并附加 Authenticode 代码签名证书。请先用 <code>Get-FileHash</code> 比对 <a href="https://github.com/joopererer/shredly/releases/download/v0.2.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 确认一致后再选择继续运行。</p>
 </details>
 
 <details>
@@ -160,5 +166,5 @@
 - **相关文档索引**：
   - [CHANGELOG.md](CHANGELOG.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/PRODUCT_SUMMARY.md](docs/PRODUCT_SUMMARY.md) · [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)
   - [PRIVACY.md](PRIVACY.md) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md)
-  - [docs/security/M8-RELEASE-GATE.md](docs/security/M8-RELEASE-GATE.md) · [docs/PROGRESS.md](docs/PROGRESS.md)
-- **开源许可证声明**：项目负责人截至 `v0.1.0` 发布时**尚未选定主仓库开源许可证（暂未包含根目录 `LICENSE` 文件）**。随附第三方依赖与原创图标/程序音效资产各自的许可条款详见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 与 [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md)。
+  - [docs/security/M8-RELEASE-GATE.md](docs/security/M8-RELEASE-GATE.md) · [docs/M12-RELEASE-RESULT.md](docs/M12-RELEASE-RESULT.md) · [docs/PROGRESS.md](docs/PROGRESS.md)
+- **开源许可证声明**：项目负责人截至 `v0.2.0` 发布时**尚未选定主仓库开源许可证（暂未包含根目录 `LICENSE` 文件）**。随附第三方依赖与原创图标/程序音效资产各自的许可条款详见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 与 [docs/media/MEDIA_LICENSES.md](docs/media/MEDIA_LICENSES.md)。
